@@ -1,0 +1,4 @@
+<RCC>
+    <qresource prefix="/soundFiles"/>
+    <qresource prefix="/imageFiles"/>
+</RCC>
