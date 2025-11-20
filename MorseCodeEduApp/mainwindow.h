@@ -1,5 +1,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
+#include "translator.h"
+#include "gameselector.h"
+#include "learn.h"
 
 #include <QMainWindow>
 
@@ -19,5 +22,8 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    Translator translatorWindow;
+    GameSelector gameSelectorWindow;
+    learn learnWindow;
 };
 #endif // MAINWINDOW_H

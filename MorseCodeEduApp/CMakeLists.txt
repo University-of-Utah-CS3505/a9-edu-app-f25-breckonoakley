@@ -24,6 +24,15 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resourceFiles.qrc
+        basicWireFrame.ui
+        homepage.ui
+        learn.h learn.cpp learn.ui
+        translator.h translator.cpp translator.ui
+        gameselector.h gameselector.cpp gameselector.ui
+
+
+
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET MorseCodeEduApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
