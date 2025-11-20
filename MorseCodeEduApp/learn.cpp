@@ -1,14 +1,19 @@
 #include "learn.h"
 #include "ui_learn.h"
 
-learn::learn(QWidget *parent)
+Learn::Learn(QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::learn)
+    , ui(new Ui::Learn)
 {
     ui->setupUi(this);
+
+    connect(ui->homeButton
+            , &QPushButton::clicked
+            , this
+            , [this](){emit homeButtonPressed();});
 }
 
-learn::~learn()
+Learn::~Learn()
 {
     delete ui;
 }

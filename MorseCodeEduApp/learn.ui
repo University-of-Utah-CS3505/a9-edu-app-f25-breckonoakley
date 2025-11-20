@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>learn</class>
- <widget class="QWidget" name="learn">
+ <class>Learn</class>
+ <widget class="QWidget" name="Learn">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -18,7 +18,7 @@
     <widget class="QWidget" name="widget" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,20">
       <item>
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="homeButton">
         <property name="text">
          <string>Home</string>
         </property>

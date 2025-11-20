@@ -6,6 +6,11 @@ GameSelector::GameSelector(QWidget *parent)
     , ui(new Ui::GameSelector)
 {
     ui->setupUi(this);
+
+    connect(ui->homeButton
+            , &QPushButton::clicked
+            , this
+            , [this](){emit homeButtonPressed();});
 }
 
 GameSelector::~GameSelector()

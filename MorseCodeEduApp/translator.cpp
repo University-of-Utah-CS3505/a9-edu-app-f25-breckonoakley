@@ -6,6 +6,11 @@ Translator::Translator(QWidget *parent)
     , ui(new Ui::Translator)
 {
     ui->setupUi(this);
+
+    connect(ui->homeButton
+            , &QPushButton::clicked
+            , this
+            , [this](){emit homeButtonPressed();});
 }
 
 Translator::~Translator()

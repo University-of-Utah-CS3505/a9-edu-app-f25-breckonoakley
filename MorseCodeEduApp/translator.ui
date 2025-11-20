@@ -18,7 +18,7 @@
     <widget class="QWidget" name="widget" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,20">
       <item>
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="homeButton">
         <property name="text">
          <string>Home</string>
         </property>

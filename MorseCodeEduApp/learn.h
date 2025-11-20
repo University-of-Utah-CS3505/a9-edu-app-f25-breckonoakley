@@ -4,19 +4,22 @@
 #include <QWidget>
 
 namespace Ui {
-class learn;
+class Learn;
 }
 
-class learn : public QWidget
+class Learn : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit learn(QWidget *parent = nullptr);
-    ~learn();
+    explicit Learn(QWidget *parent = nullptr);
+    ~Learn();
 
 private:
-    Ui::learn *ui;
+    Ui::Learn *ui;
+
+signals:
+    void homeButtonPressed();
 };
 
 #endif // LEARN_H

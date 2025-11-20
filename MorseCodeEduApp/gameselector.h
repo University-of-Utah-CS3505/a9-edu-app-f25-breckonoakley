@@ -17,6 +17,9 @@ public:
 
 private:
     Ui::GameSelector *ui;
+
+signals:
+    void homeButtonPressed();
 };
 
 #endif // GAMESELECTOR_H

@@ -17,6 +17,9 @@ public:
 
 private:
     Ui::Translator *ui;
+
+signals:
+    void homeButtonPressed();
 };
 
 #endif // TRANSLATOR_H

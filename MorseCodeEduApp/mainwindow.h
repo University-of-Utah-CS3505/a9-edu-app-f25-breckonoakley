@@ -3,6 +3,8 @@
 #include "translator.h"
 #include "gameselector.h"
 #include "learn.h"
+#include "morsecodemodel.h"
+#include "homepage.h"
 
 #include <QMainWindow>
 
@@ -17,13 +19,15 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
+    MainWindow(MorseCodeModel& model, QWidget *parent = nullptr);
     ~MainWindow();
+    Translator translatorWindow;
+    GameSelector gameSelectorWindow;
+    Learn learnWindow;
+    Homepage homepageWindow;
 
 private:
     Ui::MainWindow *ui;
-    Translator translatorWindow;
-    GameSelector gameSelectorWindow;
-    learn learnWindow;
+    MorseCodeModel& model;
 };
 #endif // MAINWINDOW_H
