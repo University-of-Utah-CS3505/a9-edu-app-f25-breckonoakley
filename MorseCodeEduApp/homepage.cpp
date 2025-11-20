@@ -7,6 +7,9 @@ Homepage::Homepage(QWidget *parent)
 {
     ui->setupUi(this);
 
+    ui->settingsButton->setIcon(QIcon(":/imageFiles/settingsIcon.png"));
+    ui->settingsButton->setIconSize(QSize(35,35));
+
     connect(ui->learnButton
             , &QPushButton::clicked
             , this

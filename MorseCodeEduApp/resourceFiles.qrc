@@ -2,5 +2,7 @@
     <qresource prefix="/soundFiles"/>
     <qresource prefix="/imageFiles">
         <file>homeIcon.png</file>
+        <file>settingsIcon.png</file>
+        <file>swap.png</file>
     </qresource>
 </RCC>
