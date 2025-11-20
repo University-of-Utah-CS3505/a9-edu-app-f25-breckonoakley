@@ -1,4 +1,6 @@
 <RCC>
     <qresource prefix="/soundFiles"/>
-    <qresource prefix="/imageFiles"/>
+    <qresource prefix="/imageFiles">
+        <file>homeIcon.png</file>
+    </qresource>
 </RCC>
