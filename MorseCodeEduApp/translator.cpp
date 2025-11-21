@@ -14,9 +14,30 @@ Translator::Translator(QWidget *parent)
             , &QPushButton::clicked
             , this
             , [this](){emit homeButtonPressed();});
+
+    connect(ui->switchTranslationsButton
+            , &QPushButton::clicked
+            , this
+            , &Translator::switchTextEditorLabel);
+
 }
 
 Translator::~Translator()
 {
     delete ui;
+}
+
+void Translator::switchTextEditorLabel()
+{
+    inEnglishTypingMode = !inEnglishTypingMode;
+    if(inEnglishTypingMode){
+        ui->textEditorLabel->setText("English");
+        ui->displayLabel->setText("Morse");
+
+    }
+    else{
+        ui->textEditorLabel->setText("Morse");
+        ui->displayLabel->setText("English");
+    }
+    emit textEditorLabelChanged(inEnglishTypingMode);
 }
