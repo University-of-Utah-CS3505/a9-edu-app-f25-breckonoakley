@@ -9,6 +9,8 @@ Translator::Translator(QWidget *parent)
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
+    ui->switchTranslationsButton->setIcon(QIcon(":/imageFiles/swap.png"));
+    ui->switchTranslationsButton->setIconSize(QSize(35,35));
 
     connect(ui->homeButton
             , &QPushButton::clicked
