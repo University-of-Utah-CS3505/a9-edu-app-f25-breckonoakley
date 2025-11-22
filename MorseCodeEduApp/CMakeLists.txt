@@ -33,6 +33,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         homepage.h homepage.cpp homepage.ui
         morsecodemodel.h morsecodemodel.cpp
         learn.h learn.cpp learn.ui
+        MORSEENUM.h
 
 
 

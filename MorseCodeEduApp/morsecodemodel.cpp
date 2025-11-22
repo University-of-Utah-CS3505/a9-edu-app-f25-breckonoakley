@@ -5,3 +5,12 @@ MorseCodeModel::MorseCodeModel(QObject *parent)
 {
 
 }
+
+bool MorseCodeModel::validMorseChar(vector<MORSEENUM::Morse> morse){
+    auto it = morseToEnglishMap.find(morse);
+    \
+    if (it != morseToEnglishMap.end()){
+        return true;
+    }
+    return false;
+}
