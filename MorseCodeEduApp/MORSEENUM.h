@@ -6,8 +6,7 @@
 ///
 /// \brief The MORSEENUM class is used to represent Morse Code as an Enum
 ///
-class MORSEENUM {
+namespace MORSEENUM {
 
-public:
     enum Morse {dot, dash};
 };
