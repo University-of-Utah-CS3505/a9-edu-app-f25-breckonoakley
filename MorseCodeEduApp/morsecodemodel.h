@@ -18,18 +18,18 @@ public:
     explicit MorseCodeModel(QObject *parent = nullptr);
 
 private:
-    map<char, vector<MORSEENUM::Morse>> englishToMorseMap;
-    map<vector<MORSEENUM::Morse>, char> morseToEnglishMap;
+    map<QChar, vector<MORSEENUM::Morse>> englishToMorseMap;
+    map<vector<MORSEENUM::Morse>, QChar> morseToEnglishMap;
 
     void buildMaps();
 
-    bool checkEnglishToMorseInput(char englishChar, vector<MORSEENUM::Morse> morse);
-    bool checkMorseToEnglishInput(vector<MORSEENUM::Morse> morse, char englishChar);
+    bool checkEnglishToMorseInput(QChar englishChar, vector<MORSEENUM::Morse> morse);
+    bool checkMorseToEnglishInput(vector<MORSEENUM::Morse> morse, QChar englishChar);
 
     bool validMorseChar(vector<MORSEENUM::Morse> morse);
 
-    char translateMorse(vector<MORSEENUM::Morse> morse);
-    vector<MORSEENUM::Morse> translateEnglish(char englishChar);
+    QChar translateMorse(vector<MORSEENUM::Morse> morse);
+    vector<MORSEENUM::Morse> translateEnglish(QChar englishChar);
 
 signals:
 

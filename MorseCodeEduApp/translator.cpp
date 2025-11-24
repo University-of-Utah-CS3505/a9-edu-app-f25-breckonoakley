@@ -22,6 +22,10 @@ Translator::Translator(QWidget *parent)
             , this
             , &Translator::switchTextEditorLabel);
 
+    connect(ui->translationTextEditor
+             , &QPlainTextEdit::textChanged
+             , this
+             , &Translator::translateText);
 }
 
 Translator::~Translator()
@@ -43,3 +47,20 @@ void Translator::switchTextEditorLabel()
     }
     emit textEditorLabelChanged(inEnglishTypingMode);
 }
+
+
+void Translator::translateText(){
+    if(inEnglishTypingMode){
+        emit translateEnlishChar(ui->translationTextEditor->toPlainText().back());
+    }
+    else{
+        if(ui->translationTextEditor->toPlainText().back() != ' ')
+        // TODO go grab until the last space
+        {}
+
+    }
+
+}
+
+
+

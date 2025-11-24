@@ -24,22 +24,22 @@ bool MorseCodeModel::validMorseChar(vector<Morse> morse){
     return false;
 }
 
-bool MorseCodeModel::checkEnglishToMorseInput(char englishChar, vector<Morse> morse){
+bool MorseCodeModel::checkEnglishToMorseInput(QChar englishChar, vector<Morse> morse){
     return englishToMorseMap.at(englishChar) == morse;
 }
 
-bool MorseCodeModel::checkMorseToEnglishInput(vector<Morse> morse, char englishChar){
+bool MorseCodeModel::checkMorseToEnglishInput(vector<Morse> morse, QChar englishChar){
     if (!validMorseChar(morse)){
         return false;
     }
     return morseToEnglishMap.at(morse) == englishChar;
 }
 
-char MorseCodeModel::translateMorse(vector<Morse> morse){
+QChar MorseCodeModel::translateMorse(vector<Morse> morse){
     return morseToEnglishMap.at(morse);
 }
 
-vector<Morse> MorseCodeModel::translateEnglish(char englishChar){
+vector<Morse> MorseCodeModel::translateEnglish(QChar englishChar){
     return englishToMorseMap.at(englishChar);
 }
 

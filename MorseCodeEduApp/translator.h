@@ -2,6 +2,11 @@
 #define TRANSLATOR_H
 
 #include <QWidget>
+#include "morsecodemodel.h"
+#include <vector>
+
+using MORSEENUM::Morse;
+using std::vector;
 
 namespace Ui {
 class Translator;
@@ -22,9 +27,13 @@ private:
 signals:
     void homeButtonPressed();
     void textEditorLabelChanged(bool inEnglishMode);
+    void translateEnlishChar(QChar englishChar);
+    void translateMorseChar(std::vector<MORSEENUM::Morse> morse);
 
 public slots:
     void switchTextEditorLabel();
+
+    void translateText();
 };
 
 #endif // TRANSLATOR_H
