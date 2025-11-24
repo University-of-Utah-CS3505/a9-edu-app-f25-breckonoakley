@@ -13,6 +13,8 @@ MorseCodeModel::MorseCodeModel(QObject *parent)
     this->buildMaps();
 }
 
+// TODO
+// Do we need this?
 bool MorseCodeModel::validMorseChar(vector<Morse> morse){
     auto it = morseToEnglishMap.find(morse);
     \
@@ -20,6 +22,25 @@ bool MorseCodeModel::validMorseChar(vector<Morse> morse){
         return true;
     }
     return false;
+}
+
+bool MorseCodeModel::checkEnglishToMorseInput(char englishChar, vector<Morse> morse){
+    return englishToMorseMap.at(englishChar) == morse;
+}
+
+bool MorseCodeModel::checkMorseToEnglishInput(vector<Morse> morse, char englishChar){
+    if (!validMorseChar(morse)){
+        return false;
+    }
+    return morseToEnglishMap.at(morse) == englishChar;
+}
+
+char MorseCodeModel::translateMorse(vector<Morse> morse){
+    return morseToEnglishMap.at(morse);
+}
+
+vector<Morse> MorseCodeModel::translateEnglish(char englishChar){
+    return englishToMorseMap.at(englishChar);
 }
 
 void MorseCodeModel::buildMaps(){
@@ -169,5 +190,4 @@ void MorseCodeModel::buildMaps(){
     // 9
     this->englishToMorseMap.insert(make_pair('9', vector<Morse> {dash, dash, dash, dash, dot}));
     this->morseToEnglishMap.insert(make_pair(vector<Morse> {dash, dash, dash, dash, dot}, '9'));
-
 }
