@@ -12,6 +12,9 @@ public:
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;
+
+signals:
+    void deletePressed();
 };
 
 #endif // MORSEPLAINTEXTEDIT_H

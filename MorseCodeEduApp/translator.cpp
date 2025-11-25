@@ -50,6 +50,11 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , &MorseCodeModel::invalidMorseInput
             , this
             , &Translator::deleteInvalidMorseCharacter);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::deletePressed
+            , this
+            , &Translator::deletePressed);
 }
 
 Translator::~Translator()
@@ -93,6 +98,10 @@ void Translator::translateText(){
     }
 }
 
+void Translator::getTranslationCharSize(){
+    int charSize;
+}
+
 void Translator::appendTranslation(QString translatedText){
     ui->translatedTextLabel->setText(ui->translatedTextLabel->text().append(translatedText));
 }
@@ -106,4 +115,14 @@ void Translator::deleteInvalidMorseCharacter(){
     ui->translationTextEditor->setPlainText(text);
 }
 
+void Translator::deletePressed(){
+    if(!inEnglishTypingMode){
+        QString text = ui->translationTextEditor->toPlainText();
+        if (text[text.size()] == ' '){
+            emit translateMorseChar(text.right(text.lastIndexOf(' ')));
+        }
+    }else{
+        // emit translateFullText();
+    }
+}
 

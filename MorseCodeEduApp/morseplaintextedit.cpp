@@ -7,6 +7,15 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 
 void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
 {
+    // Detect Backspace or Delete BEFORE anything else
+    if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete)
+    {
+        emit deletePressed();
+        // still let the base class handle the deletion
+        QPlainTextEdit::keyPressEvent(event);
+        return;
+    }
+
     QString text = event->text();
 
     if (!text.isEmpty())
@@ -19,15 +28,16 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
             return;
         }
 
-        // Accept only ASCII letters A–Z
+        // Accept only alphabetic letters A–Z
         if (c.isLetter()) {
-
-            // Insert uppercase version
             insertPlainText(QString(c).toUpper());
+            return;
         }
+
+        // ignore everything else
         return;
     }
 
-    // Non-text keys (arrows, delete, backspace, etc.)
+    // Non-text navigation keys
     QPlainTextEdit::keyPressEvent(event);
 }
