@@ -5,6 +5,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , model(model)
+    , translatorWindow(model)
 {
     ui->setupUi(this);
     ui->stackedWidget->addWidget(&gameSelectorWindow);
@@ -42,6 +43,11 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
 
     connect(&learnWindow
             , &Learn::homeButtonPressed
+            , this
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+
+    connect(&translatorWindow
+            , &Translator::homeButtonPressed
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
 

@@ -1,10 +1,14 @@
 #include "translator.h"
 #include "ui_translator.h"
+#include <iostream>
 
-Translator::Translator(QWidget *parent)
+Translator::Translator(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Translator)
+    , model(model)
 {
+    this->inEnglishTypingMode = true;
+
     ui->setupUi(this);
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
@@ -26,6 +30,26 @@ Translator::Translator(QWidget *parent)
              , &QPlainTextEdit::textChanged
              , this
              , &Translator::translateText);
+
+    connect(this
+            , &Translator::translateMorseChar
+            , &model
+            , &MorseCodeModel::translatorTranslateMorse);
+
+    connect(this
+            , &Translator::translateEnglishChar
+            , &model
+            , &MorseCodeModel::translatorTranslateEnglish);
+
+    connect(&model
+            , &MorseCodeModel::displayTranslation
+            , this
+            , &Translator::appendTranslation);
+
+    connect(&model
+            , &MorseCodeModel::invalidMorseInput
+            , this
+            , &Translator::deleteInvalidMorseCharacter);
 }
 
 Translator::~Translator()
@@ -50,17 +74,36 @@ void Translator::switchTextEditorLabel()
 
 
 void Translator::translateText(){
+    QString text = ui->translationTextEditor->toPlainText();
+
     if(inEnglishTypingMode){
-        emit translateEnlishChar(ui->translationTextEditor->toPlainText().back());
+        std::cout << "emit translateEnglishChar" << std::endl;
+        emit translateEnglishChar(text.back());
     }
     else{
-        if(ui->translationTextEditor->toPlainText().back() != ' ')
-        // TODO go grab until the last space
-        {}
-
+        if(text.back() == ' '){
+            text = text.removeLast();
+            if(text.lastIndexOf(' ') != -1){
+                emit translateMorseChar(text.right(text.lastIndexOf(' ')));
+            }
+            else{
+                emit translateMorseChar(text);
+            }
+        }
     }
-
 }
 
+void Translator::appendTranslation(QString translatedText){
+    ui->translatedTextLabel->setText(ui->translatedTextLabel->text().append(translatedText));
+}
+
+void Translator::deleteInvalidMorseCharacter(){
+    QString text = ui->translationTextEditor->toPlainText();
+
+    text = text.left(text.lastIndexOf(' '));
+    text = text.left(text.lastIndexOf(' '));
+
+    ui->translationTextEditor->setPlainText(text);
+}
 
 

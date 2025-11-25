@@ -58,7 +58,7 @@
     <widget class="QWidget" name="widget_2" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
-       <widget class="QLabel" name="label">
+       <widget class="QLabel" name="translatedTextLabel">
         <property name="text">
          <string>TextLabel</string>
         </property>

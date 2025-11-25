@@ -15,25 +15,29 @@ class Translator;
 class Translator : public QWidget
 {
     Q_OBJECT
+    MorseCodeModel& model;
 
 public:
-    explicit Translator(QWidget *parent = nullptr);
+    explicit Translator(MorseCodeModel& model, QWidget *parent = nullptr);
     ~Translator();
-    bool inEnglishTypingMode = true;
+    bool inEnglishTypingMode;
 
 private:
     Ui::Translator *ui;
 
+
 signals:
     void homeButtonPressed();
     void textEditorLabelChanged(bool inEnglishMode);
-    void translateEnlishChar(QChar englishChar);
-    void translateMorseChar(std::vector<MORSEENUM::Morse> morse);
+    void translateEnglishChar(QChar englishChar);
+    void translateMorseChar(QString morse);
 
 public slots:
     void switchTextEditorLabel();
 
     void translateText();
+    void appendTranslation(QString translatedText);
+    void deleteInvalidMorseCharacter();
 };
 
 #endif // TRANSLATOR_H

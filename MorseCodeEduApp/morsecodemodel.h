@@ -20,18 +20,26 @@ public:
 private:
     map<QChar, vector<MORSEENUM::Morse>> englishToMorseMap;
     map<vector<MORSEENUM::Morse>, QChar> morseToEnglishMap;
+    char morseDot;
+    char morseDash;
 
     void buildMaps();
 
-    bool checkEnglishToMorseInput(QChar englishChar, vector<MORSEENUM::Morse> morse);
-    bool checkMorseToEnglishInput(vector<MORSEENUM::Morse> morse, QChar englishChar);
+    bool checkEnglishToMorseInput(QChar englishChar, const vector<MORSEENUM::Morse>& morse);
+    bool checkMorseToEnglishInput(const vector<MORSEENUM::Morse>& morse, QChar englishChar);
 
-    bool validMorseChar(vector<MORSEENUM::Morse> morse);
+    bool validMorseChar(const vector<MORSEENUM::Morse>& morse);
 
-    QChar translateMorse(vector<MORSEENUM::Morse> morse);
+    QChar translateMorse(const vector<MORSEENUM::Morse>& morse);
     vector<MORSEENUM::Morse> translateEnglish(QChar englishChar);
 
 signals:
+    void invalidMorseInput();
+    void displayTranslation(QString translatedText);
+
+public slots:
+    void translatorTranslateMorse(QString morse);
+    void translatorTranslateEnglish(QChar english);
 
 
 };
