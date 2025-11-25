@@ -34,7 +34,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     connect(this
             , &Translator::translateMorseChar
             , &model
-            , &MorseCodeModel::translatorTranslateMorse);
+            , &MorseCodeModel::translatorTranslateMorseChar);
 
     connect(this
             , &Translator::translateEnglishChar

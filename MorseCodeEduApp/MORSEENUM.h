@@ -8,5 +8,5 @@
 ///
 namespace MORSEENUM {
 
-    enum Morse {dot, dash};
+    enum Morse {dot, dash, space, period};
 };

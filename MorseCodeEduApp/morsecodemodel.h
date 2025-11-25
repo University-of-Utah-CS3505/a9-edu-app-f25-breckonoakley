@@ -18,28 +18,35 @@ public:
     explicit MorseCodeModel(QObject *parent = nullptr);
 
 private:
-    map<QChar, vector<MORSEENUM::Morse>> englishToMorseMap;
-    map<vector<MORSEENUM::Morse>, QChar> morseToEnglishMap;
-    char morseDot;
-    char morseDash;
+    map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;
+    map<vector<MORSEENUM::Morse>, QString> morseToEnglishMap;
+
+    QChar morseDot;
+    QChar morseDash;
+    QChar morseSpace;
+    QString morsePeriod;
 
     void buildMaps();
 
-    bool checkEnglishToMorseInput(QChar englishChar, const vector<MORSEENUM::Morse>& morse);
-    bool checkMorseToEnglishInput(const vector<MORSEENUM::Morse>& morse, QChar englishChar);
+    bool checkEnglishInputMatchesMorseChar(const QString& englishChar, const QString& morseChar);
+    bool checkMorseInputMatchesEnglishChar(const QString& morseChar, const QString& englishChar);
+    bool validMorseChar(const QString& morseChar);
+    bool validMorseChar(const vector<MORSEENUM::Morse>& morseCharVector);
 
-    bool validMorseChar(const vector<MORSEENUM::Morse>& morse);
-
-    QChar translateMorse(const vector<MORSEENUM::Morse>& morse);
-    vector<MORSEENUM::Morse> translateEnglish(QChar englishChar);
+    // QString translateMorseToEnglish(const QString& morseText);
+    QString translateEnglishToMorse(const QString& englishText);
+    QString translateMorseCharToEnglishChar(const QString& morseText);
+    QString convertMorseTextVectorToString(const vector<MORSEENUM::Morse>& morseText);
+    void fillMorseTextVector(const QString& morseText, vector<MORSEENUM::Morse>& morseVector);
+    void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
 signals:
     void invalidMorseInput();
     void displayTranslation(QString translatedText);
 
 public slots:
-    void translatorTranslateMorse(QString morse);
-    void translatorTranslateEnglish(QChar english);
+    void translatorTranslateMorseChar(const QString& morse);
+    void translatorTranslateEnglish(const QString& english);
 
 
 };
