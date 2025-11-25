@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include "morsecodemodel.h"
+#include "morseplaintextedit.h"
 #include <vector>
 
 using MORSEENUM::Morse;
