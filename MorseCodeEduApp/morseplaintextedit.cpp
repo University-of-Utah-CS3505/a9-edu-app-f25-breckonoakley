@@ -5,15 +5,45 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 {
 }
 
-void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
-{
-    // Detect Backspace or Delete BEFORE anything else
-    if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete)
-    {
-        emit deletePressed();
-        // still let the base class handle the deletion
-        QPlainTextEdit::keyPressEvent(event);
-        return;
+void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
+    if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
+
+        // handle delete of English Char
+        if (mode){
+
+            // 1. Perform the actual deletion
+            QPlainTextEdit::keyPressEvent(event);
+
+            // 2. Now get the UPDATED text
+            QString updatedText = this->toPlainText();
+
+            // 3. Emit the updated text
+            emit deletePressedEnglish(updatedText);
+
+            return;
+        }
+        // handle delete of Morse Char
+        else{
+            QString before = this->toPlainText();
+            QString deletedText;
+
+            if (!before.isEmpty())
+            {
+                // last character before deletion
+                deletedText = QString(before.back());
+            }
+            else{
+                deletedText = "";
+            }
+
+            // emit DELETED CHARACTER ONLY
+            emit deletePressedMorse(deletedText);
+
+            // now perform the actual deletion
+            QPlainTextEdit::keyPressEvent(event);
+
+            return;
+        }
     }
 
     QString text = event->text();
@@ -22,15 +52,39 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
     {
         QChar c = text.at(0);
 
-        // Allow space explicitly
         if (c == ' ') {
-            insertPlainText(" ");
-            return;
+            // Handle english space
+            if (mode){
+                insertPlainText(" ");
+                QString text = this->toPlainText();
+                emit spacePressedEnglish(text);
+                return;
+            }
+            // Handle morse space
+            else{
+                QString text = this->toPlainText();
+
+                // Check for triple space BEFORE inserting another space
+                if (text.endsWith("  ")) {
+                    emit threeSpacesPressed();
+                    return;
+                }
+                else if (text.endsWith(" ")){
+                    emit twoSpacesPressed();
+                    return;
+                }
+                else{
+                    emit spacePressed();
+                    insertPlainText(" ");
+                    return;
+                }
+            }
         }
 
-        // Accept only alphabetic letters A–Z
+        // Handle Character
         if (c.isLetter()) {
             insertPlainText(QString(c).toUpper());
+            emit letterKeyPressed(this->toPlainText());
             return;
         }
 
@@ -41,3 +95,5 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
     // Non-text navigation keys
     QPlainTextEdit::keyPressEvent(event);
 }
+
+
