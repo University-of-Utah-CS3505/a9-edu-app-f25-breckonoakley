@@ -1,5 +1,8 @@
 <RCC>
-    <qresource prefix="/soundFiles"/>
+    <qresource prefix="/soundFiles">
+        <file>LongBeef.mp3</file>
+        <file>ShortBeef.mp3</file>
+    </qresource>
     <qresource prefix="/imageFiles">
         <file>homeIcon.png</file>
         <file>settingsIcon.png</file>
