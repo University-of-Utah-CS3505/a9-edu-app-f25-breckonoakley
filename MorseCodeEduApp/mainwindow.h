@@ -5,6 +5,7 @@
 #include "learn.h"
 #include "morsecodemodel.h"
 #include "homepage.h"
+#include "wordsearch.h"
 
 #include <QMainWindow>
 
@@ -25,6 +26,7 @@ public:
     GameSelector gameSelectorWindow;
     Learn learnWindow;
     Homepage homepageWindow;
+    WordSearch wordSearchWindow;
 
 private:
     Ui::MainWindow *ui;

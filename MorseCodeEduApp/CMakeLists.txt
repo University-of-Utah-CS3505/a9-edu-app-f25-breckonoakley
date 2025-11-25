@@ -36,6 +36,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         learn.h learn.cpp learn.ui
         MORSEENUM.h
         morseplaintextedit.h morseplaintextedit.cpp
+        wordsearch.h wordsearch.cpp wordsearch.ui
 
     )
 # Define target properties for Android with Qt 6 as:

@@ -14,6 +14,26 @@ GameSelector::GameSelector(QWidget *parent)
             , &QPushButton::clicked
             , this
             , [this](){emit homeButtonPressed();});
+
+    connect(ui->eyeSpyButton
+            , &QPushButton::clicked
+            , this
+            , &GameSelector::eyeSpyClicked);
+
+    connect(ui->listenButton
+            , &QPushButton::clicked
+            , this
+            , &GameSelector::listenClicked);
+
+    connect(ui->wordSearchButton
+            , &QPushButton::clicked
+            , this
+            , &GameSelector::wordSearchClicked);
+
+    connect(ui->timeTrialButton
+            , &QPushButton::clicked
+            , this
+            , &GameSelector::timeTrialClicked);
 }
 
 GameSelector::~GameSelector()

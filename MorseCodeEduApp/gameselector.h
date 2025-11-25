@@ -20,6 +20,10 @@ private:
 
 signals:
     void homeButtonPressed();
+    void wordSearchClicked();
+    void eyeSpyClicked();
+    void timeTrialClicked();
+    void listenClicked();
 };
 
 #endif // GAMESELECTOR_H

@@ -12,6 +12,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     ui->stackedWidget->addWidget(&homepageWindow);
     ui->stackedWidget->addWidget(&translatorWindow);
     ui->stackedWidget->addWidget(&learnWindow);
+    ui->stackedWidget->addWidget(&wordSearchWindow);
 
     ui->stackedWidget->setCurrentWidget(&homepageWindow);
 
@@ -41,6 +42,11 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
 
+    connect(&gameSelectorWindow
+            , &GameSelector::wordSearchClicked
+            , this
+            , [this](){ui->stackedWidget->setCurrentWidget(&wordSearchWindow);});
+
     connect(&learnWindow
             , &Learn::homeButtonPressed
             , this
@@ -55,6 +61,12 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , &Translator::homeButtonPressed
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+
+    connect(&wordSearchWindow
+            , &WordSearch::homeButtonPressed
+            , this
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+
 }
 
 MainWindow::~MainWindow()
