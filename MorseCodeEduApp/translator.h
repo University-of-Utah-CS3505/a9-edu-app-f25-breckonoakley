@@ -37,8 +37,10 @@ public slots:
     void switchTextEditorLabel();
 
     void translateText();
+    void getTranslationCharSize();
     void appendTranslation(QString translatedText);
     void deleteInvalidMorseCharacter();
+    void deletePressed();
 };
 
 #endif // TRANSLATOR_H

@@ -5,29 +5,95 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 {
 }
 
-void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event)
-{
+void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
+    if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
+
+        // handle delete of English Char
+        if (mode){
+
+            // 1. Perform the actual deletion
+            QPlainTextEdit::keyPressEvent(event);
+
+            // 2. Now get the UPDATED text
+            QString updatedText = this->toPlainText();
+
+            // 3. Emit the updated text
+            emit deletePressedEnglish(updatedText);
+
+            return;
+        }
+        // handle delete of Morse Char
+        else{
+            QString before = this->toPlainText();
+            QString deletedText;
+
+            if (!before.isEmpty())
+            {
+                // last character before deletion
+                deletedText = QString(before.back());
+            }
+            else{
+                deletedText = "";
+            }
+
+            // emit DELETED CHARACTER ONLY
+            emit deletePressedMorse(deletedText);
+
+            // now perform the actual deletion
+            QPlainTextEdit::keyPressEvent(event);
+
+            return;
+        }
+    }
+
     QString text = event->text();
 
     if (!text.isEmpty())
     {
         QChar c = text.at(0);
 
-        // Allow space explicitly
         if (c == ' ') {
-            insertPlainText(" ");
+            // Handle english space
+            if (mode){
+                insertPlainText(" ");
+                QString text = this->toPlainText();
+                emit spacePressedEnglish(text);
+                return;
+            }
+            // Handle morse space
+            else{
+                QString text = this->toPlainText();
+
+                // Check for triple space BEFORE inserting another space
+                if (text.endsWith("  ")) {
+                    emit threeSpacesPressed();
+                    return;
+                }
+                else if (text.endsWith(" ")){
+                    emit twoSpacesPressed();
+                    return;
+                }
+                else{
+                    emit spacePressed();
+                    insertPlainText(" ");
+                    return;
+                }
+            }
+        }
+
+        // Handle Character
+        if (c.isLetter()) {
+            insertPlainText(QString(c).toUpper());
+            emit letterKeyPressed(this->toPlainText());
             return;
         }
 
-        // Accept only ASCII letters A–Z
-        if (c.isLetter()) {
-
-            // Insert uppercase version
-            insertPlainText(QString(c).toUpper());
-        }
+        // ignore everything else
         return;
     }
 
-    // Non-text keys (arrows, delete, backspace, etc.)
+    // Non-text navigation keys
     QPlainTextEdit::keyPressEvent(event);
 }
+
+
