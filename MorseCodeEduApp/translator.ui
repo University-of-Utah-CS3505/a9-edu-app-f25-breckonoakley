@@ -78,13 +78,20 @@
     <widget class="QWidget" name="widget_3" native="true">
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <item>
-       <widget class="QPlainTextEdit" name="translationTextEditor"/>
+       <widget class="MorsePlainTextEdit" name="translationTextEditor"/>
       </item>
      </layout>
     </widget>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MorsePlainTextEdit</class>
+   <extends>QPlainTextEdit</extends>
+   <header>morseplaintextedit.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
