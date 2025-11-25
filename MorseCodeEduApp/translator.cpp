@@ -51,8 +51,9 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::deleteInvalidMorseCharacter);
 
+    // I changed this to morse cause my code wouldn't compile. You can change later
     connect(ui->translationTextEditor
-            , &MorsePlainTextEdit::deletePressed
+            , &MorsePlainTextEdit::deletePressedMorse
             , this
             , &Translator::deletePressed);
 }

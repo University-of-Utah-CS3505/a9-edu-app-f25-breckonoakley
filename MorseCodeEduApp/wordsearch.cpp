@@ -120,19 +120,38 @@ void WordSearch::displayCellEntered(int row, int col){
             items.push_back(ui->tableWidget->item(startRow,startCol));
             if(direction == horizontal){
                 if(dy > 0){
-                    for(int i = startRow+1; i < row; i++){
-                        items.push_back(ui->tableWidget->item(i,col));
+                    for(int i = startRow+1; i < col; i++){
+                        items.push_back(ui->tableWidget->item(row,i));
+                    }
+                }
+                else{
+                    for(int i = startRow-1; i >= 0; i--){
+                        items.push_back(ui->tableWidget->item(row,i));
                     }
                 }
             }
             else if(direction == vertical){
-                for(int i = startCol+1; i < col; i++){
-                    items.push_back(ui->tableWidget->item(row,i));
+                if(dx > 0){
+                    for(int i = startCol+1; i < row; i++){
+                        items.push_back(ui->tableWidget->item(i,col));
+                    }
+                }
+                else{
+                    for(int i = startCol-1; i >= 0; i--){
+                        items.push_back(ui->tableWidget->item(i,col));
+                    }
                 }
             }
             else if(direction == diagonal){
-                for(int i = startRow+1; i < row; i++){
-                    items.push_back(ui->tableWidget->item(i,i));
+                if(dx > 0){
+                    for(int i = startRow+1; i < row; i++){
+                        items.push_back(ui->tableWidget->item(i,i));
+                    }
+                }
+                else{
+                    for(int i = startRow-1; i >= 0; i--){
+                        items.push_back(ui->tableWidget->item(i,i));
+                    }
                 }
             }
             currentDirection = direction;
@@ -144,9 +163,7 @@ void WordSearch::displayCellEntered(int row, int col){
             items.push_back(ui->tableWidget->item(row,col));
         }
     }
-    else{
 
-    }
 }
 WordSearch::~WordSearch()
 {
