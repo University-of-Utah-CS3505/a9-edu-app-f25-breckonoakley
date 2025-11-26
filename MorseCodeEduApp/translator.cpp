@@ -137,7 +137,7 @@ void Translator::getTranslationCharSize(){
 
 void Translator::appendTranslation(QString translatedText){
     std::cout << "append translation start " << translatedText.toStdString() << std::endl;
-    ui->translatedTextLabel->setText(ui->translatedTextLabel->text().append(translatedText));
+    ui->translatedTextLabel->setText(translatedText);
 }
 
 void Translator::deleteInvalidMorseCharacter(){
