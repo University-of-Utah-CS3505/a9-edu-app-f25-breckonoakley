@@ -65,11 +65,6 @@ int startCol;
 
 QVector<QTableWidgetItem*> items;
 
-void WordSearch::mouseReleaseEvent(QMouseEvent *event){
-    mouseClicked = false;
-    qDebug() << "Mouse Released";
-}
-
 void WordSearch::displayCellPressed(int row, int col){
     mouseClicked = true;
     QColor highLightColor = QColor("lightblue");
@@ -181,7 +176,7 @@ void WordSearch::highlightCell(int row, int col, QColor color){
 bool WordSearch::eventFilter(QObject *object, QEvent *event){
     if(event->type() == QEvent::MouseButtonRelease){
         if(object == ui->tableWidget->viewport()){
-            for(auto item : items){
+            for(auto item : std::as_const(items)){
                 letters.push_back(item->text());
             }
 
