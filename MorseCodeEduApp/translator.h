@@ -40,7 +40,12 @@ public slots:
     void getTranslationCharSize();
     void appendTranslation(QString translatedText);
     void deleteInvalidMorseCharacter();
-    void deletePressed();
+    void deletePressed(QString& text);
+
+    // Appending Morse Endings slors
+    // void endSentence();
+    // void endWord();
+    // void endLetter();
 };
 
 #endif // TRANSLATOR_H

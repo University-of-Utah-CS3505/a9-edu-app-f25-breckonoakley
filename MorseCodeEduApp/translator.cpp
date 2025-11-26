@@ -51,11 +51,40 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::deleteInvalidMorseCharacter);
 
-    // I changed this to morse cause my code wouldn't compile. You can change later
+    // Deletion Connect Calls
     connect(ui->translationTextEditor
             , &MorsePlainTextEdit::deletePressedMorse
             , this
             , &Translator::deletePressed);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::deletePressedEnglish
+            , &model
+            , &MorseCodeModel::translatorTranslateEnglish);
+
+    // Space Pressed Connect Calls
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::threeSpacesPressed
+    //         , this
+    //         , &Translator::endSentence);
+
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::twoSpacesPressed
+    //         , this
+    //         , &Translator::endWord);
+
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::spacePressed
+    //         , this
+    //         , &Translator::endLetter);
+
+
+    // Letter + " " Pressed
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::letterKeyPressed
+            , &model
+            , &MorseCodeModel::translatorTranslateEnglish);
+
 }
 
 Translator::~Translator()
@@ -116,14 +145,12 @@ void Translator::deleteInvalidMorseCharacter(){
     ui->translationTextEditor->setPlainText(text);
 }
 
-void Translator::deletePressed(){
-    if(!inEnglishTypingMode){
-        QString text = ui->translationTextEditor->toPlainText();
-        if (text[text.size()] == ' '){
-            emit translateMorseChar(text.right(text.lastIndexOf(' ')));
-        }
-    }else{
-        // emit translateFullText();
+void Translator::deletePressed(QString& text){
+    if (text == "" || text != " "){
+        return;
     }
+    QString newText = ui->textEditorLabel->text();
+    newText = newText.left(newText.size() - 1);
+    ui->textEditorLabel->setText(newText);
 }
 
