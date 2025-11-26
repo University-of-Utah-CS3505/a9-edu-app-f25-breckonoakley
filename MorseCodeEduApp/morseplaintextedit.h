@@ -18,7 +18,7 @@ protected:
 
 signals:
     void deletePressedEnglish(QString text);
-    void deletePressedMorse(QString text);
+    void deletePressedMorse(QString& text);
 
     void spacePressedEnglish(QString text);
     void spacePressedMorse(QString text);
