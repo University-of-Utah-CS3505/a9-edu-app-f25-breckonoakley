@@ -6,6 +6,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     , ui(new Ui::MainWindow)
     , model(model)
     , translatorWindow(model)
+    , wordSearchWindow(model)
 {
     ui->setupUi(this);
     ui->stackedWidget->addWidget(&gameSelectorWindow);

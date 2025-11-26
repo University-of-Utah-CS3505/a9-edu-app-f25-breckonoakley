@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include <qtablewidget.h>
+#include <morsecodemodel.h>
+#include <wordsearchmodel.h>
 
 namespace Ui {
 class WordSearch;
@@ -17,11 +19,13 @@ class WordSearch : public QWidget
     Q_OBJECT
 
 public:
-    explicit WordSearch(QWidget *parent = nullptr);
+    explicit WordSearch(MorseCodeModel& model, QWidget *parent = nullptr);
     ~WordSearch();
 
 private:
     Ui::WordSearch *ui;
+    WordSearchModel *wordModel;
+
     bool mouseClicked;
     QVector<QString> letters;
 

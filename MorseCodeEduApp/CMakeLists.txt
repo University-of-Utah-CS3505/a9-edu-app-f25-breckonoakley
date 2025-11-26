@@ -22,6 +22,8 @@ set(PROJECT_SOURCES
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    find_package(Qt6 REQUIRED COMPONENTS Core)
+
     qt_add_executable(MorseCodeEduApp
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
@@ -37,6 +39,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MORSEENUM.h
         morseplaintextedit.h morseplaintextedit.cpp
         wordsearch.h wordsearch.cpp wordsearch.ui
+        wordsearchmodel.h wordsearchmodel.cpp
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -60,6 +63,7 @@ endif()
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt6::Core)
 
 target_include_directories(MorseCodeEduApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}

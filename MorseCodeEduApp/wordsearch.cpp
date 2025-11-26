@@ -4,11 +4,12 @@
 
 using namespace DIRECTIONENUM;
 
-WordSearch::WordSearch(QWidget *parent)
+WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::WordSearch)
 {
     ui->setupUi(this);
+    wordModel = new WordSearchModel(model);
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
