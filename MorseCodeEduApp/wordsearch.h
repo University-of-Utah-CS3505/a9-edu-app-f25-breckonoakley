@@ -32,7 +32,7 @@ signals:
 public slots:
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
-    void displayWordSearch(QStringList letterGrid);
+    void displayWordSearch(QVector<QVector<QString>> letterGrid);
     void displayWordList(QSet<QString> wordList);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
 };

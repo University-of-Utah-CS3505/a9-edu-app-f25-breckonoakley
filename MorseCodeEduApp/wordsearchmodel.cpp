@@ -4,10 +4,17 @@ using namespace DIRECTIONENUM;
 
 WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
     : QObject{parent}
-{}
+    , morseModel(model)
+{
+    connect(&morseModel
+            , &MorseCodeModel::displayTranslation
+            , this
+            , &WordSearchModel::createMorseGrid);
+}
+
 
 void WordSearchModel::createWordSearch(){
-    letterGrid = {
+    QStringList defaultGrid = {
         "HAPPYA",
         "ZEUNQB",
         "ASLPNC",
@@ -15,11 +22,32 @@ void WordSearchModel::createWordSearch(){
         "ENSZOE",
         "YOUNGF"
     };
+
+    letterGrid.resize(defaultGrid.size());
+
+    for(int row = 0; row < defaultGrid.size(); row++){
+        letterGrid[row].resize(defaultGrid[row].size());
+        QString rowAsString = defaultGrid[row];
+        morseModel.translatorTranslateEnglish(rowAsString);
+
+        for(int col = 0; col < defaultGrid.size(); col++){
+            letterGrid[row][col] = defaultGrid[row][col];
+        }
+    }
+
     wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
-    emit currentLetterGrid(letterGrid);
+    // emit currentLetterGrid(letterGrid);
     emit currentWordList(wordList);
 }
 
+void WordSearchModel::createMorseGrid(QString morseStringRow){
+    QVector<QString> row = morseStringRow.split(" ");
+    morseGrid.append(row);
+
+    if(morseGrid.size() == letterGrid.size()){
+        emit currentLetterGrid(morseGrid);
+    }
+}
 
 void WordSearchModel::mouseReleaseLogic(){
     mouseClicked = false;
@@ -27,7 +55,7 @@ void WordSearchModel::mouseReleaseLogic(){
     emit selectedCells(currentSelectedCells);
 
     QString selectedWord;
-    for(auto point : currentSelectedCells){
+    for(auto point : std::as_const(currentSelectedCells)){
         int row = point.x();
         int col = point.y();
         selectedWord += letterGrid[row][col];
@@ -65,8 +93,9 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
     else if(abs(dx) == abs(dy)){
         direction = diagonal;
     }
-    else
+    else{
         return;
+    }
 
     emit unhighlightCells(currentSelectedCells);
     currentSelectedCells.clear();

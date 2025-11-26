@@ -17,10 +17,12 @@ public:
     explicit WordSearchModel(MorseCodeModel &model, QObject *parent = nullptr);
 
 private:
+    MorseCodeModel& morseModel;
     bool mouseClicked = false;
     int startRow;
     int startCol;
-    QStringList letterGrid;
+    QVector<QVector<QString>> letterGrid;
+    QVector<QVector<QString>> morseGrid;
     QSet<QString> wordList;
     QVector<QPoint> currentSelectedCells;
 
@@ -29,7 +31,7 @@ signals:
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
-    void currentLetterGrid(QStringList letterGrid);
+    void currentLetterGrid(QVector<QVector<QString>> letterGrid);
     void currentWordList(QSet<QString> wordList);
 
 public slots:
@@ -37,6 +39,7 @@ public slots:
     void cellEnteredLogic(int row, int col);
     void mouseReleaseLogic();
     void createWordSearch();
+    void createMorseGrid(QString morseStringRow);
 };
 
 #endif // WORDSEARCHMODEL_H
