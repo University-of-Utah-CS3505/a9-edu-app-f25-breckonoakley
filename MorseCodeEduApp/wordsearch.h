@@ -2,6 +2,7 @@
 #define WORDSEARCH_H
 
 #include <QWidget>
+#include <qtablewidget.h>
 
 namespace Ui {
 class WordSearch;
@@ -24,8 +25,11 @@ private:
     bool mouseClicked;
     QVector<QString> letters;
 
+    void resetColors(QColor);
+    void highlightCell(int, int, QColor);
+
 protected:
-    void mouseReleaseEvent(QMouseEvent *event) override;
+    bool eventFilter(QObject *object, QEvent *event) override;
 
 signals:
     void homeButtonPressed();
