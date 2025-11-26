@@ -61,7 +61,7 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
 
 }
 
-void WordSearch::displayWordSearch(QStringList letterGrid) {
+void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid) {
     ui->tableWidget->setRowCount(letterGrid.size());
     ui->tableWidget->setColumnCount(letterGrid.size());
     ui->tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -70,9 +70,10 @@ void WordSearch::displayWordSearch(QStringList letterGrid) {
     for (int row = 0; row < letterGrid.size(); row++){
         for(int col = 0; col < letterGrid.size(); col++){
             QTableWidgetItem* letter = new QTableWidgetItem;
-            letter->setText(QString(letterGrid[row][col]));
+            QString letterText = letterGrid[row][col];
+            letter->setText(letterText);
             letter->setTextAlignment(Qt::AlignCenter);
-            letter->setBackground(QBrush(QColor("darkGray")));
+            letter->setBackground(QBrush(QColor("black")));
             ui->tableWidget->setItem(row, col, letter);
         }
     }
@@ -95,7 +96,7 @@ void WordSearch::unhighlightCells(QVector<QPoint> cells){
             cell->setBackground(QBrush(QColor("green")));
         }
         else{
-            cell->setBackground(QBrush(QColor("darkGray")));
+            cell->setBackground(QBrush(QColor("black")));
         }
     }
 }
@@ -121,7 +122,7 @@ void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
 }
 
 void WordSearch::highlightSingleCell(int row, int col){
-    ui->tableWidget->item(row, col)->setBackground(QBrush(QColor("lightblue")));
+    ui->tableWidget->item(row, col)->setBackground(QBrush(QColor("darkCyan")));
 }
 
 bool WordSearch::eventFilter(QObject *object, QEvent *event){
