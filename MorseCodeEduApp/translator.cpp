@@ -16,6 +16,9 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     ui->switchTranslationsButton->setIcon(QIcon(":/imageFiles/swap.png"));
     ui->switchTranslationsButton->setIconSize(QSize(35,35));
 
+    ui->translationTextEditor->setPlaceholderText("Type below...");
+
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
