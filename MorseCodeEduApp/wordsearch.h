@@ -33,7 +33,8 @@ public slots:
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
     void displayWordSearch(QStringList letterGrid);
-    void highlightCorrectWord(QVector<QPoint> cells);
+    void displayWordList(QSet<QString> wordList);
+    void highlightCorrectWord(QVector<QPoint> cells, QString word);
 };
 
 #endif // WORDSEARCH_H

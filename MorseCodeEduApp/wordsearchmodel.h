@@ -21,14 +21,16 @@ private:
     int startRow;
     int startCol;
     QStringList letterGrid;
+    QSet<QString> wordList;
     QVector<QPoint> currentSelectedCells;
 
 signals:
     void highlightCell(int row, int col);
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
-    void highlightCorrectWord(QVector<QPoint> cells);
+    void highlightCorrectWord(QVector<QPoint> cells, QString word);
     void currentLetterGrid(QStringList letterGrid);
+    void currentWordList(QSet<QString> wordList);
 
 public slots:
     void cellPressedLogic(int row, int col);

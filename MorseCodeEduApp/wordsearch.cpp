@@ -50,6 +50,11 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , &WordSearch::displayWordSearch);
 
     connect(wordModel
+            , &WordSearchModel::currentWordList
+            , this
+            , &WordSearch::displayWordList);
+
+    connect(wordModel
             , &WordSearchModel::highlightCorrectWord
             , this
             , &WordSearch::highlightCorrectWord);
@@ -73,6 +78,12 @@ void WordSearch::displayWordSearch(QStringList letterGrid) {
     }
 }
 
+void WordSearch::displayWordList(QSet<QString> wordList) {
+    for(auto word : wordList){
+        ui->listWidget->addItem(word);
+    }
+}
+
 void WordSearch::unhighlightCells(QVector<QPoint> cells){
     for(auto point : cells){
         int row = point.x();
@@ -89,7 +100,7 @@ void WordSearch::unhighlightCells(QVector<QPoint> cells){
     }
 }
 
-void WordSearch::highlightCorrectWord(QVector<QPoint> cells){
+void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
     for(auto point : cells){
         int row = point.x();
         int col = point.y();
@@ -98,10 +109,15 @@ void WordSearch::highlightCorrectWord(QVector<QPoint> cells){
         cell->setData(Qt::UserRole, true); // Assigns a boolean to the backend of the cell
 
         cell->setBackground(QBrush(QColor("green")));
-        QFont font = cell->font();
-        font.setBold(true);
-        cell->setFont(font);
+        QFont gridFont = cell->font();
+        gridFont.setBold(true);
+        cell->setFont(gridFont);
     }
+
+    QList<QListWidgetItem*> list = ui->listWidget->findItems(word, Qt::MatchExactly);
+    QFont listFont = list.front()->font();
+    listFont.setStrikeOut(true);
+    list.front()->setFont(listFont);
 }
 
 void WordSearch::highlightSingleCell(int row, int col){

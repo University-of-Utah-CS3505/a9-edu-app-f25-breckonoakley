@@ -15,7 +15,9 @@ void WordSearchModel::createWordSearch(){
         "ENSZOE",
         "YOUNGF"
     };
+    wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
     emit currentLetterGrid(letterGrid);
+    emit currentWordList(wordList);
 }
 
 
@@ -31,8 +33,8 @@ void WordSearchModel::mouseReleaseLogic(){
         selectedWord += letterGrid[row][col];
     }
     qDebug() << "Word: " << selectedWord;
-    if(selectedWord == QString("HAPPY")){
-        emit highlightCorrectWord(currentSelectedCells);
+    if(wordList.contains(selectedWord)){
+        emit highlightCorrectWord(currentSelectedCells, selectedWord);
     }
 }
 
