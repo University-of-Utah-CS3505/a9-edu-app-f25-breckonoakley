@@ -10,7 +10,7 @@ namespace Ui {
 class WordSearch;
 }
 
-namespace DIRECTIONENUM {
+namespace DIRECTIONENUM2 {
     enum Direction{horizontal, vertical, diagonal, none};
 }
 
@@ -26,23 +26,18 @@ private:
     Ui::WordSearch *ui;
     WordSearchModel *wordModel;
 
-    bool mouseClicked;
-    QVector<QString> letters;
-
-    void resetColors(QColor);
-    void highlightCell(int, int, QColor);
-
 protected:
     bool eventFilter(QObject *object, QEvent *event) override;
 
 signals:
     void homeButtonPressed();
-    void cellPressed(int row, int col);
-    void cellEntered(int row, int col);
+    void mouseRelease();
 
 public slots:
-    void displayCellPressed(int row, int col);
-    void displayCellEntered(int row, int col);
+    void unhighlightCells(QVector<QPoint> cells);
+    void highlightSingleCell(int row, int col);
+    void displayWordSearch(QStringList letterGrid);
+    void highlightCorrectWord(QVector<QPoint> cells);
 };
 
 #endif // WORDSEARCH_H

@@ -2,7 +2,7 @@
 #include "ui_wordsearch.h"
 #include <QDebug>
 
-using namespace DIRECTIONENUM;
+using namespace DIRECTIONENUM2;
 
 WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
@@ -15,45 +15,59 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     ui->homeButton->setIconSize(QSize(35,35));
 
     ui->tableWidget->viewport()->installEventFilter(this);
-    mouseClicked = false;
 
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
             , [this](){emit homeButtonPressed();});
 
+    connect(ui->startButton
+            , &QPushButton::clicked
+            , wordModel
+            , &WordSearchModel::createWordSearch);
+
     connect(ui->tableWidget
             , &QTableWidget::cellPressed
-            , this
-            , [this](int row, int col){emit cellPressed(row, col);});
+            , wordModel
+            , &WordSearchModel::cellPressedLogic);
 
     connect(ui->tableWidget
             , &QTableWidget::cellEntered
+            , wordModel
+            , &WordSearchModel::cellEnteredLogic);
+
+    connect(wordModel
+            , &WordSearchModel::unhighlightCells
             , this
-            , [this](int row, int col){emit cellEntered(row, col);});
+            , &WordSearch::unhighlightCells);
 
-    connect(this
-            , &WordSearch::cellPressed
+    connect(wordModel
+            , &WordSearchModel::highlightCell
             , this
-            , &WordSearch::displayCellPressed);
+            , &WordSearch::highlightSingleCell);
 
-    connect(this
-            , &WordSearch::cellEntered
+    connect(wordModel
+            , &WordSearchModel::currentLetterGrid
             , this
-            , &WordSearch::displayCellEntered);
+            , &WordSearch::displayWordSearch);
 
-    QStringList wordSearch = {
-        "HAPPY",
-        "ZEUNQ",
-        "ASLPN",
-        "QBLLY",
-        "ENSZO"
-    };
+    connect(wordModel
+            , &WordSearchModel::highlightCorrectWord
+            , this
+            , &WordSearch::highlightCorrectWord);
 
-    for (int row = 0; row < wordSearch.size(); row++){
-        for(int col = 0; col < wordSearch.size(); col++){
+}
+
+void WordSearch::displayWordSearch(QStringList letterGrid) {
+    ui->tableWidget->setRowCount(letterGrid.size());
+    ui->tableWidget->setColumnCount(letterGrid.size());
+    ui->tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tableWidget->verticalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+
+    for (int row = 0; row < letterGrid.size(); row++){
+        for(int col = 0; col < letterGrid.size(); col++){
             QTableWidgetItem *letter = new QTableWidgetItem;
-            letter->setText(QString(wordSearch[row][col]));
+            letter->setText(QString(letterGrid[row][col]));
             letter->setTextAlignment(Qt::AlignCenter);
             letter->setBackground(QBrush(QColor("darkGray")));
             ui->tableWidget->setItem(row, col, letter);
@@ -61,128 +75,45 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     }
 }
 
-int startRow;
-int startCol;
+void WordSearch::unhighlightCells(QVector<QPoint> cells){
+    for(auto point : cells){
+        int row = point.x();
+        int col = point.y();
+        QTableWidgetItem* cell = ui->tableWidget->item(row, col);
 
-QVector<QTableWidgetItem*> items;
-
-void WordSearch::displayCellPressed(int row, int col){
-    mouseClicked = true;
-    QColor highLightColor = QColor("lightblue");
-    resetColors(QColor("darkGray"));
-    letters.clear();
-    items.clear();
-
-    if(!items.contains(ui->tableWidget->item(row,col))){
-        items.push_back(ui->tableWidget->item(row,col));
-        highlightCell(row, col, highLightColor);
-    }
-    startRow = row;
-    startCol = col;
-
-}
-
-void WordSearch::displayCellEntered(int row, int col){
-    QColor highLightColor = QColor("lightblue");
-    if(mouseClicked){
-        int dx = row - startRow;
-        int dy = col - startCol;
-
-        Direction direction;
-
-        if(dx == 0 && dy != 0){
-            direction = horizontal;
+        bool isCorrect = cell->data(Qt::UserRole).toBool();
+        if(isCorrect){
+            cell->setBackground(QBrush(QColor("green")));
         }
-        else if(dy == 0 && dx != 0){
-            direction = vertical;
+        else{
+            cell->setBackground(QBrush(QColor("darkGray")));
         }
-        else if(abs(dx) == abs(dy)){
-            direction = diagonal;
-        }
-        else
-            return;
-
-        resetColors(QColor("darkGray"));
-
-        items.clear();
-        highlightCell(startRow, startCol, highLightColor);
-
-        if(direction == horizontal){
-            if(dy > 0){
-                for(int i = startCol+1; i <= col; i++){
-                    highlightCell(row, i, highLightColor);
-                }
-            }
-            else{
-                for(int i = startCol-1; i >= col; i--){
-                    highlightCell(row, i, highLightColor);
-                }
-            }
-        }
-        else if(direction == vertical){
-            if(dx > 0){
-                for(int i = startRow+1; i <= row; i++){
-                    highlightCell(i, col, highLightColor);
-                }
-            }
-            else{
-                for(int i = startRow-1; i >= row; i--){
-                    highlightCell(i, col, highLightColor);
-                }
-            }
-        }
-        else if(direction == diagonal){
-            int colIndex = startCol;
-            if(dx > 0 && dy > 0){
-                for(int i = startRow+1; i <= row; i++){
-                    colIndex++;
-                    highlightCell(i, colIndex, highLightColor);
-                }
-            }
-            else if(dx > 0 && dy < 0){
-                for(int i = startRow+1; i <= row; i++){
-                    colIndex--;
-                    highlightCell(i, colIndex, highLightColor);
-                }
-            }
-            else if(dx < 0 && dy > 0){
-                for(int i = startRow-1; i >= row; i--){
-                    colIndex++;
-                    highlightCell(i, colIndex, highLightColor);
-                }
-            }
-            else{
-                for(int i = startRow-1; i >= row; i--){
-                    colIndex--;
-                    highlightCell(i, colIndex, highLightColor);
-                }
-            }
-        }
-    }
-
-}
-
-void WordSearch::resetColors(QColor color){
-    for(auto item : std::as_const(items)){
-        item->setBackground(QBrush(QColor("darkGray")));
     }
 }
 
-void WordSearch::highlightCell(int row, int col, QColor color){
-    QTableWidgetItem* letterBox = ui->tableWidget->item(row, col);
-    items.push_back(letterBox);
-    letterBox->setBackground(QBrush(color));
+void WordSearch::highlightCorrectWord(QVector<QPoint> cells){
+    for(auto point : cells){
+        int row = point.x();
+        int col = point.y();
+        QTableWidgetItem* cell = ui->tableWidget->item(row, col);
+
+        cell->setData(Qt::UserRole, true); // Assigns a boolean to the backend of the cell
+
+        cell->setBackground(QBrush(QColor("green")));
+        QFont font = cell->font();
+        font.setBold(true);
+        cell->setFont(font);
+    }
+}
+
+void WordSearch::highlightSingleCell(int row, int col){
+    ui->tableWidget->item(row, col)->setBackground(QBrush(QColor("lightblue")));
 }
 
 bool WordSearch::eventFilter(QObject *object, QEvent *event){
     if(event->type() == QEvent::MouseButtonRelease){
         if(object == ui->tableWidget->viewport()){
-            for(auto item : std::as_const(items)){
-                letters.push_back(item->text());
-            }
-
-            qDebug() << letters;
-            mouseClicked = false;
+            wordModel->mouseReleaseLogic();
         }
     }
     return false;

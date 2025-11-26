@@ -3,6 +3,12 @@
 
 #include <QObject>
 #include <morsecodemodel.h>
+#include <qcolor.h>
+#include <qtablewidget.h>
+
+namespace DIRECTIONENUM {
+    enum Direction{horizontal, vertical, diagonal, none};
+}
 
 class WordSearchModel : public QObject
 {
@@ -10,7 +16,25 @@ class WordSearchModel : public QObject
 public:
     explicit WordSearchModel(MorseCodeModel &model, QObject *parent = nullptr);
 
+private:
+    bool mouseClicked = false;
+    int startRow;
+    int startCol;
+    QStringList letterGrid;
+    QVector<QPoint> currentSelectedCells;
+
 signals:
+    void highlightCell(int row, int col);
+    void unhighlightCells(QVector<QPoint> cells);
+    void selectedCells(QVector<QPoint> cells);
+    void highlightCorrectWord(QVector<QPoint> cells);
+    void currentLetterGrid(QStringList letterGrid);
+
+public slots:
+    void cellPressedLogic(int row, int col);
+    void cellEnteredLogic(int row, int col);
+    void mouseReleaseLogic();
+    void createWordSearch();
 };
 
 #endif // WORDSEARCHMODEL_H
