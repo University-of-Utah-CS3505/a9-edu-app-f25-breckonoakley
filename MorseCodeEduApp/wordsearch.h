@@ -10,10 +10,6 @@ namespace Ui {
 class WordSearch;
 }
 
-namespace DIRECTIONENUM2 {
-    enum Direction{horizontal, vertical, diagonal, none};
-}
-
 class WordSearch : public QWidget
 {
     Q_OBJECT

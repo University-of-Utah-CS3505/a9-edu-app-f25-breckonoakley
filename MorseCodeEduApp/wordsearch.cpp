@@ -2,8 +2,6 @@
 #include "ui_wordsearch.h"
 #include <QDebug>
 
-using namespace DIRECTIONENUM2;
-
 WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::WordSearch)
@@ -66,7 +64,7 @@ void WordSearch::displayWordSearch(QStringList letterGrid) {
 
     for (int row = 0; row < letterGrid.size(); row++){
         for(int col = 0; col < letterGrid.size(); col++){
-            QTableWidgetItem *letter = new QTableWidgetItem;
+            QTableWidgetItem* letter = new QTableWidgetItem;
             letter->setText(QString(letterGrid[row][col]));
             letter->setTextAlignment(Qt::AlignCenter);
             letter->setBackground(QBrush(QColor("darkGray")));
