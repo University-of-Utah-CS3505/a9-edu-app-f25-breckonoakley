@@ -81,7 +81,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
         }
 
         // Handle Character
-        if (c.isLetter()) {
+        if (c.isLetter() || c == '-' || c == '.') {
             insertPlainText(QString(c).toUpper());
             emit letterKeyPressed(this->toPlainText());
             return;
