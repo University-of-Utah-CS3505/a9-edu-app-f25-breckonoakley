@@ -18,36 +18,46 @@ public:
     explicit MorseCodeModel(QObject *parent = nullptr);
 
 private:
-    map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;
-    map<vector<MORSEENUM::Morse>, QString> morseToEnglishMap;
-
-    QChar morseDot;
-    QChar morseDash;
-    QChar morseSpace;
-    QString morsePeriod;
-
     void buildMaps();
 
-    bool checkEnglishInputMatchesMorseChar(const QString& englishChar, const QString& morseChar);
-    bool checkMorseInputMatchesEnglishChar(const QString& morseChar, const QString& englishChar);
-    bool validMorseChar(const QString& morseChar);
-    bool validMorseChar(const vector<MORSEENUM::Morse>& morseCharVector);
-
-    // QString translateMorseToEnglish(const QString& morseText);
-    QString translateEnglishToMorse(const QString& englishText);
-    QString translateMorseCharToEnglishChar(const QString& morseText);
     QString convertMorseTextVectorToString(const vector<MORSEENUM::Morse>& morseText);
     void fillMorseTextVectorFromMorse(const QString& morseText, vector<MORSEENUM::Morse>& morseVector);
     void fillMorseTextVectorFromEnglish(const QString& englishText, vector<MORSEENUM::Morse>& morseVector);
     void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
+protected:
+    map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;
+    map<vector<MORSEENUM::Morse>, QString> morseToEnglishMap;
+    QChar morseDot;
+    QChar morseDash;
+    QChar morseSpace;
+    QString morsePeriod;
+
+
+    bool checkEnglishInputMatchesMorseChar(const QString& englishChar, const QString& morseChar);
+    bool checkMorseInputMatchesEnglishChar(const QString& morseChar, const QString& englishChar);
+    bool validMorseChar(const QString& morseChar);
+    bool validEnglishText(const QString& englishText);
+    bool validMorseCharVector(const vector<MORSEENUM::Morse>& morseCharVector);
+
+    // QString translateMorseToEnglish(const QString& morseText);
+    QString translateEnglishTextToMorseText(const QString& englishText);
+    QString translateMorseCharToEnglishChar(const QString& morseChar);
+
+
 signals:
-    void invalidMorseInput();
+    void isValidMorseInput(bool valid);
+    void isValidEnglishInput(bool valid);
+    void inputsMatchCorrectTranslation(bool translationsMatch);
     void displayTranslation(QString translatedText);
 
 public slots:
     void translatorTranslateMorseChar(const QString& morse);
     void translatorTranslateEnglish(const QString& english);
+    void translatorIsValidMorseCharInput(const QString& morseChar);
+    void translatorIsValidEnglishInput(const QString& english);
+    void translatorMorseCharInputMatchesEnglish(const QString& morseChar, const QString& englishChar);
+    void translatorEnglishInputMatchesMorse(const QString& englishText, const QString& morseText);
 
 
 };

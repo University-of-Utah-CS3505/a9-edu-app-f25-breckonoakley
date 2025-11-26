@@ -50,7 +50,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , &Translator::appendTranslation);
 
     connect(&model
-            , &MorseCodeModel::invalidMorseInput
+            , &MorseCodeModel::isValidMorseInput
             , this
             , &Translator::deleteInvalidMorseCharacter);
 
