@@ -5,8 +5,16 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 {
 }
 
+void MorsePlainTextEdit::setMode(bool englishMode)
+{
+    mode = englishMode;
+    qDebug() << "inEnglishTypingMode =" << englishMode;
+}
+
 void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
     if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
+
+        qDebug() << "mode =" << mode;
 
         // handle delete of English Char
         if (mode){
@@ -17,8 +25,11 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             // 2. Now get the UPDATED text
             QString updatedText = this->toPlainText();
 
+            qDebug() << "emit deletePressedEnglish" << mode;
+
             // 3. Emit the updated text
             emit deletePressedEnglish(updatedText);
+
 
             return;
         }
@@ -56,7 +67,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             // Handle english space
             if (mode){
                 insertPlainText(" ");
-                emit letterKeyPressed(this->toPlainText());
+                emit letterKeyPressedEnglish(this->toPlainText());
                 return;
             }
             // Handle morse space
@@ -75,18 +86,32 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
                 else{
                     emit spacePressed();
                     insertPlainText(" ");
+                    emit letterKeyPressedMorse(this->toPlainText());
                     return;
                 }
             }
         }
 
         // Handle Character
-        if (c.isLetter() || c == '-' || c == '.') {
-            insertPlainText(QString(c).toUpper());
-            emit letterKeyPressed(this->toPlainText());
+        if (c.isLetter() || c == '-' || c == '.')
+        {
+            QString upperChar = QString(c).toUpper();
+
+            insertPlainText(upperChar);  // Inserts A–Z, ".", "-"
+
+            if (mode)
+            {
+                // Send ONLY the typed English char (already uppercase)
+                emit letterKeyPressedEnglish(upperChar);
+            }
+            else
+            {
+                // Send ONLY the typed Morse character ('.' or '-')
+                // emit letterKeyPressedMorse(upperChar);
+            }
+
             return;
         }
-
         // ignore everything else
         return;
     }

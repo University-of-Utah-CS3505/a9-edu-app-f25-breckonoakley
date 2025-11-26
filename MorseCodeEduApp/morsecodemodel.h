@@ -14,6 +14,8 @@ using std::vector;
 class MorseCodeModel : public QObject
 {
     Q_OBJECT
+    friend class LearnModel;
+
 public:
     explicit MorseCodeModel(QObject *parent = nullptr);
 
