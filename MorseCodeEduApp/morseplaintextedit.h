@@ -9,6 +9,7 @@ class MorsePlainTextEdit : public QPlainTextEdit
     Q_OBJECT
 public:
     explicit MorsePlainTextEdit(QWidget *parent = nullptr);
+    void setMode(bool englishMode);
 
 private:
     bool mode;
@@ -27,7 +28,9 @@ signals:
     void twoSpacesPressed();
     void spacePressed();
 
-    void letterKeyPressed(QString text);
+    void letterKeyPressedEnglish(QString text);
+    void letterKeyPressedMorse(QString text);
+
 };
 
 #endif // MORSEPLAINTEXTEDIT_H
