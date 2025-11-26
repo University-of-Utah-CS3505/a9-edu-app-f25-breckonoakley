@@ -1,9 +1,11 @@
 #include "learn.h"
 #include "ui_learn.h"
 
-Learn::Learn(QWidget *parent)
+Learn::Learn(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Learn)
+    , model(model)
+    , learnModel(model)
 {
     ui->setupUi(this);
 
