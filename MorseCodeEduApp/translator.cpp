@@ -73,10 +73,10 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     //         , this
     //         , &Translator::endWord);
 
-    // connect(ui->translationTextEditor
-    //         , &MorsePlainTextEdit::spacePressed
-    //         , this
-    //         , &Translator::endLetter);
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::spacePressed
+            , this
+            , &Translator::endLetterMorse);
 
 
     // Letter + " " Pressed
@@ -133,6 +133,7 @@ void Translator::getTranslationCharSize(){
 }
 
 void Translator::appendTranslation(QString translatedText){
+    std::cout << "append translation start " << translatedText.toStdString() << std::endl;
     ui->translatedTextLabel->setText(ui->translatedTextLabel->text().append(translatedText));
 }
 
@@ -152,5 +153,22 @@ void Translator::deletePressed(QString& text){
     QString newText = ui->textEditorLabel->text();
     newText = newText.left(newText.size() - 1);
     ui->textEditorLabel->setText(newText);
+}
+
+void Translator::endLetterMorse(){
+    QString text = ui->translationTextEditor->toPlainText();
+
+    QString lastLetter;
+    int i = text.length() - 1;
+
+    // iterate backward until space or start
+    while (i >= 0 && text[i] != ' ') {
+        lastLetter.prepend(text[i]);
+        i--;
+    }
+
+    qDebug() << "Last Morse letter:" << lastLetter;
+
+    emit translateMorseChar(lastLetter);
 }
 

@@ -45,7 +45,7 @@ public slots:
     // Appending Morse Endings slors
     // void endSentence();
     // void endWord();
-    // void endLetter();
+    void endLetterMorse();
 };
 
 #endif // TRANSLATOR_H
