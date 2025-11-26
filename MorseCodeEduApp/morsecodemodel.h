@@ -37,7 +37,8 @@ private:
     QString translateEnglishToMorse(const QString& englishText);
     QString translateMorseCharToEnglishChar(const QString& morseText);
     QString convertMorseTextVectorToString(const vector<MORSEENUM::Morse>& morseText);
-    void fillMorseTextVector(const QString& morseText, vector<MORSEENUM::Morse>& morseVector);
+    void fillMorseTextVectorFromMorse(const QString& morseText, vector<MORSEENUM::Morse>& morseVector);
+    void fillMorseTextVectorFromEnglish(const QString& englishText, vector<MORSEENUM::Morse>& morseVector);
     void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
 signals:
