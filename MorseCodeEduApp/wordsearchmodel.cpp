@@ -9,6 +9,7 @@ WordSearchModel::WordSearchModel(MorseCodeModel& model, QObject *parent)
 {
     isRunning = false;
     isMorseMode = true;
+    difficulty = normal;
     createFileWordList();
 }
 
@@ -371,4 +372,6 @@ void WordSearchModel::setHardMode(){
 
 void WordSearchModel::readSoundButton(QString word){
     qDebug() << "Button Pressed: " << word;
+    QString morseVersion = this->translateEnglishTextToMorseText(word);
+    qDebug() << "Morse Variant: " << morseVersion;
 }
