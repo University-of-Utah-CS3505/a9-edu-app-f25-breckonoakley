@@ -80,10 +80,17 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
         ui->startButton->setText("Start");
         ui->tableWidget->clear();
         ui->tableWidget->hide();
-        ui->listWidget->clear();
+
+        QLayoutItem *item;
+        while((item = ui->gridLayout->takeAt(0)) != 0){
+            delete item->widget();
+        }
+
         QLabel *winText = this->findChild<QLabel*>("win");
-        winText->clear();
-        ui->horizontalLayout->removeWidget(winText);
+        if(winText){
+            ui->horizontalLayout->removeWidget(winText);
+            winText->deleteLater();
+        }
         return;
     }
     ui->startButton->setText("Stop");
@@ -106,8 +113,24 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
 }
 
 void WordSearch::displayWordList(QSet<QString> wordList) {
-    for(auto word : wordList){
-        ui->listWidget->addItem(word);
+    int row = 0;
+    int col = 0;
+    for(int i = 0; i < 3; i ++) {
+        for(auto word : wordList){
+            QLabel *wordLabel = new QLabel(word);
+            wordLabel->setObjectName(word);
+            ui->gridLayout->addWidget(wordLabel, row, col);
+
+            // QPushButton *button = new QPushButton(word);
+            // button->setFixedHeight(50);
+            // ui->gridLayout->addWidget(button,row,col);
+
+            col++;
+            if (col >= 5) {
+                col = 0;
+                row++;
+            }
+        }
     }
 }
 
@@ -141,10 +164,13 @@ void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
         cell->setFont(gridFont);
     }
 
-    QList<QListWidgetItem*> list = ui->listWidget->findItems(word, Qt::MatchExactly);
-    QFont listFont = list.front()->font();
-    listFont.setStrikeOut(true);
-    list.front()->setFont(listFont);
+    QLabel *wordLabel = ui->scrollWidget->findChild<QLabel*>(word);
+    if(wordLabel){
+        QFont wordFont = wordLabel->font();
+        wordFont.setStrikeOut(true);
+        wordLabel->setFont(wordFont);
+    }
+
 }
 
 void WordSearch::highlightSingleCell(int row, int col){
