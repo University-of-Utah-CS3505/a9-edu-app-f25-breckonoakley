@@ -36,6 +36,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , &Homepage::learnButtonClicked
             , this
             , [this](){
+                this->learnWindow.reset();
                 ui->stackedWidget->setCurrentWidget(&learnWindow);
             });
 

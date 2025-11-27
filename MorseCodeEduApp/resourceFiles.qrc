@@ -8,4 +8,10 @@
         <file>settingsIcon.png</file>
         <file>swap.png</file>
     </qresource>
+    <qresource prefix="/textFiles">
+        <file>HardWords.txt</file>
+        <file>MediumWords.txt</file>
+        <file>EasyWords.txt</file>
+        <file>Sentences.txt</file>
+    </qresource>
 </RCC>

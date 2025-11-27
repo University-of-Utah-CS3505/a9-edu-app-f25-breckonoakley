@@ -17,22 +17,43 @@ private:
     QSet<QString> wordsToLearn;
     QSet<QString> sentencesToLearn;
 
+    bool characterPracticeMode;
 
-    QStackedWidget* stackedWidget;
+    bool wordPracticeMode;
+    bool easyWordMode;
+    bool mediumWordMode;
+    bool hardWordMode;
 
-    QWidget* mainMenuPage;
-    QWidget* characterSelectPage;
-    QWidget* difficultySelectPage;
-    QWidget* practicePage;
+    bool sentencePracticeMode;
 
-    void setupMainMenu();
-    void setupCharacterSelect();
-    void setupDifficultySelect();
-    void setupPracticePage();
+
+    // ---------- Characters Practice ----------
+
+    // ---------- Words Practice ----------
+    void fillWordsToLearnSet(const QString& filePath);
+
+    // ---------- Sentences Practice ----------
+    void fillSentencesToLearnSet();
 
 signals:
 
+
 public slots:
+    void resetLearnModel(const MorseCodeModel& source);
+
+    // ---------- Main Learn Page ----------
+    void characterPracticeButtonPressed();
+    void wordPracticeButtonPressed();
+    void sentencePracticeButtonPressed();
+
+    // ---------- Character Selection Page ----------
+    void charactersSelected(const QSet<QChar>& characters);
+
+    // ---------- Words Difficulty Selection Page ----------
+    void easyWordButtonPressed();
+    void mediumWordButtonPressed();
+    void hardWordButtonPressed();
+
 
 };
 
