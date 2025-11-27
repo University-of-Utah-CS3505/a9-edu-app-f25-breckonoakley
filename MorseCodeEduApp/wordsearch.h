@@ -28,6 +28,7 @@ protected:
 signals:
     void homeButtonPressed();
     void mouseRelease();
+    void soundButtonClicked(QString word);
 
 public slots:
     void closeGame();

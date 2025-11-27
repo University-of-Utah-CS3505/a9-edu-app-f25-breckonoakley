@@ -15,15 +15,12 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
 
     ui->tableWidget->hide();
 
+    ui->normalMode->click();
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , wordModel
             , &WordSearchModel::homeButtonLogic);
-
-    connect(wordModel
-            , &WordSearchModel::closeGame
-            , this
-            , &WordSearch::closeGame);
 
     connect(ui->startButton
             , &QPushButton::clicked
@@ -35,6 +32,16 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , wordModel
             , &WordSearchModel::changeSearchType);
 
+    connect(ui->normalMode
+            , &QRadioButton::clicked
+            , wordModel
+            , &WordSearchModel::setNormalMode);
+
+    connect(ui->hardMode
+            , &QRadioButton::clicked
+            , wordModel
+            , &WordSearchModel::setHardMode);
+
     connect(ui->tableWidget
             , &QTableWidget::cellPressed
             , wordModel
@@ -44,6 +51,16 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , &QTableWidget::cellEntered
             , wordModel
             , &WordSearchModel::cellEnteredLogic);
+
+    connect(this
+            , &WordSearch::soundButtonClicked
+            , wordModel
+            , &WordSearchModel::readSoundButton);
+
+    connect(wordModel
+            , &WordSearchModel::closeGame
+            , this
+            , &WordSearch::closeGame);
 
     connect(wordModel
             , &WordSearchModel::unhighlightCells
@@ -86,6 +103,7 @@ void WordSearch::closeGame(){
     ui->tableWidget->hide();
     ui->startButton->setText("Start");
     ui->comboBox->setEnabled(true);
+    ui->difficultyWidget->show();
 
     QLabel *winText = this->findChild<QLabel*>("win");
     if(winText){
@@ -105,6 +123,7 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
     if(!isRunning){
         ui->startButton->setText("Start");
         ui->comboBox->setEnabled(true);
+        ui->difficultyWidget->show();
 
         ui->tableWidget->setEnabled(false);
         ui->tableWidget->viewport()->removeEventFilter(this); // disable mouseRelease as it isn't disabled when calling setEnabled(false)
@@ -120,6 +139,7 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
 
     ui->startButton->setText("Stop");
     ui->comboBox->setEnabled(false);
+    ui->difficultyWidget->hide();
 
     ui->tableWidget->viewport()->installEventFilter(this);
     ui->tableWidget->setEnabled(true);
@@ -177,6 +197,13 @@ void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool 
             wordButton->setFixedHeight(50);
             wordButton->setObjectName(word);
             ui->gridLayout->addWidget(wordButton,row,col);
+
+            connect(wordButton
+                    , &QPushButton::clicked
+                    , this
+                    , [this, word](){
+                        emit soundButtonClicked(word);
+                    });
         }
         col++;
         if (col >= 5) {
@@ -184,7 +211,6 @@ void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool 
             row++;
         }
     }
-
 }
 
 void WordSearch::unhighlightCells(QVector<QPoint> cells){

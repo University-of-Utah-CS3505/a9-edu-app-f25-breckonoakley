@@ -10,29 +10,37 @@ namespace DIRECTIONENUM {
     enum Direction{none, horizontalRight, horizontalLeft, verticalUp, verticalDown
                 , diagonalUpRight, diagonalUpLeft, diagonalDownRight, diagonalDownLeft};
 }
+namespace DIFFICULTYENUM {
+    enum Difficulty{normal, hard};
+}
 
-class WordSearchModel : public QObject
+class WordSearchModel : public MorseCodeModel
 {
     Q_OBJECT
+
 public:
-    explicit WordSearchModel(MorseCodeModel &model, QObject *parent = nullptr);
+    explicit WordSearchModel(MorseCodeModel& model, QObject *parent = nullptr);
 
 private:
-    MorseCodeModel& morseModel;
     bool isRunning;
     bool isMorseMode;
     bool mouseClicked = false;
     int startRow;
     int startCol;
+    int gridSize;
+    DIFFICULTYENUM::Difficulty difficulty;
     QSet<QString> foundWords;
     QVector<QVector<QString>> letterGrid;
     QVector<QVector<QString>> morseGrid;
     QSet<QString> wordList;
+    QList<QString> fileWordList;
     QVector<QPoint> currentSelectedCells;
 
     void fillEmptyCells();
-    void placeWord(QString word, int size);
-    bool canPlaceWord(QString word, int size, int randRow, int randCol, DIRECTIONENUM::Direction randDir);
+    void createFileWordList();
+    void randomizeWordList();
+    void placeWord(QString word);
+    bool canPlaceWord(QString word, int randRow, int randCol, DIRECTIONENUM::Direction randDir);
     QPoint findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir);
 
     DIRECTIONENUM::Direction determineUserDirection(int dx, int dy);
@@ -56,6 +64,9 @@ public slots:
     void createMorseGrid(QString morseStringRow);
     void changeSearchType(QString option);
     void homeButtonLogic();
+    void setNormalMode();
+    void setHardMode();
+    void readSoundButton(QString word);
 };
 
 #endif // WORDSEARCHMODEL_H

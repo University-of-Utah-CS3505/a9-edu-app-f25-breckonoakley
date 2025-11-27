@@ -1,17 +1,15 @@
 #include "wordsearchmodel.h"
+#include <QFile.h>
 
 using namespace DIRECTIONENUM;
+using namespace DIFFICULTYENUM;
 
-WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
-    : QObject{parent}
-    , morseModel(model)
+WordSearchModel::WordSearchModel(MorseCodeModel& model, QObject *parent)
+    : MorseCodeModel(parent)
 {
     isRunning = false;
     isMorseMode = true;
-    connect(&morseModel
-            , &MorseCodeModel::displayTranslation
-            , this
-            , &WordSearchModel::createMorseGrid);
+    createFileWordList();
 }
 
 
@@ -27,47 +25,53 @@ void WordSearchModel::createWordSearch(){
     foundWords.clear();
     letterGrid.clear();
     morseGrid.clear();
-    wordList.clear();
 
-    wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
+    randomizeWordList();
     emit currentWordList(wordList, isMorseMode, isRunning);
 
-    int size = 7;
+    switch(difficulty){
+        case(normal):
+            gridSize = 7;
+            break;
+        case(hard):
+            gridSize = 13;
+            break;
+    }
 
-    letterGrid.resize(size);
-
-    for(int row = 0; row < size; row++){
-        letterGrid[row].resize(size);
+    letterGrid.resize(gridSize);
+    for(int row = 0; row < gridSize; row++){
+        letterGrid[row].resize(gridSize);
     }
 
     for(QString word : wordList){
-        placeWord(word, size);
+        placeWord(word);
     }
 
     fillEmptyCells();
 
     if(isMorseMode){
-        for(int row = 0; row < size; row++){
+        for(int row = 0; row < gridSize; row++){
             QString rowAsString;
-            for(int col = 0; col < size; col++){
+            for(int col = 0; col < gridSize; col++){
                 rowAsString += letterGrid[row][col];
             }
-            morseModel.translatorTranslateEnglish(rowAsString);
+            createMorseGrid(rowAsString);
         }
+        // emit currentLetterGrid(letterGrid, isRunning); // REMOVE WHEN FINISHED. I CAN'T READ MORSE
     }
     else{
         emit currentLetterGrid(letterGrid, isRunning);
     }
 }
 
-void WordSearchModel::placeWord(QString word, int size){
+void WordSearchModel::placeWord(QString word){
     bool successfullyPlaced = false;
 
     while(!successfullyPlaced){
-        int randRow = std::rand() % size;
-        int randCol = std::rand() % size;
+        int randRow = std::rand() % gridSize;
+        int randCol = std::rand() % gridSize;
         Direction randDir = Direction(std::rand() % 8 + 1); // +1 is so we don't get none as a direction
-        if (canPlaceWord(word, size, randRow, randCol, randDir)) {
+        if (canPlaceWord(word, randRow, randCol, randDir)) {
             for(int i = 0; i < word.length(); i++){
                 QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
 
@@ -80,13 +84,13 @@ void WordSearchModel::placeWord(QString word, int size){
     }
 }
 
-bool WordSearchModel::canPlaceWord(QString word, int size, int randRow, int randCol, Direction randDir){
+bool WordSearchModel::canPlaceWord(QString word, int randRow, int randCol, Direction randDir){
     for(int i = 0; i < word.length(); i++){
         QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
         int row = coord.x();
         int col = coord.y();
 
-        if(row >= size || col >= size || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
+        if(row >= gridSize || col >= gridSize || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
             return false;
         }
     }
@@ -141,8 +145,9 @@ void WordSearchModel::fillEmptyCells(){
     }
 }
 
-void WordSearchModel::createMorseGrid(QString morseStringRow){
-    QVector<QString> row = morseStringRow.split(" ");
+void WordSearchModel::createMorseGrid(QString rowAsString){
+    QString morseString = this->translateEnglishTextToMorseText(rowAsString);
+    QVector<QString> row = morseString.split(" ");
     morseGrid.append(row);
 
     if(morseGrid.size() == letterGrid.size()){
@@ -311,3 +316,59 @@ void WordSearchModel::homeButtonLogic(){
     emit closeGame();
 }
 
+void WordSearchModel::createFileWordList(){
+    QStringList filePaths = {
+        ":/textFiles/MediumWords.txt",
+        ":/textFiles/HardWords.txt"
+    };
+
+    for(QString filePath : filePaths){
+        QFile file(filePath);
+        QTextStream in(&file);
+
+        if(!file.open(QIODevice::ReadOnly | QIODevice::Text)){
+            fileWordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
+            return;
+        }
+
+        while(!in.atEnd()){
+            QString line = in.readLine();
+            fileWordList.append(line);
+        }
+    }
+}
+
+void WordSearchModel::randomizeWordList(){
+    int wordCount;
+    int maxWordSize;
+    switch(difficulty){
+        case normal:
+            maxWordSize = 7;
+            wordCount = 3;
+            break;
+        case hard:
+            maxWordSize = 10;
+            wordCount = 6;
+            break;
+    }
+
+    wordList.clear();
+    while(wordList.size() != wordCount){
+        QString word = fileWordList.at(std::rand() % fileWordList.size());
+        if(word.size() < maxWordSize){
+            wordList.insert(word);
+        }
+    }
+}
+
+void WordSearchModel::setNormalMode(){
+    difficulty = normal;
+}
+
+void WordSearchModel::setHardMode(){
+    difficulty = hard;
+}
+
+void WordSearchModel::readSoundButton(QString word){
+    qDebug() << "Button Pressed: " << word;
+}
