@@ -14,6 +14,9 @@ WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
 
 
 void WordSearchModel::createWordSearch(){
+    letterGrid.clear();
+    morseGrid.clear();
+
     QStringList defaultGrid = {
         "HAPPYA",
         "ZEUNQB",
@@ -23,23 +26,95 @@ void WordSearchModel::createWordSearch(){
         "YOUNGF"
     };
 
-    letterGrid.resize(defaultGrid.size());
+    wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
+    int size = 6;
 
-    for(int row = 0; row < defaultGrid.size(); row++){
-        letterGrid[row].resize(defaultGrid[row].size());
-        QString rowAsString = defaultGrid[row];
-        morseModel.translatorTranslateEnglish(rowAsString);
+    letterGrid.resize(size);
 
-        for(int col = 0; col < defaultGrid.size(); col++){
-            letterGrid[row][col] = defaultGrid[row][col];
-        }
+    for(int row = 0; row < size; row++){
+        letterGrid[row].resize(size);
     }
 
-    wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
-    // emit currentLetterGrid(letterGrid);
+    for(auto word : wordList){
+        placeWord(word, size);
+    }
+
+    fillEmptyCells();
+
+    for(int row = 0; row < size; row++){
+        QString rowAsString;
+        for(int col = 0; col < size; col++){
+            rowAsString += letterGrid[row][col];
+        }
+        // morseModel.translatorTranslateEnglish(rowAsString);
+    }
+
+    emit currentLetterGrid(letterGrid);
     emit currentWordList(wordList);
 }
 
+void WordSearchModel::placeWord(QString word, int size){
+    bool successfullyPlaced = false;
+
+    while(!successfullyPlaced){
+        int randRow = std::rand() % size;
+        int randCol = std::rand() % size;
+        Direction randDir = horizontal;
+
+        if (canPlaceWord(word, size, randRow, randCol, randDir)) {
+            for(int i = 0; i < word.length(); i++){
+                QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
+
+                int row = coord.x();
+                int col = coord.y();
+                letterGrid[row][col] = QString(word[i]);
+            }
+            successfullyPlaced = true;
+        }
+    }
+}
+
+bool WordSearchModel::canPlaceWord(QString word, int size, int randRow, int randCol, Direction randDir){
+    for(int i = 0; i < word.length(); i++){
+        QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
+        int row = coord.x();
+        int col = coord.y();
+
+        if(row >= size || col >=size || !letterGrid[row][col].isEmpty()){
+            return false;
+        }
+    }
+    return true;
+}
+
+QPoint WordSearchModel::findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir){
+    switch (dir) {
+        case horizontal:
+            startCol += offset;
+            break;
+        case vertical:
+            break;
+        case diagonal:
+            break;
+        default:
+            break;
+    }
+
+    return QPoint(startRow, startCol);
+}
+
+void WordSearchModel::fillEmptyCells(){
+    for(int row = 0; row < letterGrid.size(); row++){
+        for(int col = 0; col < letterGrid.size(); col ++){
+            if(letterGrid[row][col].isEmpty()){
+                char randomLetter = 'A' + (std::rand() % 26);
+                letterGrid[row][col] = QString(randomLetter);
+            }
+        }
+
+    }
+
+}
 void WordSearchModel::createMorseGrid(QString morseStringRow){
     QVector<QString> row = morseStringRow.split(" ");
     morseGrid.append(row);

@@ -17,7 +17,7 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
-            , [this](){emit homeButtonPressed();});
+            , &WordSearch::homeButtonLogic);
 
     connect(ui->startButton
             , &QPushButton::clicked
@@ -59,6 +59,12 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , this
             , &WordSearch::highlightCorrectWord);
 
+}
+
+void WordSearch::homeButtonLogic(){
+    ui->tableWidget->clear();
+    ui->listWidget->clear();
+    emit homeButtonPressed();
 }
 
 void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid) {

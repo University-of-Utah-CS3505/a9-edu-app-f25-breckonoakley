@@ -7,7 +7,7 @@
 #include <qtablewidget.h>
 
 namespace DIRECTIONENUM {
-    enum Direction{horizontal, vertical, diagonal, none};
+    enum Direction{horizontal, vertical, diagonal};
 }
 
 class WordSearchModel : public QObject
@@ -25,6 +25,11 @@ private:
     QVector<QVector<QString>> morseGrid;
     QSet<QString> wordList;
     QVector<QPoint> currentSelectedCells;
+
+    void fillEmptyCells();
+    void placeWord(QString word, int size);
+    bool canPlaceWord(QString word, int size, int randRow, int randCol, DIRECTIONENUM::Direction randDir);
+    QPoint findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir);
 
 signals:
     void highlightCell(int row, int col);

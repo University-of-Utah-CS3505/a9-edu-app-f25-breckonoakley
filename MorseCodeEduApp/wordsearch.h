@@ -30,6 +30,7 @@ signals:
     void mouseRelease();
 
 public slots:
+    void homeButtonLogic();
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
     void displayWordSearch(QVector<QVector<QString>> letterGrid);
