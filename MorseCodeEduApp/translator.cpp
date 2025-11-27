@@ -30,11 +30,6 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::switchTextEditorLabel);
 
-    // connect(ui->translationTextEditor
-    //          , &QPlainTextEdit::textChanged
-    //          , this
-    //          , &Translator::translateText);
-
     connect(this
             , &Translator::translateMorseChar
             , &model
@@ -59,7 +54,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     // connect(ui->translationTextEditor
     //         , &MorsePlainTextEdit::deletePressedMorse
     //         , this
-    //         , &Translator::deletePressedEnglish);
+    //         , &Translator::translateText);
 
     connect(ui->translationTextEditor,
             &MorsePlainTextEdit::deletePressedEnglish,
@@ -135,15 +130,15 @@ void Translator::translateText(){
         emit translateEnglishChar(text.back());
     }
     else{
-        if(text.back() == ' '){
-            text = text.removeLast();
-            if(text.lastIndexOf(' ') != -1){
-                emit translateMorseChar(text.right(text.lastIndexOf(' ')));
-            }
-            else{
-                emit translateMorseChar(text);
-            }
-        }
+        // if(text.back() == ' '){
+        //     text = text.removeLast();
+        //     if(text.lastIndexOf(' ') != -1){
+        //         emit translateMorseChar(text.right(text.lastIndexOf(' ')));
+        //     }
+        //     else{
+        //         emit translateMorseChar(text);
+        //     }
+        // }
     }
 }
 
@@ -168,37 +163,37 @@ void Translator::deleteInvalidMorseCharacter(){
 
 void Translator::deletePressedEnglish(const QString& englishText){
 
-    qDebug() << "========== deletePressedEnglish() START ==========";
-    qDebug() << "Incoming updated English text:" << englishText;
+    // qDebug() << "========== deletePressedEnglish() START ==========";
+    // qDebug() << "Incoming updated English text:" << englishText;
 
-    // 1. Clear the current Morse output
-    qDebug() << "Clearing translatedTextLabel...";
-    ui->translatedTextLabel->clear();
+    // // 1. Clear the current Morse output
+    // qDebug() << "Clearing translatedTextLabel...";
+    // ui->translatedTextLabel->clear();
 
-    // 2. Re-translate the entire remaining English text
-    qDebug() << "Beginning full string retranslation...";
+    // // 2. Re-translate the entire remaining English text
+    // qDebug() << "Beginning full string retranslation...";
 
-    for (QChar c : englishText)
-    {
-        qDebug() << "Processing character:" << c;
+    // for (QChar c : englishText)
+    // {
+    //     qDebug() << "Processing character:" << c;
 
-        if (c.isLetter())
-        {
-            qDebug() << " -> Letter detected. Emitting translateEnglishChar:" << c;
-            emit translateEnglishChar(c);
-            qDebug() << "   Label after letter emit:" << ui->translatedTextLabel->text();
-        }
-        else if (c == ' ')
-        {
-            qDebug() << " -> Space detected. Appending space to label.";
-            ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + " ");
-            qDebug() << "   Label after space append:" << ui->translatedTextLabel->text();
-        }
-        else
-        {
-            qDebug() << " -> Ignored non-letter, non-space character:" << c;
-        }
-    }
+    //     if (c.isLetter())
+    //     {
+    //         qDebug() << " -> Letter detected. Emitting translateEnglishChar:" << c;
+    //         emit translateEnglishChar(c);
+    //         qDebug() << "   Label after letter emit:" << ui->translatedTextLabel->text();
+    //     }
+    //     else if (c == ' ')
+    //     {
+    //         qDebug() << " -> Space detected. Appending space to label.";
+    //         ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + " ");
+    //         qDebug() << "   Label after space append:" << ui->translatedTextLabel->text();
+    //     }
+    //     else
+    //     {
+    //         qDebug() << " -> Ignored non-letter, non-space character:" << c;
+    //     }
+    // }
 }
 
 void Translator::endLetterMorse(){
