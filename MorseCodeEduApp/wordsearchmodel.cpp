@@ -6,6 +6,7 @@ WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
     : QObject{parent}
     , morseModel(model)
 {
+    isRunning = false;
     connect(&morseModel
             , &MorseCodeModel::displayTranslation
             , this
@@ -14,19 +15,15 @@ WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
 
 
 void WordSearchModel::createWordSearch(){
+    isRunning = !isRunning;
+
+    foundWords = 0;
     letterGrid.clear();
     morseGrid.clear();
 
-    QStringList defaultGrid = {
-        "HAPPYA",
-        "ZEUNQB",
-        "ASLPNC",
-        "QBLLYD",
-        "ENSZOE",
-        "YOUNGF"
-    };
-
     wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
+    emit currentWordList(wordList);
+
     int size = 7;
 
     letterGrid.resize(size);
@@ -49,8 +46,7 @@ void WordSearchModel::createWordSearch(){
         morseModel.translatorTranslateEnglish(rowAsString);
     }
 
-    // emit currentLetterGrid(letterGrid);
-    emit currentWordList(wordList);
+    // emit currentLetterGrid(letterGrid, isRunning);
 }
 
 void WordSearchModel::placeWord(QString word, int size){
@@ -79,7 +75,7 @@ bool WordSearchModel::canPlaceWord(QString word, int size, int randRow, int rand
         int row = coord.x();
         int col = coord.y();
 
-        if(row >= size || col >=size || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
+        if(row >= size || col >= size || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
             return false;
         }
     }
@@ -116,7 +112,6 @@ QPoint WordSearchModel::findGridCoordinate(int row, int col, int offset, Directi
             row += offset;
             col -= offset;
             break;
-        case none:
         default:
             break;
     }
@@ -140,7 +135,7 @@ void WordSearchModel::createMorseGrid(QString morseStringRow){
     morseGrid.append(row);
 
     if(morseGrid.size() == letterGrid.size()){
-        emit currentLetterGrid(morseGrid);
+        emit currentLetterGrid(morseGrid, isRunning);
     }
 }
 
@@ -157,7 +152,11 @@ void WordSearchModel::mouseReleaseLogic(){
     }
     qDebug() << "Word: " << selectedWord;
     if(wordList.contains(selectedWord)){
+        foundWords++;
         emit highlightCorrectWord(currentSelectedCells, selectedWord);
+        if(foundWords == wordList.size()){
+            emit userHasWon();
+        }
     }
 }
 
@@ -174,8 +173,8 @@ void WordSearchModel::cellPressedLogic(int row, int col){
 void WordSearchModel::cellEnteredLogic(int row, int col){
     if(!mouseClicked)
         return;
-    int dx = row - startRow;
-    int dy = col - startCol;
+    int dx = col - startCol;
+    int dy = row - startRow;
 
     Direction direction = determineUserDirection(dx, dy);
 
@@ -215,7 +214,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
             emit highlightCell(i, col);
         }
         break;
-    case diagonalDownRight:
+    case diagonalUpRight:
         colIndex = startCol;
         for(int i = startRow+1; i <= row; i++){
             colIndex++;
@@ -223,7 +222,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
             emit highlightCell(i, colIndex);
         }
         break;
-    case diagonalUpRight:
+    case diagonalUpLeft:
         colIndex = startCol;
         for(int i = startRow+1; i <= row; i++){
             colIndex--;
@@ -231,7 +230,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
             emit highlightCell(i, colIndex);
         }
         break;
-    case diagonalDownLeft:
+    case diagonalDownRight:
         colIndex = startCol;
         for(int i = startRow-1; i >= row; i--){
             colIndex++;
@@ -239,7 +238,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
             emit highlightCell(i, colIndex);
         }
         break;
-    case diagonalUpLeft:
+    case diagonalDownLeft:
         colIndex = startCol;
         for(int i = startRow-1; i >= row; i--){
             colIndex--;
@@ -253,15 +252,15 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
 }
 
 Direction WordSearchModel::determineUserDirection(int dx, int dy){
-    if(dx == 0 && dy != 0) {
-        if(dy > 0) {
+    if(dy == 0 && dx != 0) {
+        if(dx > 0) {
             return horizontalRight;
         } else {
             return horizontalLeft;
         }
     }
-    else if(dy == 0 && dx != 0) {
-        if(dx > 0) {
+    else if(dx == 0 && dy != 0) {
+        if(dy > 0) {
             return verticalDown;
         } else {
             return verticalUp;
@@ -270,16 +269,16 @@ Direction WordSearchModel::determineUserDirection(int dx, int dy){
     // absolute value is used to determine if it's a perfectly straight diagonal
     else if(abs(dx) == abs(dy)) {
         if(dx > 0 && dy > 0) {
-            return diagonalDownRight;
-        }
-        else if(dx > 0 && dy < 0) {
             return diagonalUpRight;
         }
+        else if(dx > 0 && dy < 0) {
+            return diagonalDownRight;
+        }
         else if(dx < 0 && dy > 0) {
-            return diagonalDownLeft;
+            return diagonalUpLeft;
         }
         else if(dx < 0 && dy < 0) {
-            return diagonalUpLeft;
+            return diagonalDownLeft;
         }
     }
     return none;

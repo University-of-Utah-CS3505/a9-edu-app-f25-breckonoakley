@@ -19,9 +19,12 @@ public:
 
 private:
     MorseCodeModel& morseModel;
+    bool isRunning;
+    bool isLookingForMorse;
     bool mouseClicked = false;
     int startRow;
     int startCol;
+    int foundWords;
     QVector<QVector<QString>> letterGrid;
     QVector<QVector<QString>> morseGrid;
     QSet<QString> wordList;
@@ -35,11 +38,12 @@ private:
     DIRECTIONENUM::Direction determineUserDirection(int dx, int dy);
 
 signals:
+    void userHasWon();
     void highlightCell(int row, int col);
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
-    void currentLetterGrid(QVector<QVector<QString>> letterGrid);
+    void currentLetterGrid(QVector<QVector<QString>> letterGrid, bool isRunning);
     void currentWordList(QSet<QString> wordList);
 
 public slots:

@@ -1,6 +1,7 @@
 #include "wordsearch.h"
 #include "ui_wordsearch.h"
 #include <QDebug>
+#include <qlabel.h>
 
 WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
@@ -13,6 +14,7 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     ui->homeButton->setIconSize(QSize(35,35));
 
     ui->tableWidget->viewport()->installEventFilter(this);
+    ui->tableWidget->hide();
 
     connect(ui->homeButton
             , &QPushButton::clicked
@@ -59,15 +61,33 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , this
             , &WordSearch::highlightCorrectWord);
 
+    connect(wordModel
+            , &WordSearchModel::userHasWon
+            , this
+            , &WordSearch::displayWinScreen);
+
 }
 
 void WordSearch::homeButtonLogic(){
-    ui->tableWidget->clear();
-    ui->listWidget->clear();
+    if(ui->startButton->text() == "Stop"){
+        emit ui->startButton->clicked(true);
+    }
     emit homeButtonPressed();
 }
 
-void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid) {
+void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning) {
+    if(!isRunning){
+        ui->startButton->setText("Start");
+        ui->tableWidget->clear();
+        ui->tableWidget->hide();
+        ui->listWidget->clear();
+        QLabel *winText = this->findChild<QLabel*>("win");
+        winText->clear();
+        ui->horizontalLayout->removeWidget(winText);
+        return;
+    }
+    ui->startButton->setText("Stop");
+    ui->tableWidget->show();
     ui->tableWidget->setRowCount(letterGrid.size());
     ui->tableWidget->setColumnCount(letterGrid.size());
     ui->tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -139,6 +159,13 @@ bool WordSearch::eventFilter(QObject *object, QEvent *event){
     }
     return false;
 }
+
+void WordSearch::displayWinScreen(){
+    QLabel *winText = new QLabel("You Win");
+    winText->setObjectName("win");
+    ui->horizontalLayout->addWidget(winText);
+}
+
 WordSearch::~WordSearch()
 {
     delete ui;

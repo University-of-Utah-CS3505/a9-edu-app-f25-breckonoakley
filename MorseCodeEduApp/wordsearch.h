@@ -31,9 +31,10 @@ signals:
 
 public slots:
     void homeButtonLogic();
+    void displayWinScreen();
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
-    void displayWordSearch(QVector<QVector<QString>> letterGrid);
+    void displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning);
     void displayWordList(QSet<QString> wordList);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
 };
