@@ -86,7 +86,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
                 else{
                     emit spacePressed();
                     insertPlainText(" ");
-                    emit letterKeyPressedMorse(this->toPlainText());
+                    // emit letterKeyPressedMorse(this->toPlainText());
                     return;
                 }
             }

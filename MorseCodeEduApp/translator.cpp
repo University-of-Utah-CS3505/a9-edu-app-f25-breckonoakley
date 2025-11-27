@@ -109,6 +109,9 @@ void Translator::switchTextEditorLabel()
     // Let the MorsePlainTextEditor know what mode we are in
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
+    ui->translationTextEditor->clear();
+    ui->translatedTextLabel->clear();
+
     if(inEnglishTypingMode){
         ui->textEditorLabel->setText("English");
         ui->displayLabel->setText("Morse");
