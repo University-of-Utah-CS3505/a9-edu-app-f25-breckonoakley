@@ -4,6 +4,7 @@
 #include "morsecodemodel.h"
 #include "learnmodel.h"
 #include <QWidget>
+#include <QSet>
 
 namespace Ui {
 class Learn;
@@ -17,13 +18,52 @@ public:
     explicit Learn(MorseCodeModel& model, QWidget *parent = nullptr);
     ~Learn();
 
+    void reset();
+
 private:
     Ui::Learn *ui;
     MorseCodeModel& model;
     LearnModel learnModel;
 
+    QSet<QChar> charactersSelectedSet;
+
 signals:
     void homeButtonPressed();
+    void resetLearnModel(MorseCodeModel& model);
+
+    // ---------- Main Learn Page ---------
+    void characterPracticeButtonPressed();
+    void wordPracticeButtonPressed();
+    void sentencePracticeButtonPressed();
+
+    // ---------- Character Selection Page ----------
+    void charactersSelected(QSet<QChar> characters);
+
+    // ---------- Words Difficulty Selection Page ----------
+    void easyWordButtonPressed();
+    void mediumWordButtonPressed();
+    void hardWordButtonPressed();
+
+
+
+
+public slots:
+    // ---------- Main Learn Page ---------
+    void onCharacterPracticeButtonPressed();
+    void onWordPracticeButtonPressed();
+    void onSentencePracticeButtonPressed();
+
+    // ---------- Character Selection Page ----------
+    void onCharacterSelectionStartButtonPressed();
+
+    // ---------- Words Difficulty Selection Page ----------
+    void onEasyWordButtonPressed();
+    void onMediumWordButtonPressed();
+    void onHardWordButtonPressed();
+
+
+
+
 };
 
 #endif // LEARN_H
