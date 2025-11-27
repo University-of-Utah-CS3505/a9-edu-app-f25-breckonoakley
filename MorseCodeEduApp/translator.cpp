@@ -30,10 +30,10 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::switchTextEditorLabel);
 
-    connect(ui->translationTextEditor
-             , &QPlainTextEdit::textChanged
-             , this
-             , &Translator::translateText);
+    // connect(ui->translationTextEditor
+    //          , &QPlainTextEdit::textChanged
+    //          , this
+    //          , &Translator::translateText);
 
     connect(this
             , &Translator::translateMorseChar
@@ -70,7 +70,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
                 ui->translatedTextLabel->clear();
 
                 // 2. Now forward the updated English text to the model to translate it
-                // model.translatorTranslateEnglish(updatedText);
+                model.translatorTranslateEnglish(updatedText);
             });
 
     // Space Pressed Connect Calls
