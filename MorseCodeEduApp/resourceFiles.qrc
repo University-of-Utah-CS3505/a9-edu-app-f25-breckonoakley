@@ -12,5 +12,6 @@
         <file>HardWords.txt</file>
         <file>MediumWords.txt</file>
         <file>EasyWords.txt</file>
+        <file>Sentences.txt</file>
     </qresource>
 </RCC>
