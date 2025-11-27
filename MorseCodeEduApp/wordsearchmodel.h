@@ -20,11 +20,11 @@ public:
 private:
     MorseCodeModel& morseModel;
     bool isRunning;
-    bool isLookingForMorse;
+    bool isMorseMode;
     bool mouseClicked = false;
     int startRow;
     int startCol;
-    int foundWords;
+    QSet<QString> foundWords;
     QVector<QVector<QString>> letterGrid;
     QVector<QVector<QString>> morseGrid;
     QSet<QString> wordList;
@@ -39,12 +39,14 @@ private:
 
 signals:
     void userHasWon();
+    void closeGame();
     void highlightCell(int row, int col);
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
+    void crossOutWordList(QString word, bool isMorseMode);
     void currentLetterGrid(QVector<QVector<QString>> letterGrid, bool isRunning);
-    void currentWordList(QSet<QString> wordList);
+    void currentWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);
 
 public slots:
     void cellPressedLogic(int row, int col);
@@ -52,6 +54,8 @@ public slots:
     void mouseReleaseLogic();
     void createWordSearch();
     void createMorseGrid(QString morseStringRow);
+    void changeSearchType(QString option);
+    void homeButtonLogic();
 };
 
 #endif // WORDSEARCHMODEL_H

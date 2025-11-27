@@ -30,13 +30,14 @@ signals:
     void mouseRelease();
 
 public slots:
-    void homeButtonLogic();
+    void closeGame();
     void displayWinScreen();
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
     void displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning);
-    void displayWordList(QSet<QString> wordList);
+    void displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
+    void crossOutWordList(QString word, bool isMorseMode);
 };
 
 #endif // WORDSEARCH_H

@@ -13,18 +13,27 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
 
-    ui->tableWidget->viewport()->installEventFilter(this);
     ui->tableWidget->hide();
 
     connect(ui->homeButton
             , &QPushButton::clicked
+            , wordModel
+            , &WordSearchModel::homeButtonLogic);
+
+    connect(wordModel
+            , &WordSearchModel::closeGame
             , this
-            , &WordSearch::homeButtonLogic);
+            , &WordSearch::closeGame);
 
     connect(ui->startButton
             , &QPushButton::clicked
             , wordModel
             , &WordSearchModel::createWordSearch);
+
+    connect(ui->comboBox
+            , &QComboBox::currentTextChanged
+            , wordModel
+            , &WordSearchModel::changeSearchType);
 
     connect(ui->tableWidget
             , &QTableWidget::cellPressed
@@ -45,6 +54,11 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , &WordSearchModel::highlightCell
             , this
             , &WordSearch::highlightSingleCell);
+
+    connect(wordModel
+            , &WordSearchModel::crossOutWordList
+            , this
+            , &WordSearch::crossOutWordList);
 
     connect(wordModel
             , &WordSearchModel::currentLetterGrid
@@ -68,32 +82,47 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
 
 }
 
-void WordSearch::homeButtonLogic(){
-    if(ui->startButton->text() == "Stop"){
-        emit ui->startButton->clicked(true);
+void WordSearch::closeGame(){
+    ui->tableWidget->hide();
+    ui->startButton->setText("Start");
+    ui->comboBox->setEnabled(true);
+
+    QLabel *winText = this->findChild<QLabel*>("win");
+    if(winText){
+        ui->horizontalLayout->removeWidget(winText);
+        winText->deleteLater();
     }
+
+    QLayoutItem *item;
+    while((item = ui->gridLayout->takeAt(0)) != 0){
+        delete item->widget();
+    }
+
     emit homeButtonPressed();
 }
 
 void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning) {
     if(!isRunning){
         ui->startButton->setText("Start");
-        ui->tableWidget->clear();
-        ui->tableWidget->hide();
+        ui->comboBox->setEnabled(true);
 
-        QLayoutItem *item;
-        while((item = ui->gridLayout->takeAt(0)) != 0){
-            delete item->widget();
-        }
-
-        QLabel *winText = this->findChild<QLabel*>("win");
-        if(winText){
-            ui->horizontalLayout->removeWidget(winText);
-            winText->deleteLater();
-        }
+        ui->tableWidget->setEnabled(false);
+        ui->tableWidget->viewport()->removeEventFilter(this); // disable mouseRelease as it isn't disabled when calling setEnabled(false)
         return;
     }
+
+    // Only remove the win message when user starts a new game
+    QLabel *winText = this->findChild<QLabel*>("win");
+    if(winText){
+        ui->horizontalLayout->removeWidget(winText);
+        winText->deleteLater();
+    }
+
     ui->startButton->setText("Stop");
+    ui->comboBox->setEnabled(false);
+
+    ui->tableWidget->viewport()->installEventFilter(this);
+    ui->tableWidget->setEnabled(true);
     ui->tableWidget->show();
     ui->tableWidget->setRowCount(letterGrid.size());
     ui->tableWidget->setColumnCount(letterGrid.size());
@@ -105,33 +134,57 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
             QTableWidgetItem* letter = new QTableWidgetItem;
             QString letterText = letterGrid[row][col];
             letter->setText(letterText);
+
+            QFont font = letter->font();
+            font.setPointSize(16);
+            letter->setFont(font);
+
             letter->setTextAlignment(Qt::AlignCenter);
-            letter->setBackground(QBrush(QColor("black")));
+            letter->setBackground(QBrush());
             ui->tableWidget->setItem(row, col, letter);
         }
     }
 }
 
-void WordSearch::displayWordList(QSet<QString> wordList) {
+void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning) {
+    if(!isRunning){
+        for(QString word : wordList){
+            QPushButton *wordButton = ui->scrollWidget->findChild<QPushButton*>(word);
+            if(wordButton){
+                wordButton->setText(word);
+            }
+        }
+        return;
+    }
+
+    // Clears word list
+    QLayoutItem *item;
+    while((item = ui->gridLayout->takeAt(0)) != 0){
+        delete item->widget();
+    }
+
     int row = 0;
     int col = 0;
-    for(int i = 0; i < 3; i ++) {
-        for(auto word : wordList){
+    for(QString word : wordList){
+        if(isMorseMode){
             QLabel *wordLabel = new QLabel(word);
             wordLabel->setObjectName(word);
             ui->gridLayout->addWidget(wordLabel, row, col);
-
-            // QPushButton *button = new QPushButton(word);
-            // button->setFixedHeight(50);
-            // ui->gridLayout->addWidget(button,row,col);
-
-            col++;
-            if (col >= 5) {
-                col = 0;
-                row++;
-            }
+        }
+        else{
+            // TODO: Make the buttons play sound when clicked
+            QPushButton *wordButton = new QPushButton();
+            wordButton->setFixedHeight(50);
+            wordButton->setObjectName(word);
+            ui->gridLayout->addWidget(wordButton,row,col);
+        }
+        col++;
+        if (col >= 5) {
+            col = 0;
+            row++;
         }
     }
+
 }
 
 void WordSearch::unhighlightCells(QVector<QPoint> cells){
@@ -145,7 +198,7 @@ void WordSearch::unhighlightCells(QVector<QPoint> cells){
             cell->setBackground(QBrush(QColor("green")));
         }
         else{
-            cell->setBackground(QBrush(QColor("black")));
+            cell->setBackground(QBrush());
         }
     }
 }
@@ -163,16 +216,27 @@ void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
         gridFont.setBold(true);
         cell->setFont(gridFont);
     }
-
-    QLabel *wordLabel = ui->scrollWidget->findChild<QLabel*>(word);
-    if(wordLabel){
-        QFont wordFont = wordLabel->font();
-        wordFont.setStrikeOut(true);
-        wordLabel->setFont(wordFont);
-    }
-
 }
 
+void WordSearch::crossOutWordList(QString word, bool isMorseMode){
+    if(isMorseMode){
+        QLabel *wordLabel = ui->scrollWidget->findChild<QLabel*>(word);
+        if(wordLabel){
+            QFont wordFont = wordLabel->font();
+            wordFont.setStrikeOut(true);
+            wordLabel->setFont(wordFont);
+        }
+    }
+    else{
+        QPushButton *wordButton = ui->scrollWidget->findChild<QPushButton*>(word);
+        if(wordButton){
+            wordButton->setStyleSheet(QString("QPushButton {background-color: green;} "
+                                              "QPushButton:hover {background-color: rgb(50,200,50);}"
+                                              "QPushButton:pressed {background-color: rgb(25,125,25);}"));
+        }
+
+    }
+}
 void WordSearch::highlightSingleCell(int row, int col){
     ui->tableWidget->item(row, col)->setBackground(QBrush(QColor("darkCyan")));
 }

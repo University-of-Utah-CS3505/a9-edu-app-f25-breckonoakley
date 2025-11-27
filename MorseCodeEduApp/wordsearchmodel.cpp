@@ -7,6 +7,7 @@ WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
     , morseModel(model)
 {
     isRunning = false;
+    isMorseMode = true;
     connect(&morseModel
             , &MorseCodeModel::displayTranslation
             , this
@@ -17,12 +18,19 @@ WordSearchModel::WordSearchModel(MorseCodeModel &model, QObject *parent)
 void WordSearchModel::createWordSearch(){
     isRunning = !isRunning;
 
-    foundWords = 0;
+    if(!isRunning){
+        emit currentLetterGrid(letterGrid, isRunning);
+        emit currentWordList(wordList, isMorseMode, isRunning);
+        return;
+    }
+
+    foundWords.clear();
     letterGrid.clear();
     morseGrid.clear();
+    wordList.clear();
 
     wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
-    emit currentWordList(wordList);
+    emit currentWordList(wordList, isMorseMode, isRunning);
 
     int size = 7;
 
@@ -32,21 +40,24 @@ void WordSearchModel::createWordSearch(){
         letterGrid[row].resize(size);
     }
 
-    for(auto word : wordList){
+    for(QString word : wordList){
         placeWord(word, size);
     }
 
     fillEmptyCells();
 
-    for(int row = 0; row < size; row++){
-        QString rowAsString;
-        for(int col = 0; col < size; col++){
-            rowAsString += letterGrid[row][col];
+    if(isMorseMode){
+        for(int row = 0; row < size; row++){
+            QString rowAsString;
+            for(int col = 0; col < size; col++){
+                rowAsString += letterGrid[row][col];
+            }
+            morseModel.translatorTranslateEnglish(rowAsString);
         }
-        morseModel.translatorTranslateEnglish(rowAsString);
     }
-
-    // emit currentLetterGrid(letterGrid, isRunning);
+    else{
+        emit currentLetterGrid(letterGrid, isRunning);
+    }
 }
 
 void WordSearchModel::placeWord(QString word, int size){
@@ -128,8 +139,8 @@ void WordSearchModel::fillEmptyCells(){
         }
 
     }
-
 }
+
 void WordSearchModel::createMorseGrid(QString morseStringRow){
     QVector<QString> row = morseStringRow.split(" ");
     morseGrid.append(row);
@@ -152,9 +163,12 @@ void WordSearchModel::mouseReleaseLogic(){
     }
     qDebug() << "Word: " << selectedWord;
     if(wordList.contains(selectedWord)){
-        foundWords++;
+        foundWords.insert(selectedWord);
         emit highlightCorrectWord(currentSelectedCells, selectedWord);
-        if(foundWords == wordList.size()){
+        emit crossOutWordList(selectedWord, isMorseMode);
+
+        if(foundWords.size() == wordList.size()){
+            createWordSearch(); // Used to update isRunning, shouldn't run anything besides modify UI.
             emit userHasWon();
         }
     }
@@ -283,3 +297,17 @@ Direction WordSearchModel::determineUserDirection(int dx, int dy){
     }
     return none;
 }
+
+void WordSearchModel::changeSearchType(QString option){
+    if(option == "Morse Word Search")
+        isMorseMode = true;
+    else{
+        isMorseMode = false;
+    }
+}
+
+void WordSearchModel::homeButtonLogic(){
+    isRunning = false;
+    emit closeGame();
+}
+

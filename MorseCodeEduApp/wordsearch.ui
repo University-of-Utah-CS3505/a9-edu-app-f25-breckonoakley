@@ -16,7 +16,7 @@
   <layout class="QVBoxLayout" name="verticalLayout" stretch="1,10,4">
    <item>
     <widget class="QWidget" name="widget" native="true">
-     <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,20">
+     <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,20,0">
       <item>
        <widget class="QPushButton" name="homeButton">
         <property name="text">
@@ -36,6 +36,20 @@
          </size>
         </property>
        </spacer>
+      </item>
+      <item>
+       <widget class="QComboBox" name="comboBox">
+        <item>
+         <property name="text">
+          <string>Morse Word Search</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>English Word Search</string>
+         </property>
+        </item>
+       </widget>
       </item>
      </layout>
     </widget>
@@ -63,8 +77,11 @@
         <property name="selectionMode">
          <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
         </property>
+        <property name="showGrid">
+         <bool>false</bool>
+        </property>
         <property name="gridStyle">
-         <enum>Qt::PenStyle::DashDotDotLine</enum>
+         <enum>Qt::PenStyle::SolidLine</enum>
         </property>
         <property name="rowCount">
          <number>5</number>
@@ -109,10 +126,16 @@
     <widget class="QWidget" name="widget_3" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
-       <widget class="QPushButton" name="startButton">
-        <property name="text">
-         <string>Start</string>
-        </property>
+       <widget class="QWidget" name="widget_4" native="true">
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QPushButton" name="startButton">
+           <property name="text">
+            <string>Start</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </widget>
       </item>
       <item>
