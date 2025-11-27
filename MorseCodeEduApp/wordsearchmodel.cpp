@@ -27,7 +27,7 @@ void WordSearchModel::createWordSearch(){
     };
 
     wordList = {"HAPPY", "YOUNG", "PULLS", "HELLO"};
-    int size = 6;
+    int size = 7;
 
     letterGrid.resize(size);
 
@@ -46,10 +46,10 @@ void WordSearchModel::createWordSearch(){
         for(int col = 0; col < size; col++){
             rowAsString += letterGrid[row][col];
         }
-        // morseModel.translatorTranslateEnglish(rowAsString);
+        morseModel.translatorTranslateEnglish(rowAsString);
     }
 
-    emit currentLetterGrid(letterGrid);
+    // emit currentLetterGrid(letterGrid);
     emit currentWordList(wordList);
 }
 
@@ -59,8 +59,7 @@ void WordSearchModel::placeWord(QString word, int size){
     while(!successfullyPlaced){
         int randRow = std::rand() % size;
         int randCol = std::rand() % size;
-        Direction randDir = horizontal;
-
+        Direction randDir = Direction(std::rand() % 8 + 1); // +1 is so we don't get none as a direction
         if (canPlaceWord(word, size, randRow, randCol, randDir)) {
             for(int i = 0; i < word.length(); i++){
                 QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
@@ -80,27 +79,48 @@ bool WordSearchModel::canPlaceWord(QString word, int size, int randRow, int rand
         int row = coord.x();
         int col = coord.y();
 
-        if(row >= size || col >=size || !letterGrid[row][col].isEmpty()){
+        if(row >= size || col >=size || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
             return false;
         }
     }
     return true;
 }
 
-QPoint WordSearchModel::findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir){
+QPoint WordSearchModel::findGridCoordinate(int row, int col, int offset, Direction dir){
     switch (dir) {
-        case horizontal:
-            startCol += offset;
+        case horizontalRight:
+            col += offset;
             break;
-        case vertical:
+        case horizontalLeft:
+            col -= offset;
             break;
-        case diagonal:
+        case verticalUp:
+            row -= offset;
             break;
+        case verticalDown:
+            row += offset;
+            break;
+        case diagonalUpRight:
+            row -= offset;
+            col += offset;
+            break;
+        case diagonalUpLeft:
+            row -= offset;
+            col -= offset;
+            break;
+        case diagonalDownRight:
+            row += offset;
+            col += offset;
+            break;
+        case diagonalDownLeft:
+            row += offset;
+            col -= offset;
+            break;
+        case none:
         default:
             break;
     }
-
-    return QPoint(startRow, startCol);
+    return QPoint(row, col);
 }
 
 void WordSearchModel::fillEmptyCells(){
@@ -157,18 +177,10 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
     int dx = row - startRow;
     int dy = col - startCol;
 
-    Direction direction;
+    Direction direction = determineUserDirection(dx, dy);
 
-    if(dx == 0 && dy != 0){
-        direction = horizontal;
-    }
-    else if(dy == 0 && dx != 0){
-        direction = vertical;
-    }
-    else if(abs(dx) == abs(dy)){
-        direction = diagonal;
-    }
-    else{
+    // Allows the UI to "remember" the last valid line the user has drawn if they do an illegal move
+    if(direction == none && startRow != row){
         return;
     }
 
@@ -177,63 +189,98 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
     currentSelectedCells.append(QPoint(startRow, startCol));
     emit highlightCell(startRow, startCol);
 
-    if(direction == horizontal){
-        if(dy > 0){
-            for(int i = startCol+1; i <= col; i++){
-                currentSelectedCells.append(QPoint(row, i));
-                emit highlightCell(row, i);
-            }
+    int colIndex;
+    switch(direction) {
+    case horizontalRight:
+        for(int i = startCol+1; i <= col; i++){
+            currentSelectedCells.append(QPoint(row, i));
+            emit highlightCell(row, i);
         }
-        else{
-            for(int i = startCol-1; i >= col; i--){
-                currentSelectedCells.append(QPoint(row, i));
-                emit highlightCell(row, i);
-            }
+        break;
+    case horizontalLeft:
+        for(int i = startCol-1; i >= col; i--){
+            currentSelectedCells.append(QPoint(row, i));
+            emit highlightCell(row, i);
+        }
+        break;
+    case verticalDown:
+        for(int i = startRow+1; i <= row; i++){
+            currentSelectedCells.append(QPoint(i, col));
+            emit highlightCell(i, col);
+        }
+        break;
+    case verticalUp:
+        for(int i = startRow-1; i >= row; i--){
+            currentSelectedCells.append(QPoint(i, col));
+            emit highlightCell(i, col);
+        }
+        break;
+    case diagonalDownRight:
+        colIndex = startCol;
+        for(int i = startRow+1; i <= row; i++){
+            colIndex++;
+            currentSelectedCells.append(QPoint(i, colIndex));
+            emit highlightCell(i, colIndex);
+        }
+        break;
+    case diagonalUpRight:
+        colIndex = startCol;
+        for(int i = startRow+1; i <= row; i++){
+            colIndex--;
+            currentSelectedCells.append(QPoint(i, colIndex));
+            emit highlightCell(i, colIndex);
+        }
+        break;
+    case diagonalDownLeft:
+        colIndex = startCol;
+        for(int i = startRow-1; i >= row; i--){
+            colIndex++;
+            currentSelectedCells.append(QPoint(i, colIndex));
+            emit highlightCell(i, colIndex);
+        }
+        break;
+    case diagonalUpLeft:
+        colIndex = startCol;
+        for(int i = startRow-1; i >= row; i--){
+            colIndex--;
+            currentSelectedCells.append(QPoint(i, colIndex));
+            emit highlightCell(i, colIndex);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+Direction WordSearchModel::determineUserDirection(int dx, int dy){
+    if(dx == 0 && dy != 0) {
+        if(dy > 0) {
+            return horizontalRight;
+        } else {
+            return horizontalLeft;
         }
     }
-    else if(direction == vertical){
-        if(dx > 0){
-            for(int i = startRow+1; i <= row; i++){
-                currentSelectedCells.append(QPoint(i, col));
-                emit highlightCell(i, col);
-            }
-        }
-        else{
-            for(int i = startRow-1; i >= row; i--){
-                currentSelectedCells.append(QPoint(i, col));
-                emit highlightCell(i, col);
-            }
+    else if(dy == 0 && dx != 0) {
+        if(dx > 0) {
+            return verticalDown;
+        } else {
+            return verticalUp;
         }
     }
-    else if(direction == diagonal){
-        int colIndex = startCol;
-        if(dx > 0 && dy > 0){
-            for(int i = startRow+1; i <= row; i++){
-                colIndex++;
-                currentSelectedCells.append(QPoint(i, colIndex));
-                emit highlightCell(i, colIndex);
-            }
+    // absolute value is used to determine if it's a perfectly straight diagonal
+    else if(abs(dx) == abs(dy)) {
+        if(dx > 0 && dy > 0) {
+            return diagonalDownRight;
         }
-        else if(dx > 0 && dy < 0){
-            for(int i = startRow+1; i <= row; i++){
-                colIndex--;
-                currentSelectedCells.append(QPoint(i, colIndex));
-                emit highlightCell(i, colIndex);
-            }
+        else if(dx > 0 && dy < 0) {
+            return diagonalUpRight;
         }
-        else if(dx < 0 && dy > 0){
-            for(int i = startRow-1; i >= row; i--){
-                colIndex++;
-                currentSelectedCells.append(QPoint(i, colIndex));
-                emit highlightCell(i, colIndex);
-            }
+        else if(dx < 0 && dy > 0) {
+            return diagonalDownLeft;
         }
-        else{
-            for(int i = startRow-1; i >= row; i--){
-                colIndex--;
-                currentSelectedCells.append(QPoint(i, colIndex));
-                emit highlightCell(i, colIndex);
-            }
+        else if(dx < 0 && dy < 0) {
+            return diagonalUpLeft;
         }
     }
+    return none;
 }

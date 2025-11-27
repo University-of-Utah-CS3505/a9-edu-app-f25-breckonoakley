@@ -7,7 +7,8 @@
 #include <qtablewidget.h>
 
 namespace DIRECTIONENUM {
-    enum Direction{horizontal, vertical, diagonal};
+    enum Direction{none, horizontalRight, horizontalLeft, verticalUp, verticalDown
+                , diagonalUpRight, diagonalUpLeft, diagonalDownRight, diagonalDownLeft};
 }
 
 class WordSearchModel : public QObject
@@ -30,6 +31,8 @@ private:
     void placeWord(QString word, int size);
     bool canPlaceWord(QString word, int size, int randRow, int randCol, DIRECTIONENUM::Direction randDir);
     QPoint findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir);
+
+    DIRECTIONENUM::Direction determineUserDirection(int dx, int dy);
 
 signals:
     void highlightCell(int row, int col);
