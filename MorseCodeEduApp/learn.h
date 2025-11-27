@@ -30,8 +30,21 @@ private:
     QSet<QChar> charactersSelectedSet;
     QMap<QChar, QPushButton*> characterButtons;
 
+    QString currentCharacterEnglish;
+    QString currentCharacterMorse;
+
+    bool characterShowTranslation;
+    bool characterMorseMode;
+
 
     void setupCharacterButtons();
+    void resetUI();
+
+    void characterDisplayCurrentCharacter();
+
+    void handleCharacterCorrectInput(bool correct);
+    void handleWordCorrectInput(bool correct);
+    void handleSentenceCorrectInput(bool correct);
 
 signals:
     void homeButtonPressed();
@@ -44,16 +57,26 @@ signals:
 
     // ---------- Character Selection Page ----------
     void charactersSelected(QSet<QChar> characters);
+    void noCharactersSelected();
 
     // ---------- Words Difficulty Selection Page ----------
     void easyWordButtonPressed();
     void mediumWordButtonPressed();
     void hardWordButtonPressed();
 
+    // ---------- Character Practice Page ----------
+    // void characterIncorrectInput();
+    void characterCorrectInput();
+    void characterShowTranslationButtonPressed();
+    void characterSwitchModePressed();
+    void characterCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
 
 
 
 public slots:
+    void onHomeButtonPressed();
+    void onInputsMatchCorrectTranslation(bool correctTranslation);
+
     // ---------- Main Learn Page ---------
     void onCharacterPracticeButtonPressed();
     void onWordPracticeButtonPressed();
@@ -61,13 +84,21 @@ public slots:
 
     // ---------- Character Selection Page ----------
     void onCharacterSelectionStartButtonPressed();
+    void onNoCharactersSelected();
 
     // ---------- Words Difficulty Selection Page ----------
     void onEasyWordButtonPressed();
     void onMediumWordButtonPressed();
     void onHardWordButtonPressed();
 
-
+    // ---------- Character Practice Page ----------
+    void characterOnSpaceBarPressed();
+    void characterOnLetterKeyPressedEnglish();
+    // void characterOnIncorrectInput();
+    // void characterOnCorrectInput();
+    void characterOnShowTranslationButtonPressed();
+    void characterOnSwitchModePressed();
+    void charactersUpdateCharacters(const QString& morse, const QString& english);
 
 
 };

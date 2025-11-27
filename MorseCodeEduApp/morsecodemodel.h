@@ -19,6 +19,9 @@ class MorseCodeModel : public QObject
 public:
     explicit MorseCodeModel(QObject *parent = nullptr);
 
+    QChar getMorseDot();
+    QChar getMorseDash();
+
 private:
     void buildMaps();
 

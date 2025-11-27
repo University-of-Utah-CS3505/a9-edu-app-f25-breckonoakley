@@ -12,10 +12,17 @@ class LearnModel : public MorseCodeModel
 public:
     explicit LearnModel(const MorseCodeModel& source, QObject* parent = nullptr);
 
+    bool getInCharacterPracticeMode();
+    bool getInWordPracticeMode();
+    bool getInSentencePracticeMode();
+
 private:
-    QSet<QChar> charactersToLearn;
-    QSet<QString> wordsToLearn;
-    QSet<QString> sentencesToLearn;
+    QVector<QChar> charactersToLearn;
+    int charactersToLearnIndex;
+    QVector<QString> wordsToLearn;
+    int wordsToLearnIndex;
+    QVector<QString> sentencesToLearn;
+    int sentencesToLearnIndex;
 
     bool characterPracticeMode;
 
@@ -26,7 +33,7 @@ private:
 
     bool sentencePracticeMode;
 
-
+    void setAllModesFalse();
     // ---------- Characters Practice ----------
 
     // ---------- Words Practice ----------
@@ -36,7 +43,7 @@ private:
     void fillSentencesToLearnSet();
 
 signals:
-
+    void nextCharacters(const QString& morse, const QString& english);
 
 public slots:
     void resetLearnModel(const MorseCodeModel& source);
@@ -54,6 +61,8 @@ public slots:
     void mediumWordButtonPressed();
     void hardWordButtonPressed();
 
+    // ---------- Character Practice Page ----------
+    void onCharacterCorrectInput();
 
 };
 
