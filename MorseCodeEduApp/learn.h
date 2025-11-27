@@ -5,6 +5,8 @@
 #include "learnmodel.h"
 #include <QWidget>
 #include <QSet>
+#include <QMap>
+#include <QPushButton>
 
 namespace Ui {
 class Learn;
@@ -26,6 +28,10 @@ private:
     LearnModel learnModel;
 
     QSet<QChar> charactersSelectedSet;
+    QMap<QChar, QPushButton*> characterButtons;
+
+
+    void setupCharacterButtons();
 
 signals:
     void homeButtonPressed();

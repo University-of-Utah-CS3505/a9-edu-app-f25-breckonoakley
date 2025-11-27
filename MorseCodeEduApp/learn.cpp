@@ -13,6 +13,7 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
     ui->homeButton->setIconSize(QSize(35,35));
 
     ui->stackedWidget->setCurrentWidget(ui->learnMainPage);
+    this->setupCharacterButtons();
 
     connect(ui->homeButton
             , &QPushButton::clicked
@@ -58,6 +59,30 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , &QPushButton::clicked
             , this
             , &Learn::onHardWordButtonPressed);
+
+    connect(ui->selectAllCharactersButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+                for (auto it = characterButtons.begin(); it != characterButtons.end(); ++it) {
+                    QPushButton* btn = it.value();
+                    if (!btn->isChecked()){
+                        btn->setChecked(true);
+                    }
+                }
+    });
+
+    connect(ui->unselectAllCharactersButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+                for (auto it = characterButtons.begin(); it != characterButtons.end(); ++it) {
+                    QPushButton* btn = it.value();
+                    if (btn->isChecked()){
+                        btn->setChecked(false);
+                    }
+                }
+    });
 }
 
 Learn::~Learn()
@@ -69,6 +94,41 @@ void Learn::reset(){
     ui->stackedWidget->setCurrentWidget(ui->learnMainPage);
 
     emit resetLearnModel(this->model);
+}
+
+void Learn::setupCharacterButtons(){
+    QString validChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    int row = 0;
+    int col = 0;
+
+    for(QChar c : validChars) {
+
+        QPushButton* btn = new QPushButton(QString(c), this);
+        btn->setCheckable(true);
+        btn->setMinimumSize(40, 40);
+
+        ui->characterGridLayout->addWidget(btn, row, col);
+        characterButtons[c] = btn;
+
+        connect(btn
+                , &QPushButton::toggled
+                , this
+                , [this, c](bool checked) {
+                    if (checked){
+                        charactersSelectedSet.insert(c);
+                    }
+                    else{
+                        charactersSelectedSet.remove(c);
+                    }
+        });
+
+        col++;
+        if(col == 6){
+            col = 0;
+            row++;
+        }
+    }
 }
 
 

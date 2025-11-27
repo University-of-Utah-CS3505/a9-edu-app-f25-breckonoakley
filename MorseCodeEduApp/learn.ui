@@ -64,7 +64,7 @@
       </sizepolicy>
      </property>
      <property name="currentIndex">
-      <number>3</number>
+      <number>1</number>
      </property>
      <widget class="QWidget" name="learnMainPage">
       <property name="sizePolicy">
@@ -162,16 +162,9 @@
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout_5" stretch="1,0">
+         <layout class="QVBoxLayout" name="verticalLayout_5" stretch="10,1">
           <item>
-           <widget class="QWidget" name="characterButtonWidget" native="true">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-           </widget>
+           <layout class="QGridLayout" name="characterGridLayout"/>
           </item>
           <item>
            <widget class="QWidget" name="startButtonWidget" native="true">
@@ -181,11 +174,25 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
-            <layout class="QVBoxLayout" name="verticalLayout_4">
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
              <item>
               <widget class="QPushButton" name="startCharacterButton">
                <property name="text">
                 <string>Start</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="selectAllCharactersButton">
+               <property name="text">
+                <string>Select All</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="unselectAllCharactersButton">
+               <property name="text">
+                <string>Unselect All</string>
                </property>
               </widget>
              </item>
