@@ -9,7 +9,7 @@ EyeSpyModel::EyeSpyModel(MorseCodeModel& model, QObject *parent)
     mistakes = 0;
     imageNames = {"apple"};
 
-    for (const QString& name : imageNames) {
+    for (QString& name : imageNames) {
         QPixmap image = QPixmap(":/imageFiles/" + name + ".png");
         englishToImage[name] = image;
     }
@@ -18,3 +18,24 @@ EyeSpyModel::EyeSpyModel(MorseCodeModel& model, QObject *parent)
 const QMap<QString, QPixmap>& EyeSpyModel::images(){
     return englishToImage;
 }
+
+void EyeSpyModel::startGame(){
+    isRunning = !isRunning;
+    emit toggleGameStartButton(isRunning);
+
+    if (isRunning)
+    {
+        QStringList keys = englishToImage.keys();
+        int index = QRandomGenerator::global()->bounded(keys.size());
+        QString randomName = keys.at(index);
+        emit spawnImage(randomName);
+    }
+    else
+    {
+        emit clearScene();
+    }
+}
+
+
+
+

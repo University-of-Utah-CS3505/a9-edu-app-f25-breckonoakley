@@ -76,16 +76,18 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
                 // Check for triple space BEFORE inserting another space
                 if (text.endsWith("  ")) {
+                    insertPlainText(" ");
                     emit threeSpacesPressed();
                     return;
                 }
                 else if (text.endsWith(" ")){
+                    insertPlainText(" ");
                     emit twoSpacesPressed();
                     return;
                 }
                 else{
-                    emit spacePressed();
                     insertPlainText(" ");
+                    emit spacePressed();
                     // emit letterKeyPressedMorse(this->toPlainText());
                     return;
                 }

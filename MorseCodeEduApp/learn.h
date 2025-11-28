@@ -7,6 +7,7 @@
 #include <QSet>
 #include <QMap>
 #include <QPushButton>
+#include <QLabel>
 
 namespace Ui {
 class Learn;
@@ -27,24 +28,46 @@ private:
     MorseCodeModel& model;
     LearnModel learnModel;
 
+    QWidget *instructionsOverlay = nullptr;
+    QLabel *instructionsLabel = nullptr;
+    bool instructionsVisible;
+
     QSet<QChar> charactersSelectedSet;
     QMap<QChar, QPushButton*> characterButtons;
 
     QString currentCharacterEnglish;
     QString currentCharacterMorse;
 
-    bool characterShowTranslation;
-    bool characterMorseMode;
+    QString currentWordEnglish;
+    QString currentWordMorse;
 
+    QString currentSentenceEnglish;
+    QString currentSentenceMorse;
+
+    bool showTranslation;
+    bool inMorseMode;
+
+
+
+    void setupInstructionsOverlay();
+    QString getInstructionsString();
 
     void setupCharacterButtons();
     void resetUI();
 
     void characterDisplayCurrentCharacter();
+    void wordDisplayCurrentWord();
+    void sentenceDisplayCurrentSentence();
 
     void handleCharacterCorrectInput(bool correct);
     void handleWordCorrectInput(bool correct);
     void handleSentenceCorrectInput(bool correct);
+
+    void setupWordPractice();
+
+protected:
+    void resizeEvent(QResizeEvent *event);
+
 
 signals:
     void homeButtonPressed();
@@ -71,10 +94,24 @@ signals:
     void characterCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
     void characterCheckForCorrectEnglishInput(QString englishInput, QString morse);
 
+    // ---------- Word Practice Page ----------
+    void wordCorrectInput();
+    void wordShowTranslationButtonPressed();
+    void wordSwitchModePressed();
+    void wordCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
+    void wordCheckForCorrectEnglishInput(QString englishInput, QString morse);
+
+    // ---------- Sentence Practice Page ----------
+    void sentenceCorrectInput();
+    void sentenceShowTranslationButtonPressed();
+    void sentenceSwitchModePressed();
+    void sentenceCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
+    void sentenceCheckForCorrectEnglishInput(QString englishInput, QString morse);
 
 
 public slots:
     void onHomeButtonPressed();
+    void toggleInstructions();
     void onInputsMatchCorrectTranslation(bool correctTranslation);
 
     // ---------- Main Learn Page ---------
@@ -98,6 +135,19 @@ public slots:
     void characterOnSwitchModePressed();
     void charactersUpdateCharacters(const QString& morse, const QString& english);
 
+    // ---------- Word Practice Page ----------
+    void wordOnSpaceBarPressed();
+    void wordOnLetterKeyPressedEnglish();
+    void wordOnShowTranslationButtonPressed();
+    void wordOnSwitchModePressed();
+    void wordUpdateWord(const QString& morse, const QString& english);
+
+    // ---------- Sentence Practice Page ----------
+    void sentenceOnSpaceBarPressed();
+    void sentenceOnLetterKeyPressedEnglish();
+    void sentenceOnShowTranslationButtonPressed();
+    void sentenceOnSwitchModePressed();
+    void sentenceUpdateSentence(const QString& morse, const QString& english);
 
 };
 
