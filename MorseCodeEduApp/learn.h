@@ -65,11 +65,11 @@ signals:
     void hardWordButtonPressed();
 
     // ---------- Character Practice Page ----------
-    // void characterIncorrectInput();
     void characterCorrectInput();
     void characterShowTranslationButtonPressed();
     void characterSwitchModePressed();
     void characterCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
+    void characterCheckForCorrectEnglishInput(QString englishInput, QString morse);
 
 
 
@@ -94,8 +94,6 @@ public slots:
     // ---------- Character Practice Page ----------
     void characterOnSpaceBarPressed();
     void characterOnLetterKeyPressedEnglish();
-    // void characterOnIncorrectInput();
-    // void characterOnCorrectInput();
     void characterOnShowTranslationButtonPressed();
     void characterOnSwitchModePressed();
     void charactersUpdateCharacters(const QString& morse, const QString& english);

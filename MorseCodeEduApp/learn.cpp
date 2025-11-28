@@ -1,6 +1,5 @@
 #include "learn.h"
 #include "ui_learn.h"
-#include <iostream>
 
 Learn::Learn(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
@@ -117,6 +116,11 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , &this->learnModel
             , &LearnModel::translatorMorseCharInputMatchesEnglish);
 
+    connect(this
+            , &Learn::characterCheckForCorrectEnglishInput
+            , &this->learnModel
+            , &LearnModel::translatorEnglishInputMatchesMorse);
+
     connect(&this->learnModel
             , &LearnModel::inputsMatchCorrectTranslation
             , this
@@ -172,11 +176,6 @@ void Learn::resetUI(){
     }
 
     this->characterShowTranslation = false;
-
-    if(this->characterMorseMode)
-        std::cout << "MorseMode = true" << std::endl;
-    else
-        std::cout << "MorseMode = false" << std::endl;
 }
 
 void Learn::setupCharacterButtons(){
@@ -320,24 +319,22 @@ void Learn::onHardWordButtonPressed(){
 
 // ---------- Character Practice Page ----------
 void Learn::characterOnSpaceBarPressed(){
-    std::cout << "On Space Pressed Reached" << std::endl;
     if(!this->characterMorseMode){
         return;
     }
 
-    std::cout << "Current English Char: " << this->currentCharacterEnglish.toStdString() << std::endl;
     emit characterCheckForCorrectMorseInput(ui->characterPracticeTextEdit->toPlainText(), this->currentCharacterEnglish);
     ui->characterPracticeTextEdit->clear();
 }
+
 void Learn::characterOnLetterKeyPressedEnglish(){
+    if(this->characterMorseMode){
+        return;
+    }
 
+    emit characterCheckForCorrectEnglishInput(ui->characterPracticeTextEdit->toPlainText(), this->currentCharacterMorse);
+    ui->characterPracticeTextEdit->clear();
 }
-// void Learn::characterOnIncorrectInput(){
-
-// }
-// void Learn::characterOnCorrectInput(){
-
-// }
 
 void Learn::characterOnShowTranslationButtonPressed(){
     if(!this->characterShowTranslation){

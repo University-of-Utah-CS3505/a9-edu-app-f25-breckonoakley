@@ -1,6 +1,5 @@
 #include "learnmodel.h"
 #include <random>
-#include <iostream>
 
 LearnModel::LearnModel(const MorseCodeModel& source, QObject* parent)
     : MorseCodeModel(parent)
@@ -111,7 +110,7 @@ void LearnModel::onCharacterCorrectInput(){
         std::shuffle(this->charactersToLearn.begin(), this->charactersToLearn.end(), gen);
         this->charactersToLearnIndex = 0;
     }
-    std::cout << "emitting next characters" << std::endl;
+
     emit nextCharacters(this->translateEnglishTextToMorseText(this->charactersToLearn[this->charactersToLearnIndex]), this->charactersToLearn[this->charactersToLearnIndex]);
 
     this->charactersToLearnIndex++;

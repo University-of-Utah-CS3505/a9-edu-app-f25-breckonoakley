@@ -90,11 +90,6 @@ bool MorseCodeModel::checkMorseInputMatchesEnglishChar(const QString& morse, con
     return this->englishToMorseMap.at(englishChar) == morseVector;
 }
 
-// QString MorseCodeModel::translateMorseToEnglish(const QString& morseText){
-//     const vector<Morse>& morseVector = this->getMorseCharVector(morseText);
-//     // return morseToEnglishMap.at(morse);
-// }
-
 QString MorseCodeModel::translateEnglishTextToMorseText(const QString& englishText){
     // std::cout << "translating English To Morse Start" << std::endl;
     vector<Morse> morseTextVector;
@@ -112,7 +107,7 @@ QString MorseCodeModel::translateEnglishTextToMorseText(const QString& englishTe
 
 QString MorseCodeModel::translateMorseCharToEnglishChar(const QString& morseChar){
     vector<Morse> morseCharVector;
-    std::cout << "this is the morse char: " << morseChar.toStdString() << std::endl;
+    // std::cout << "this is the morse char: " << morseChar.toStdString() << std::endl;
     this->fillMorseCharVector(morseChar, morseCharVector);
 
     if(!this->validMorseCharVector(morseCharVector)){
@@ -163,19 +158,19 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
     }
 
     // TODO TESTING STUFF (DELETE LATER)
-    QString charTest;
-    for(Morse morse : morseVector){
-        if(morse == dash){
-            charTest = charTest + this->morseDash;
-        }
-        else if(morse == dot){
-            charTest = charTest + this->morseDot;
-        }
-        else{
-            charTest = charTest + "WRONG";
-        }
-    }
-    std::cout << "this is the morse char vector: " << charTest.toStdString() << std::endl;
+    // QString charTest;
+    // for(Morse morse : morseVector){
+    //     if(morse == dash){
+    //         charTest = charTest + this->morseDash;
+    //     }
+    //     else if(morse == dot){
+    //         charTest = charTest + this->morseDot;
+    //     }
+    //     else{
+    //         charTest = charTest + "WRONG";
+    //     }
+    // }
+    // std::cout << "this is the morse char vector: " << charTest.toStdString() << std::endl;
 
 }
 
