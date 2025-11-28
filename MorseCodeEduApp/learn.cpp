@@ -1,5 +1,6 @@
 #include "learn.h"
 #include "ui_learn.h"
+#include <QScrollArea>
 #include <iostream>
 
 Learn::Learn(MorseCodeModel& model, QWidget *parent)
@@ -9,6 +10,10 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
     , learnModel(model)
 {
     ui->setupUi(this);
+
+    this->setupInstructionsOverlay();
+    this->instructionsVisible = false;
+
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
@@ -29,6 +34,11 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , &QPushButton::clicked
             , this
             , &Learn::onHomeButtonPressed);
+
+    connect(ui->showInstructionsButton,
+            &QPushButton::clicked,
+            this,
+            &Learn::toggleInstructions);
 
     connect(ui->easyWordButton
             , &QPushButton::clicked
@@ -313,6 +323,85 @@ void Learn::resetUI(){
     this->showTranslation = false;
 }
 
+void Learn::setupInstructionsOverlay(){
+    // Create the overlay as a child of overlayWidget
+    this->instructionsOverlay = new QWidget(this->ui->overlayWidget);
+    this->instructionsOverlay->setStyleSheet("background-color: rgba(0,0,0,255);");
+    this->instructionsOverlay->hide();
+
+    // Make a layout inside the overlay
+    QVBoxLayout *overlayLayout = new QVBoxLayout(this->instructionsOverlay);
+    overlayLayout->setContentsMargins(24,24,24,24);
+    overlayLayout->setSpacing(12);
+
+    // Create the scroll area
+    QScrollArea *scrollArea = new QScrollArea(this->instructionsOverlay);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setStyleSheet("background: transparent; border: none;");
+
+    // Get instructions text
+    QString instructions = this->getInstructionsString();
+
+    // Create the label to hold the instructions
+    this->instructionsLabel = new QLabel(instructions);
+    this->instructionsLabel->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
+    this->instructionsLabel->setStyleSheet("color: white; font-size: 18px;");
+    this->instructionsLabel->setWordWrap(true);
+
+    // Add the label to the scroll area
+    scrollArea->setWidget(this->instructionsLabel);
+
+    // Add the scroll area to the overlay layout
+    overlayLayout->addWidget(scrollArea);
+}
+
+QString Learn::getInstructionsString(){
+    QString instructions;
+    instructions.append("INSTRUCTIONS:\n\n");
+
+    instructions.append("----- For Morse Input -----\n");
+    instructions.append("1. The valid morse characters to type will be shown on the right hand side\n");
+    instructions.append("2. After typing a full morse character, press space. This will check to see if the input was correct (Ex: For the letter A, type .- followed by a space.)\n");
+    instructions.append("3. If you finish a word, press space to check the final character of the word. If there is a space that follows the English word in the translation above, you must type another space.\n");
+    instructions.append("4. If you press space and the morse character you typed does not match the English translation above, you will be asked to retry the entire word/sentence\n\n");
+
+    instructions.append("----- For English Input -----\n");
+    instructions.append("1. English words should be typed like normal English with no space in between letters. Adding a space will result in an incorrect answer.\n");
+    instructions.append("2. To check if the English translation is correct, type out the entire text shown above. Once the number of characters entered matches the number of Morse characters, the program will let you know if you've typed the correct translation.\n\n");
+
+    instructions.append("----- Other Information -----\n");
+    instructions.append("1. Pressing the Home Button will return you to the Main Screen\n");
+    instructions.append("2. If you get stuck on a character, you can press \"Show Translation\", which will show the translation of the entire text until you enter the next character. It will then hide the translation again to promote learning.\n");
+    instructions.append("3. You can switch between English and Morse input by pressing the \"Switch Input\" button\n");
+
+    return instructions;
+}
+
+void Learn::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+
+    if (this->instructionsOverlay) {
+        this->instructionsOverlay->setGeometry(ui->overlayWidget->rect());
+    }
+}
+
+void Learn::toggleInstructions(){
+    this->instructionsVisible = !this->instructionsVisible;
+
+    if (this->instructionsVisible) {
+        this->instructionsOverlay->setGeometry(ui->overlayWidget->rect());
+        this->instructionsOverlay->raise();
+        this->instructionsOverlay->show();
+
+        ui->showInstructionsButton->setText("Hide Instructions");
+    } else {
+        this->instructionsOverlay->hide();
+
+        ui->showInstructionsButton->setText("Show Instructions");
+    }
+}
+
 void Learn::setupCharacterButtons(){
     std::cout << "Setup Character Buttons Reached" << std::endl;
     QString validChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -546,6 +635,7 @@ void Learn::onCharacterSelectionStartButtonPressed(){
     std::cout << "On Character Selection Start Button Pressed Reached" << std::endl;
     if(this->charactersSelectedSet.size() > 0){
         ui->stackedWidget->setCurrentWidget(ui->learnCharacterPracticePage);
+        ui->characterPracticeTextEdit->setMode(false);
 
         emit charactersSelected(this->charactersSelectedSet);
     }

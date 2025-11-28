@@ -7,6 +7,7 @@
 #include <QSet>
 #include <QMap>
 #include <QPushButton>
+#include <QLabel>
 
 namespace Ui {
 class Learn;
@@ -27,6 +28,10 @@ private:
     MorseCodeModel& model;
     LearnModel learnModel;
 
+    QWidget *instructionsOverlay = nullptr;
+    QLabel *instructionsLabel = nullptr;
+    bool instructionsVisible;
+
     QSet<QChar> charactersSelectedSet;
     QMap<QChar, QPushButton*> characterButtons;
 
@@ -43,6 +48,10 @@ private:
     bool inMorseMode;
 
 
+
+    void setupInstructionsOverlay();
+    QString getInstructionsString();
+
     void setupCharacterButtons();
     void resetUI();
 
@@ -55,6 +64,9 @@ private:
     void handleSentenceCorrectInput(bool correct);
 
     void setupWordPractice();
+
+protected:
+    void resizeEvent(QResizeEvent *event);
 
 
 signals:
@@ -99,6 +111,7 @@ signals:
 
 public slots:
     void onHomeButtonPressed();
+    void toggleInstructions();
     void onInputsMatchCorrectTranslation(bool correctTranslation);
 
     // ---------- Main Learn Page ---------
