@@ -328,11 +328,45 @@ void Learn::handleCharacterCorrectInput(bool correct){
 void Learn::handleWordCorrectInput(bool correct){
     std::cout << "Handle Word Correct Input Reached" << std::endl;
 
-    QString currentMorseInput = ui->wordPracticeTextEdit->toPlainText();
-    int totalSpacesSoFar = currentMorseInput.count(" ");
+    if(this->inMorseMode){
+        QString currentMorseInput = ui->wordPracticeTextEdit->toPlainText();
+        int totalSpacesSoFar = currentMorseInput.count(" ");
 
-    if(correct){
-        if(totalSpacesSoFar == this->currentWordEnglish.size()){
+        if(correct){
+            if(totalSpacesSoFar == this->currentWordEnglish.size()){
+                this->resetUI();
+                ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCorrect!"));
+
+                emit wordCorrectInput();
+                ui->wordPracticeTextEdit->clear();
+            }
+            else{
+                this->resetUI();
+                ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCorrect character entered"));
+            }
+        }
+        else{
+            this->resetUI();
+            ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCharacter incorrect, please try again"));
+
+            // This is to delete the most recent morse character
+            // if (!currentMorseInput.isEmpty() && currentMorseInput.back() == ' ')
+            // {
+            //     currentMorseInput.chop(1);
+            // }
+
+            // while (!currentMorseInput.isEmpty() && currentMorseInput.back() != ' ')
+            // {
+            //     currentMorseInput.chop(1);
+            // }
+
+            // ui->wordPracticeTextEdit->setPlainText(currentMorseInput);
+
+            ui->wordPracticeTextEdit->clear();
+        }
+    }
+    else{
+        if(correct){
             this->resetUI();
             ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCorrect!"));
 
@@ -341,27 +375,10 @@ void Learn::handleWordCorrectInput(bool correct){
         }
         else{
             this->resetUI();
-            ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCorrect character entered"));
+            ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\nWord entered incorrect, please try again"));
+
+            ui->wordPracticeTextEdit->clear();
         }
-    }
-    else{
-        this->resetUI();
-        ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCharacter incorrect, please try again"));
-
-        // This is to delete the most recent morse character
-        // if (!currentMorseInput.isEmpty() && currentMorseInput.back() == ' ')
-        // {
-        //     currentMorseInput.chop(1);
-        // }
-
-        // while (!currentMorseInput.isEmpty() && currentMorseInput.back() != ' ')
-        // {
-        //     currentMorseInput.chop(1);
-        // }
-
-        // ui->wordPracticeTextEdit->setPlainText(currentMorseInput);
-
-        ui->wordPracticeTextEdit->clear();
     }
 }
 // TODO
