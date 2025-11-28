@@ -1,5 +1,6 @@
 #include "wordsearchmodel.h"
-#include <QFile.h>
+#include <QFile>
+#include <QTimer>
 
 using namespace DIRECTIONENUM;
 using namespace DIFFICULTYENUM;
@@ -374,4 +375,35 @@ void WordSearchModel::readSoundButton(QString word){
     qDebug() << "Button Pressed: " << word;
     QString morseVersion = this->translateEnglishTextToMorseText(word);
     qDebug() << "Morse Variant: " << morseVersion;
+
+    // Referencing this website for timings: https://www.codebug.org.uk/learn/step/541/morse-code-timing-rules/
+    // Dot = 1 unit
+    // Dash = 3 unit
+    // Space between symbols within a letter = 1 unit
+    // Space between letters = 3 unit
+    // Space between words = 7 unit
+    int delay = 0;
+    int timeUnit = 300;
+    for (QChar c : morseVersion) {
+        if (c == '.') {
+            QTimer::singleShot(delay, this, [this](){
+                emit playDotSound();
+            });
+
+            delay += timeUnit;
+            delay += timeUnit;
+        }
+        else if (c == '-') {
+            QTimer::singleShot(delay, this, [this](){
+                emit playDashSound();
+            });
+
+            delay += timeUnit * 3;
+            delay += timeUnit;
+        }
+        else if (c == ' '){
+            delay -= timeUnit; // Removes the extra time from symbol gap since this is a letter gap
+            delay += timeUnit * 3;
+        }
+    }
 }
