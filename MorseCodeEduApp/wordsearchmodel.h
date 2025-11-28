@@ -19,7 +19,7 @@ class WordSearchModel : public MorseCodeModel
     Q_OBJECT
 
 public:
-    explicit WordSearchModel(MorseCodeModel& model, QObject *parent = nullptr);
+    explicit WordSearchModel(QObject *parent = nullptr);
 
 private:
     bool isRunning;

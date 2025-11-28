@@ -5,7 +5,7 @@
 using namespace DIRECTIONENUM;
 using namespace DIFFICULTYENUM;
 
-WordSearchModel::WordSearchModel(MorseCodeModel& model, QObject *parent)
+WordSearchModel::WordSearchModel(QObject *parent)
     : MorseCodeModel(parent)
 {
     isRunning = false;
@@ -209,66 +209,26 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
     currentSelectedCells.append(QPoint(startRow, startCol));
     emit highlightCell(startRow, startCol);
 
-    int colIndex;
-    switch(direction) {
-    case horizontalRight:
-        for(int i = startCol+1; i <= col; i++){
-            currentSelectedCells.append(QPoint(row, i));
-            emit highlightCell(row, i);
+    int totalLength;
+    if(direction == horizontalLeft || direction == horizontalRight){
+        totalLength = abs(dx);
+    }
+    else{
+        totalLength = abs(dy); // Works for diagonals since absolute value of dx & dy are equal
+    }
+
+    for (int i = 1; i <= totalLength; ++i) {
+        QPoint coord = findGridCoordinate(startRow, startCol, i, direction);
+
+        int nextRow = coord.x();
+        int nextCol = coord.y();
+
+        if(nextRow >= gridSize || nextCol >= gridSize || nextRow < 0 || nextCol < 0){
+            break;
         }
-        break;
-    case horizontalLeft:
-        for(int i = startCol-1; i >= col; i--){
-            currentSelectedCells.append(QPoint(row, i));
-            emit highlightCell(row, i);
-        }
-        break;
-    case verticalDown:
-        for(int i = startRow+1; i <= row; i++){
-            currentSelectedCells.append(QPoint(i, col));
-            emit highlightCell(i, col);
-        }
-        break;
-    case verticalUp:
-        for(int i = startRow-1; i >= row; i--){
-            currentSelectedCells.append(QPoint(i, col));
-            emit highlightCell(i, col);
-        }
-        break;
-    case diagonalUpRight:
-        colIndex = startCol;
-        for(int i = startRow+1; i <= row; i++){
-            colIndex++;
-            currentSelectedCells.append(QPoint(i, colIndex));
-            emit highlightCell(i, colIndex);
-        }
-        break;
-    case diagonalUpLeft:
-        colIndex = startCol;
-        for(int i = startRow+1; i <= row; i++){
-            colIndex--;
-            currentSelectedCells.append(QPoint(i, colIndex));
-            emit highlightCell(i, colIndex);
-        }
-        break;
-    case diagonalDownRight:
-        colIndex = startCol;
-        for(int i = startRow-1; i >= row; i--){
-            colIndex++;
-            currentSelectedCells.append(QPoint(i, colIndex));
-            emit highlightCell(i, colIndex);
-        }
-        break;
-    case diagonalDownLeft:
-        colIndex = startCol;
-        for(int i = startRow-1; i >= row; i--){
-            colIndex--;
-            currentSelectedCells.append(QPoint(i, colIndex));
-            emit highlightCell(i, colIndex);
-        }
-        break;
-    default:
-        break;
+
+        currentSelectedCells.append(coord);
+        emit highlightCell(nextRow, nextCol);
     }
 }
 
@@ -290,16 +250,16 @@ Direction WordSearchModel::determineUserDirection(int dx, int dy){
     // absolute value is used to determine if it's a perfectly straight diagonal
     else if(abs(dx) == abs(dy)) {
         if(dx > 0 && dy > 0) {
-            return diagonalUpRight;
-        }
-        else if(dx > 0 && dy < 0) {
             return diagonalDownRight;
         }
+        else if(dx > 0 && dy < 0) {
+            return diagonalUpRight;
+        }
         else if(dx < 0 && dy > 0) {
-            return diagonalUpLeft;
+            return diagonalDownLeft;
         }
         else if(dx < 0 && dy < 0) {
-            return diagonalDownLeft;
+            return diagonalUpLeft;
         }
     }
     return none;
