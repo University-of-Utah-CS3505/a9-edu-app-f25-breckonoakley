@@ -7,6 +7,7 @@
 #include <Qstring>
 #include <QPixmap>
 #include <QDebug>
+#include <QRandomGenerator>
 
 class EyeSpyModel : public QObject
 {
@@ -26,6 +27,12 @@ private:
 
 signals:
     void addImage(const QPixmap& image);
+    void toggleGameStartButton(bool isRunning);
+    void spawnImage(const QString& imageName);
+    void clearScene();
+
+public slots:
+    void startGame();
 
 };
 
