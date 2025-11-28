@@ -13,6 +13,7 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -41,6 +42,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         wordsearch.h wordsearch.cpp wordsearch.ui
         wordsearchmodel.h wordsearchmodel.cpp
         learnmodel.h learnmodel.cpp
+        eyespy.h eyespy.cpp eyespy.ui
+        eyespymodel.h eyespymodel.cpp
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -65,6 +68,7 @@ target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt6::Core)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 
 target_include_directories(MorseCodeEduApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}

@@ -8,6 +8,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     , translatorWindow(model)
     , wordSearchWindow(model)
     , learnWindow(model)
+    , eyeSpyWindow(model)
 {
     ui->setupUi(this);
     ui->stackedWidget->addWidget(&gameSelectorWindow);
@@ -15,6 +16,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     ui->stackedWidget->addWidget(&translatorWindow);
     ui->stackedWidget->addWidget(&learnWindow);
     ui->stackedWidget->addWidget(&wordSearchWindow);
+    ui->stackedWidget->addWidget(&eyeSpyWindow);
 
     ui->stackedWidget->setCurrentWidget(&homepageWindow);
 
@@ -50,6 +52,11 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&wordSearchWindow);});
 
+    connect(&gameSelectorWindow
+            , &GameSelector::eyeSpyClicked
+            , this
+            , [this](){ui->stackedWidget->setCurrentWidget(&eyeSpyWindow);});
+
     connect(&learnWindow
             , &Learn::homeButtonPressed
             , this
@@ -67,6 +74,11 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
 
     connect(&wordSearchWindow
             , &WordSearch::homeButtonPressed
+            , this
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+
+    connect(&eyeSpyWindow
+            , &EyeSpy::homeButtonPressed
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
 

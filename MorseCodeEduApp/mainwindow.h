@@ -6,6 +6,7 @@
 #include "morsecodemodel.h"
 #include "homepage.h"
 #include "wordsearch.h"
+#include "eyespy.h"
 
 #include <QMainWindow>
 
@@ -27,6 +28,7 @@ public:
     Learn learnWindow;
     Homepage homepageWindow;
     WordSearch wordSearchWindow;
+    EyeSpy eyeSpyWindow;
 
 private:
     Ui::MainWindow *ui;
