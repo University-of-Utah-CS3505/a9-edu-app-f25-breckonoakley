@@ -84,6 +84,8 @@ void LearnModel::sentencePracticeButtonPressed(){
     this->sentencePracticeMode = true;
 
     this->fillVectorFromTextFile(":/textFiles/Sentences.txt", this->sentencesToLearn);
+
+    this->onSentenceCorrectInput();
 }
 
 // ---------- Character Selection Page ----------
@@ -166,6 +168,22 @@ void LearnModel::onWordCorrectInput(){
     emit nextWord(this->translateEnglishTextToMorseText(this->wordsToLearn[this->wordsToLearnIndex]), this->wordsToLearn[this->wordsToLearnIndex]);
 
     this->wordsToLearnIndex++;
+}
+
+
+// ---------- Sentence Practice Page ----------
+void LearnModel::onSentenceCorrectInput(){
+    if(this->sentencesToLearnIndex >= this->sentencesToLearn.size() || sentencesToLearnIndex == 0){
+        static std::random_device rd;
+        static std::mt19937 gen(rd());
+
+        std::shuffle(this->sentencesToLearn.begin(), this->sentencesToLearn.end(), gen);
+        this->sentencesToLearnIndex = 0;
+    }
+
+    emit nextSentence(this->translateEnglishTextToMorseText(this->sentencesToLearn[this->sentencesToLearnIndex]), this->sentencesToLearn[this->sentencesToLearnIndex]);
+
+    this->sentencesToLearnIndex++;
 }
 
 

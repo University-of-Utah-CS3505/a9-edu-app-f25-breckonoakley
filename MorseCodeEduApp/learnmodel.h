@@ -34,17 +34,12 @@ private:
     bool sentencePracticeMode;
 
     void setAllModesFalse();
-    // ---------- Characters Practice ----------
-
-    // ---------- Words Practice ----------
     void fillVectorFromTextFile(const QString& filePath, QVector<QString>& vector);
-
-    // ---------- Sentences Practice ----------
-    void fillSentencesToLearnVector();
 
 signals:
     void nextCharacters(const QString& morse, const QString& english);
     void nextWord(const QString& morse, const QString& english);
+    void nextSentence(const QString& morse, const QString& english);
 
 public slots:
     void resetLearnModel(const MorseCodeModel& source);
@@ -67,6 +62,9 @@ public slots:
 
     // ---------- Word Practice Page ----------
     void onWordCorrectInput();
+
+    // ---------- Sentence Practice Page ----------
+    void onSentenceCorrectInput();
 
 };
 
