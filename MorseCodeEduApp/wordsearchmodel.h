@@ -41,6 +41,7 @@ private:
     void randomizeWordList();
     void placeWord(QString word);
     bool canPlaceWord(QString word, int randRow, int randCol, DIRECTIONENUM::Direction randDir);
+    bool isWithinGrid(int row, int col);
     QPoint findGridCoordinate(int startRow, int startCol, int offset, DIRECTIONENUM::Direction dir);
 
     DIRECTIONENUM::Direction determineUserDirection(int dx, int dy);

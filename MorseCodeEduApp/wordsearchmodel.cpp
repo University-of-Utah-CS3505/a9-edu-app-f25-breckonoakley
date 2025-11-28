@@ -68,7 +68,6 @@ void WordSearchModel::createWordSearch(){
 
 void WordSearchModel::placeWord(QString word){
     bool successfullyPlaced = false;
-
     while(!successfullyPlaced){
         int randRow = std::rand() % gridSize;
         int randCol = std::rand() % gridSize;
@@ -92,7 +91,8 @@ bool WordSearchModel::canPlaceWord(QString word, int randRow, int randCol, Direc
         int row = coord.x();
         int col = coord.y();
 
-        if(row >= gridSize || col >= gridSize || row < 0 || col < 0 || !letterGrid[row][col].isEmpty()){
+        if(!isWithinGrid(row, col) ||
+            (!letterGrid[row][col].isEmpty() && letterGrid[row][col] != word[i])){
             return false;
         }
     }
@@ -223,7 +223,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
         int nextRow = coord.x();
         int nextCol = coord.y();
 
-        if(nextRow >= gridSize || nextCol >= gridSize || nextRow < 0 || nextCol < 0){
+        if(!isWithinGrid(nextRow, nextCol)){
             break;
         }
 
@@ -306,11 +306,11 @@ void WordSearchModel::randomizeWordList(){
     switch(difficulty){
         case normal:
             maxWordSize = 7;
-            wordCount = 3;
+            wordCount = 5;
             break;
         case hard:
             maxWordSize = 10;
-            wordCount = 6;
+            wordCount = 8;
             break;
     }
 
@@ -365,5 +365,14 @@ void WordSearchModel::readSoundButton(QString word){
             delay -= timeUnit; // Removes the extra time from symbol gap since this is a letter gap
             delay += timeUnit * 3;
         }
+    }
+}
+
+bool WordSearchModel::isWithinGrid(int row, int col){
+    if(row >= gridSize || col >= gridSize || row < 0 || col < 0){
+        return false;
+    }
+    else{
+       return true;
     }
 }
