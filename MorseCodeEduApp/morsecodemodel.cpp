@@ -381,6 +381,8 @@ void MorseCodeModel::translatorIsValidMorseCharInput(const QString& morseChar){
 }
 
 void MorseCodeModel::translatorMorseCharInputMatchesEnglish(const QString& morseChar, const QString& englishChar){
+    std::cout << "Morse Char: " << morseChar.toStdString() << std::endl;
+    std::cout << "English Char: " << englishChar.toStdString() << std::endl;
     emit inputsMatchCorrectTranslation(this->translateMorseCharToEnglishChar(morseChar) == englishChar);
 }
 

@@ -1,5 +1,7 @@
 #include "learnmodel.h"
 #include <random>
+#include <QFile>
+#include <iostream>
 
 LearnModel::LearnModel(const MorseCodeModel& source, QObject* parent)
     : MorseCodeModel(parent)
@@ -39,13 +41,27 @@ void LearnModel::setAllModesFalse(){
     this->sentencePracticeMode = false;
 }
 
-// TODO
-void LearnModel::fillWordsToLearnSet(const QString& filePath){
+void LearnModel::fillVectorFromTextFile(const QString& filePath, QVector<QString>& vector){
+    std::cout << "Fill Vector Reached" << std::endl;
+    if(vector.size() > 0){
+        vector.clear();
+    }
 
-}
-// TODO
-void LearnModel::fillSentencesToLearnSet(){
+    QFile file(filePath);
+    if(!file.open(QIODevice::ReadOnly | QIODevice::Text)){
+        qWarning() << "Could not open file:" << filePath;
+        return;
+    }
 
+    QTextStream in(&file);
+
+    while(!in.atEnd()){
+        QString line = in.readLine().trimmed();
+        if (!line.isEmpty()) {
+            vector.append(line);
+        }
+    }
+    std::cout << "Fill Vector Size: " << vector.size() << std::endl;
 }
 
 
@@ -66,10 +82,15 @@ void LearnModel::wordPracticeButtonPressed(){
 void LearnModel::sentencePracticeButtonPressed(){
     this->setAllModesFalse();
     this->sentencePracticeMode = true;
+
+    this->fillVectorFromTextFile(":/textFiles/Sentences.txt", this->sentencesToLearn);
 }
 
 // ---------- Character Selection Page ----------
 void LearnModel::charactersSelected(const QSet<QChar>& characters){
+    this->setAllModesFalse();
+    this->characterPracticeMode = true;
+
     this->charactersToLearn = characters.values();
 
     std::sort(this->charactersToLearn.begin(), this->charactersToLearn.end(), [](QChar a, QChar b) {
@@ -88,17 +109,32 @@ void LearnModel::charactersSelected(const QSet<QChar>& characters){
 }
 
 // ---------- Words Difficulty Selection Page ----------
-void LearnModel::easyWordButtonPressed(){
+void LearnModel::easyWordButtonPressedSlot(){
+    this->setAllModesFalse();
+    this->wordPracticeMode = true;
     this->easyWordMode = true;
-    this->fillWordsToLearnSet("easy");
+    this->wordsToLearnIndex = 0;
+    this->fillVectorFromTextFile(":/textFiles/EasyWords.txt", this->wordsToLearn);
+
+    this->onWordCorrectInput();
 }
-void LearnModel::mediumWordButtonPressed(){
+void LearnModel::mediumWordButtonPressedSlot(){
+    this->setAllModesFalse();
+    this->wordPracticeMode = true;
     this->mediumWordMode = true;
-    this->fillWordsToLearnSet("medium");
+    this->wordsToLearnIndex = 0;
+    this->fillVectorFromTextFile(":/textFiles/MediumWords.txt", this->wordsToLearn);
+
+    this->onWordCorrectInput();
 }
-void LearnModel::hardWordButtonPressed(){
-    this->hardWordMode = false;
-    this->fillWordsToLearnSet("hard");
+void LearnModel::hardWordButtonPressedSlot(){
+    this->setAllModesFalse();
+    this->wordPracticeMode = true;
+    this->hardWordMode = true;
+    this->wordsToLearnIndex = 0;
+    this->fillVectorFromTextFile(":/textFiles/HardWords.txt", this->wordsToLearn);
+
+    this->onWordCorrectInput();
 }
 
 // ---------- Character Practice Page ----------
@@ -114,6 +150,22 @@ void LearnModel::onCharacterCorrectInput(){
     emit nextCharacters(this->translateEnglishTextToMorseText(this->charactersToLearn[this->charactersToLearnIndex]), this->charactersToLearn[this->charactersToLearnIndex]);
 
     this->charactersToLearnIndex++;
+}
+
+
+// ---------- Word Practice Page ----------
+void LearnModel::onWordCorrectInput(){
+    if(this->wordsToLearnIndex >= this->wordsToLearn.size() || wordsToLearnIndex == 0){
+        static std::random_device rd;
+        static std::mt19937 gen(rd());
+
+        std::shuffle(this->wordsToLearn.begin(), this->wordsToLearn.end(), gen);
+        this->wordsToLearnIndex = 0;
+    }
+
+    emit nextWord(this->translateEnglishTextToMorseText(this->wordsToLearn[this->wordsToLearnIndex]), this->wordsToLearn[this->wordsToLearnIndex]);
+
+    this->wordsToLearnIndex++;
 }
 
 

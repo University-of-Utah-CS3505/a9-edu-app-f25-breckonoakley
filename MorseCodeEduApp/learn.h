@@ -33,18 +33,25 @@ private:
     QString currentCharacterEnglish;
     QString currentCharacterMorse;
 
-    bool characterShowTranslation;
-    bool characterMorseMode;
+    QString currentWordEnglish;
+    QString currentWordMorse;
+
+    bool showTranslation;
+    bool inMorseMode;
 
 
     void setupCharacterButtons();
     void resetUI();
 
     void characterDisplayCurrentCharacter();
+    void wordDisplayCurrentWord();
 
     void handleCharacterCorrectInput(bool correct);
     void handleWordCorrectInput(bool correct);
     void handleSentenceCorrectInput(bool correct);
+
+    void setupWordPractice();
+
 
 signals:
     void homeButtonPressed();
@@ -71,6 +78,12 @@ signals:
     void characterCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
     void characterCheckForCorrectEnglishInput(QString englishInput, QString morse);
 
+    // ---------- Word Practice Page ----------
+    void wordCorrectInput();
+    void wordShowTranslationButtonPressed();
+    void wordSwitchModePressed();
+    void wordCheckForCorrectMorseInput(QString morseInput, QString englishTranslation);
+    void wordCheckForCorrectEnglishInput(QString englishInput, QString morse);
 
 
 public slots:
@@ -98,6 +111,12 @@ public slots:
     void characterOnSwitchModePressed();
     void charactersUpdateCharacters(const QString& morse, const QString& english);
 
+    // ---------- Word Practice Page ----------
+    void wordOnSpaceBarPressed();
+    void wordOnLetterKeyPressedEnglish();
+    void wordOnShowTranslationButtonPressed();
+    void wordOnSwitchModePressed();
+    void wordUpdateWord(const QString& morse, const QString& english);
 
 };
 
