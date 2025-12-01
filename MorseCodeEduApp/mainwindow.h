@@ -7,6 +7,7 @@
 #include "homepage.h"
 #include "wordsearch.h"
 #include "eyespy.h"
+#include "listen.h"
 
 #include <QMainWindow>
 
@@ -29,6 +30,7 @@ public:
     Homepage homepageWindow;
     WordSearch wordSearchWindow;
     EyeSpy eyeSpyWindow;
+    Listen listenWindow;
 
 private:
     Ui::MainWindow *ui;
