@@ -2,6 +2,8 @@
 #define HOMEPAGE_H
 
 #include <QWidget>
+#include "settingswindow.h"
+
 
 namespace Ui {
 class Homepage;
@@ -17,11 +19,16 @@ public:
 
 private:
     Ui::Homepage *ui;
+    settingsWindow settings;
+
+public slots:
+    void settingsButtonClicked();
 
 signals:
     void learnButtonClicked();
     void translatorButtonClicked();
     void gamesButtonClicked();
+
 };
 
 #endif // HOMEPAGE_H
