@@ -1,13 +1,13 @@
 #ifndef SETTINGSWINDOW_H
 #define SETTINGSWINDOW_H
 
-#include <QWidget>
+#include <QDialog>
 
 namespace Ui {
 class settingsWindow;
 }
 
-class settingsWindow : public QWidget
+class settingsWindow : public QDialog
 {
     Q_OBJECT
 

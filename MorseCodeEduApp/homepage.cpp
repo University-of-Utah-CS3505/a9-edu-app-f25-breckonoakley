@@ -121,5 +121,5 @@ Homepage::~Homepage()
 }
 
 void Homepage::settingsButtonClicked(){
-    settings.show();
+    settings.exec();
 }
