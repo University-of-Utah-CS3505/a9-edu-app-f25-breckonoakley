@@ -8,6 +8,7 @@
         <file>settingsIcon.png</file>
         <file>swap.png</file>
         <file>apple.png</file>
+        <file>morseAppBG.png</file>
     </qresource>
     <qresource prefix="/textFiles">
         <file>HardWords.txt</file>
