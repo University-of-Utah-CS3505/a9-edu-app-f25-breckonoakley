@@ -24,6 +24,9 @@ private:
     EyeSpyModel *eyeSpyModel;
     QGraphicsScene *scene;
 
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+
 signals:
     void homeButtonPressed();
     void startButtonPressed();

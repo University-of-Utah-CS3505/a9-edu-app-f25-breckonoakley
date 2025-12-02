@@ -9,6 +9,8 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     eyeSpyModel = new EyeSpyModel(model);
     scene = new QGraphicsScene(this);
     ui->imageViewer->setScene(scene);
+    scene->setSceneRect(0, 0, ui->imageViewer->width(), ui->imageViewer->height());
+
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
@@ -59,9 +61,16 @@ void EyeSpy::spawnImageInScene(const QString& name)
     const QPixmap& image = eyeSpyModel->images().value(name);
     QGraphicsPixmapItem* item = new QGraphicsPixmapItem(image);
 
-    int x = QRandomGenerator::global()->bounded(300);
-    int y = QRandomGenerator::global()->bounded(300);
+    QRectF rect = scene->sceneRect();
 
+    const qreal scale = 0.05;
+    qreal imgW = image.width() * scale;
+    qreal imgH = image.height() * scale;
+
+    qreal x = QRandomGenerator::global()->bounded(rect.width()  - imgW);
+    qreal y = QRandomGenerator::global()->bounded(rect.height() - imgH);
+
+    item->setScale(scale);
     item->setPos(x, y);
 
     scene->addItem(item);
@@ -69,4 +78,10 @@ void EyeSpy::spawnImageInScene(const QString& name)
 
 void EyeSpy::clearSceneContents(){
     scene->clear();
+}
+
+void EyeSpy::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    scene->setSceneRect(0, 0, ui->imageViewer->width(), ui->imageViewer->height());
 }

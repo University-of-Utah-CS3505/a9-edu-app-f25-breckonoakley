@@ -8,6 +8,7 @@
 #include <QPixmap>
 #include <QDebug>
 #include <QRandomGenerator>
+#include <QTimer>
 
 class EyeSpyModel : public QObject
 {
@@ -24,6 +25,7 @@ private:
     QVector<QString> imageNames;
     QMap<QString, QPixmap> englishToImage;
     QMap<QString, QPixmap> morseToImage;
+    QTimer* timer = nullptr;
 
 signals:
     void addImage(const QPixmap& image);
@@ -33,6 +35,7 @@ signals:
 
 public slots:
     void startGame();
+    void addImagesContinuously();
 
 };
 

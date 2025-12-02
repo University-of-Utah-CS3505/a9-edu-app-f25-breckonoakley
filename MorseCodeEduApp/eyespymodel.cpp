@@ -23,19 +23,32 @@ void EyeSpyModel::startGame(){
     isRunning = !isRunning;
     emit toggleGameStartButton(isRunning);
 
+
     if (isRunning)
     {
-        QStringList keys = englishToImage.keys();
-        int index = QRandomGenerator::global()->bounded(keys.size());
-        QString randomName = keys.at(index);
-        emit spawnImage(randomName);
+        addImagesContinuously();
+        timer = new QTimer(this);
+        connect(timer, &QTimer::timeout,
+                this, &EyeSpyModel::addImagesContinuously);
+        timer->start(3000);
     }
     else
     {
+        if (timer)
+        {
+            timer->stop();
+            timer->deleteLater();
+            timer = nullptr;
+        }
         emit clearScene();
     }
 }
 
-
+void EyeSpyModel::addImagesContinuously(){
+    QStringList keys = englishToImage.keys();
+    int index = QRandomGenerator::global()->bounded(keys.size());
+    QString randomName = keys.at(index);
+    emit spawnImage(randomName);
+}
 
 
