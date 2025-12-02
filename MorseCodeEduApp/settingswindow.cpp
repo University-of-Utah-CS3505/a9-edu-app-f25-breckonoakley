@@ -1,6 +1,11 @@
 #include "settingswindow.h"
 #include "ui_settingswindow.h"
 
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QDebug>
+
+
 settingsWindow::settingsWindow(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::settingsWindow){
@@ -20,6 +25,11 @@ settingsWindow::settingsWindow(QWidget *parent)
             , &QPushButton::clicked
             , this
             , &settingsWindow::onCancelButtonClicked);
+
+    connect(ui->configureButton
+            , &QPushButton::clicked
+            , this
+            , &settingsWindow::onConfigureButtonClicked);
 }
 
 settingsWindow::~settingsWindow(){
@@ -27,7 +37,6 @@ settingsWindow::~settingsWindow(){
 }
 
 void settingsWindow::onConfigureButtonClicked(){
-
 
 }
 
