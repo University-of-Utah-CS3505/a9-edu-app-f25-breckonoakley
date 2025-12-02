@@ -10,6 +10,10 @@
         <file>apple.png</file>
         <file>morseAppBG.png</file>
         <file>SoundIcon.png</file>
+        <file>ear.png</file>
+        <file>eye.png</file>
+        <file>search.png</file>
+        <file>timer.png</file>
     </qresource>
     <qresource prefix="/textFiles">
         <file>HardWords.txt</file>

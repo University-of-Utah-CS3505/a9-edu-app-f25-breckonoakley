@@ -71,11 +71,32 @@ GameSelector::GameSelector(QWidget *parent)
         "QPushButton:pressed { background: #cdb0e6; }";
 
 
-    // ---- Apply individual colors ----
+    // Apply individual colors
     ui->wordSearchButton->setStyleSheet(baseGameButtonStyle + pastelRed);
     ui->listenButton->setStyleSheet(baseGameButtonStyle + pastelBlue);
     ui->timeTrialButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
     ui->eyeSpyButton->setStyleSheet(baseGameButtonStyle + pastelPurple);
+
+    // Apply text and icons
+    ui->eyeSpyButton->setText("Eye Spy");
+    ui->eyeSpyButton->setIcon(QIcon(":/imageFiles/eye.png"));
+    ui->eyeSpyButton->setIconSize(QSize(30,30));
+
+    ui->listenButton->setText("Listening");
+    ui->listenButton->setIcon(QIcon(":/imageFiles/ear.png"));
+    ui->listenButton->setIconSize(QSize(30,30));
+
+    ui->timeTrialButton->setText("Time Trial");
+    ui->timeTrialButton->setIcon(QIcon(":/imageFiles/timer.png"));
+    ui->timeTrialButton->setIconSize(QSize(30,30));
+
+    ui->wordSearchButton->setText("Word Search");
+    ui->wordSearchButton->setIcon(QIcon(":/imageFiles/search.png"));
+    ui->wordSearchButton->setIconSize(QSize(30,30));
+
+
+
+
 
     ui->gridLayout_2->setVerticalSpacing(20);
     ui->gridLayout_2->setHorizontalSpacing(20);
