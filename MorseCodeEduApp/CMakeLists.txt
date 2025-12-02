@@ -47,6 +47,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         eyespymodel.h eyespymodel.cpp
         listen.h listen.cpp listen.ui
         listenmodel.h listenmodel.cpp
+        settingswindow.h settingswindow.cpp settingswindow.ui
 
     )
 # Define target properties for Android with Qt 6 as:
