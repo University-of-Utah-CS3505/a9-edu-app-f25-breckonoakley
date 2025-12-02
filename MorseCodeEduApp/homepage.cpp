@@ -7,9 +7,6 @@ Homepage::Homepage(QWidget *parent)
 {
     ui->setupUi(this);
 
-    //-------------------------------------------------------------
-    // A. Clean Soft Background + Transparency
-    //-------------------------------------------------------------
     this->setStyleSheet(
         // Main page background
         "QWidget#Homepage {"
@@ -25,10 +22,6 @@ Homepage::Homepage(QWidget *parent)
     ui->verticalLayout->setContentsMargins(20, 20, 20, 20);
     ui->verticalLayout->setSpacing(20);
 
-
-    //-------------------------------------------------------------
-    // B. Title Label (name: label)
-    //-------------------------------------------------------------
     ui->label->setStyleSheet(
         "QLabel {"
         "    font-family: 'Georgia';"
@@ -44,13 +37,9 @@ Homepage::Homepage(QWidget *parent)
         "}"
         );
 
-
-    //-------------------------------------------------------------
-    // C. Main Buttons (learnButton, translatorButton, gamesButton)
-    //-------------------------------------------------------------
-    QString mainButtonStyle = R"(
+    // ---- Base button style (Qt compatible) ----
+    QString baseButtonStyle = R"(
     QPushButton {
-        background: rgba(255, 255, 255, 0.55);
         border: 2px solid #5a4a3a;
         border-radius: 12px;
         padding: 12px 18px;
@@ -58,22 +47,29 @@ Homepage::Homepage(QWidget *parent)
         font-weight: 600;
         color: #2b241c;
     }
-    QPushButton:hover {
-        background: rgba(255, 255, 255, 0.75);
-    }
-    QPushButton:pressed {
-        background: rgba(255, 255, 255, 0.90);
-    }
 )";
 
-    ui->learnButton->setStyleSheet(mainButtonStyle);
-    ui->translatorButton->setStyleSheet(mainButtonStyle);
-    ui->gamesButton->setStyleSheet(mainButtonStyle);
+    // ---- Pastel color blocks with hover + pressed ----
+    QString pastelRed =
+        "QPushButton { background: #ffb3b3; }"
+        "QPushButton:hover { background: #ffc6c6; }"
+        "QPushButton:pressed { background: #e69d9d; }";
 
+    QString pastelBlue =
+        "QPushButton { background: #b3d1ff; }"
+        "QPushButton:hover { background: #c6ddff; }"
+        "QPushButton:pressed { background: #9bbbea; }";
 
-    //-------------------------------------------------------------
-    // D. Settings Button (icon-only top-left)
-    //-------------------------------------------------------------
+    QString pastelYellow =
+        "QPushButton { background: #fff2b3; }"
+        "QPushButton:hover { background: #fff6c6; }"
+        "QPushButton:pressed { background: #e6dba0; }";
+
+    // ---- Apply unique color to each ----
+    ui->learnButton->setStyleSheet(baseButtonStyle + pastelRed);
+    ui->translatorButton->setStyleSheet(baseButtonStyle + pastelBlue);
+    ui->gamesButton->setStyleSheet(baseButtonStyle + pastelYellow);
+
     ui->settingsButton->setFlat(true);
     ui->settingsButton->setStyleSheet(
         "QPushButton {"
@@ -88,17 +84,12 @@ Homepage::Homepage(QWidget *parent)
     ui->settingsButton->setIcon(QIcon(":/imageFiles/settingsIcon.png"));
     ui->settingsButton->setIconSize(QSize(35,35));
 
-
-    //-------------------------------------------------------------
-    // E. Layout Polish
-    //-------------------------------------------------------------
     ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     ui->horizontalLayout_2->setSpacing(15);
     ui->horizontalLayout_2->setContentsMargins(0, 0, 0, 0);
 
     ui->verticalLayout_2->setSpacing(10);
     ui->verticalLayout_2->setContentsMargins(0, 0, 0, 0);
-
 
     ui->settingsButton->setIcon(QIcon(":/imageFiles/settingsIcon.png"));
     ui->settingsButton->setIconSize(QSize(35,35));

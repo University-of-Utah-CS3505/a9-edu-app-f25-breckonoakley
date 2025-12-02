@@ -7,6 +7,83 @@ GameSelector::GameSelector(QWidget *parent)
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(
+        "QWidget#GameSelector {"
+        "    background: #f5f2eb;"       // same clean beige as Homepage
+        "}"
+        "QWidget#GameSelector QWidget {"
+        "    background: transparent;"
+        "}"
+        );
+
+    // Main layout spacing
+    ui->verticalLayout->setContentsMargins(20, 20, 20, 20);
+    ui->verticalLayout->setSpacing(20);
+
+
+    ui->homeButton->setFlat(true);
+    ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
+    ui->homeButton->setIconSize(QSize(35, 35));
+
+    ui->homeButton->setStyleSheet(
+        "QPushButton {"
+        "    background: transparent;"
+        "    border: none;"
+        "}"
+        "QPushButton:hover {"
+        "    background: rgba(0,0,0,0.12);"
+        "    border-radius: 8px;"
+        "}"
+        );
+
+
+    // ---- Base button style (same for all) ----
+    QString baseGameButtonStyle = R"(
+    QPushButton {
+        border: 2px solid #5a4a3a;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b241c;
+    }
+)";
+
+    // ---- Pastel variations (Qt-safe) ----
+    QString pastelRed =
+        "QPushButton { background: #ffb3b3; }"
+        "QPushButton:hover { background: #ffc6c6; }"
+        "QPushButton:pressed { background: #e69d9d; }";
+
+    QString pastelBlue =
+        "QPushButton { background: #b3d1ff; }"
+        "QPushButton:hover { background: #c6ddff; }"
+        "QPushButton:pressed { background: #9bbbea; }";
+
+    QString pastelGreen =
+        "QPushButton { background: #c8f7c5; }"
+        "QPushButton:hover { background: #d8f9d6; }"
+        "QPushButton:pressed { background: #b3e2b0; }";
+
+    QString pastelPurple =
+        "QPushButton { background: #e2c8ff; }"
+        "QPushButton:hover { background: #ecd8ff; }"
+        "QPushButton:pressed { background: #cdb0e6; }";
+
+
+    // ---- Apply individual colors ----
+    ui->wordSearchButton->setStyleSheet(baseGameButtonStyle + pastelRed);
+    ui->listenButton->setStyleSheet(baseGameButtonStyle + pastelBlue);
+    ui->timeTrialButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
+    ui->eyeSpyButton->setStyleSheet(baseGameButtonStyle + pastelPurple);
+
+    ui->gridLayout_2->setVerticalSpacing(20);
+    ui->gridLayout_2->setHorizontalSpacing(20);
+    ui->gridLayout_2->setContentsMargins(10, 10, 10, 10);
+
+    ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
+    ui->horizontalLayout->setSpacing(0);
+
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
 
