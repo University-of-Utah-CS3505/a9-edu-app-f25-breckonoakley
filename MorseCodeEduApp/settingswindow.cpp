@@ -3,22 +3,36 @@
 
 settingsWindow::settingsWindow(QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::settingsWindow)
-{
+    , ui(new Ui::settingsWindow){
     ui->setupUi(this);
 
     this->setModal(true);
 
     this->setWindowTitle("Settings");
 
-    this->setStyleSheet(
-        "QDialog {"
-        "    background: #f5f2eb;"
-        "}"
-    );
+    // this->setStyleSheet(
+    //     "QDialog {"
+    //     "    background: #f5f2eb;"
+    //     "}"
+    // );
+
+    connect(ui->cancelButton
+            , &QPushButton::clicked
+            , this
+            , &settingsWindow::onCancelButtonClicked);
 }
 
-settingsWindow::~settingsWindow()
-{
+settingsWindow::~settingsWindow(){
     delete ui;
 }
+
+void settingsWindow::onConfigureButtonClicked(){
+
+
+}
+
+
+void settingsWindow::onCancelButtonClicked(){
+    close();
+}
+

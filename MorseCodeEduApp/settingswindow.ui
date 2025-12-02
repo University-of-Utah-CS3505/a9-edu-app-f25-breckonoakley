@@ -17,23 +17,36 @@
    <item>
     <layout class="QVBoxLayout" name="settingsVHBox" stretch="1,1">
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="configureLabel">
        <property name="text">
         <string>Configure dot and dash key</string>
        </property>
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <layout class="QHBoxLayout" name="buttonHBox">
        <item>
-        <widget class="QPushButton" name="pushButton_2">
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="cancelButton">
          <property name="text">
           <string>Cancel</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="pushButton">
+        <widget class="QPushButton" name="configureButton">
          <property name="text">
           <string>Configure</string>
          </property>

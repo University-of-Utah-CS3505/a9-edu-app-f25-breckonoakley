@@ -15,6 +15,11 @@ public:
     explicit settingsWindow(QWidget *parent = nullptr);
     ~settingsWindow();
 
+private slots:
+    void onConfigureButtonClicked();
+
+    void onCancelButtonClicked();
+
 private:
     Ui::settingsWindow *ui;
 };
