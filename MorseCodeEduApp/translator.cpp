@@ -11,6 +11,101 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->setupUi(this);
 
+    this->setStyleSheet(
+        // Background on the root widget
+        "QWidget#Translator {"
+        "    border-image: url(:/imageFiles/morseAppBG.png) 0 0 0 0 stretch stretch;"
+        "}"
+        // All internal containers transparent
+        "QWidget#Translator QWidget {"
+        "    background: transparent;"
+        "}"
+        );
+
+    // Add softness to the entire layout
+    ui->verticalLayout->setContentsMargins(20, 20, 20, 20);
+    ui->verticalLayout->setSpacing(15);
+
+    QString modernButtonStyle = R"(
+    QPushButton {
+        background: rgba(255, 255, 255, 0.45);
+        border: 2px solid #5a4a3a;
+        border-radius: 10px;
+        padding: 6px 14px;
+        font-size: 17px;
+        color: #2b241c;
+    }
+    QPushButton:hover {
+        background: rgba(255, 255, 255, 0.65);
+    }
+    QPushButton:pressed {
+        background: rgba(255, 255, 255, 0.85);
+    }
+)";
+
+    ui->switchTranslationsButton->setStyleSheet(modernButtonStyle);
+
+    // Home button (icon-only clean)
+    ui->homeButton->setFlat(true);
+    ui->homeButton->setStyleSheet(
+        "QPushButton {"
+        "    background: transparent;"
+        "    border: none;"
+        "}"
+        "QPushButton:hover {"
+        "    background: rgba(255,255,255,0.2);"
+        "    border-radius: 8px;"
+        "}"
+        );
+
+
+    //-------------------------------------------------------------
+    //  C. Display Label — big, clean title
+    //-------------------------------------------------------------
+    ui->displayLabel->setStyleSheet(
+        "QLabel {"
+        "    font-size: 20px;"
+        "    color: #2e261d;"
+        "    background: rgba(255, 255, 255, 0.25);"
+        "    border-radius: 6px;"
+        "    padding: 8px;"
+        "}"
+        );
+
+    ui->translatedTextLabel->setStyleSheet(
+        "QLabel {"
+        "    font-size: 20px;"
+        "    color: #2e261d;"
+        "    background: rgba(255, 255, 255, 0.25);"
+        "    border-radius: 6px;"
+        "    padding: 8px;"
+        "}"
+        );
+
+    ui->textEditorLabel->setStyleSheet(
+        "QLabel {"
+        "    font-size: 18px;"
+        "    font-weight: 600;"
+        "    color: #3e3427;"
+        "    padding-left: 5px;"
+        "}"
+        );
+
+    ui->translationTextEditor->setStyleSheet(
+        "QPlainTextEdit {"
+        "    background: rgba(255, 255, 255, 0.55);"
+        "    border: 2px solid #6c5b47;"
+        "    border-radius: 10px;"
+        "    font-size: 18px;"
+        "    padding: 10px;"
+        "    color: #2b241c;"
+        "}"
+        "QPlainTextEdit:focus {"
+        "    border: 2px solid #8b7256;"
+        "    background: rgba(255, 255, 255, 0.75);"
+        "}"
+        );
+
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
     ui->switchTranslationsButton->setIcon(QIcon(":/imageFiles/swap.png"));

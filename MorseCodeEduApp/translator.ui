@@ -49,6 +49,9 @@
    </item>
    <item>
     <widget class="QLabel" name="displayLabel">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
      <property name="text">
       <string>Morse</string>
      </property>
