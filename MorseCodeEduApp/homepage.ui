@@ -13,12 +13,35 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">background-image: url(:/imageFiles/morseAppBG.png)
+
+</string>
+  </property>
   <layout class="QVBoxLayout" name="verticalLayout" stretch="1,10,4">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
    <item>
     <widget class="QWidget" name="widget" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,20">
       <item>
        <widget class="QPushButton" name="settingsButton">
+        <property name="styleSheet">
+         <string notr="true">background: transparent;</string>
+        </property>
         <property name="text">
          <string/>
         </property>
@@ -45,14 +68,20 @@
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <item>
        <widget class="QLabel" name="label">
+        <property name="styleSheet">
+         <string notr="true">    font-family: &quot;Segoe UI&quot;;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: #2d1f0b;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.45);
+
+    background: transparent;
+    qproperty-alignment: AlignCenter;</string>
+        </property>
         <property name="text">
-         <string>Morse Code Game!!!</string>
-        </property>
-        <property name="textFormat">
-         <enum>Qt::TextFormat::MarkdownText</enum>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignmentFlag::AlignCenter</set>
+         <string>Morse Code Game</string>
         </property>
        </widget>
       </item>
@@ -61,6 +90,24 @@
    </item>
    <item>
     <widget class="QWidget" name="widget_2" native="true">
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid #5a4a3a;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 18px;
+    color: #2b241c;
+}
+
+QPushButton:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+QPushButton:pressed {
+    background: rgba(255, 255, 255, 0.85);
+}</string>
+     </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
        <widget class="QPushButton" name="learnButton">
