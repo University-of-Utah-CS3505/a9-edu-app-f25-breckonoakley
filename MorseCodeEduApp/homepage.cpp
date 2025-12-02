@@ -108,9 +108,18 @@ Homepage::Homepage(QWidget *parent)
             , &QPushButton::clicked
             , this
             , &Homepage::gamesButtonClicked);
+
+    connect(ui->settingsButton
+            , &QPushButton::clicked
+            , this
+            , &Homepage::settingsButtonClicked);
 }
 
 Homepage::~Homepage()
 {
     delete ui;
+}
+
+void Homepage::settingsButtonClicked(){
+    settings.show();
 }
