@@ -24,9 +24,6 @@ private:
 signals:
     void homeButtonPressed();
     void startButtonPressed();
-private slots:
-    void on_pushButton_clicked();
-    void on_PlayAudioButton_clicked();
 };
 
 #endif // LISTEN_H
