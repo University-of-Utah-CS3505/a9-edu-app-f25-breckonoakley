@@ -15,6 +15,14 @@ settingsWindow::settingsWindow(QWidget *parent)
 
     this->setWindowTitle("Settings");
 
+    // Default values
+    ui->dotKeyEdit->setText(".");
+    ui->dashKeyEdit->setText("-");
+
+    // Limit input to 1 character
+    ui->dotKeyEdit->setMaxLength(1);
+    ui->dashKeyEdit->setMaxLength(1);
+
     // this->setStyleSheet(
     //     "QDialog {"
     //     "    background: #f5f2eb;"
