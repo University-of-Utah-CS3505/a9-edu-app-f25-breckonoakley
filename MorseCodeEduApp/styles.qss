@@ -1,3 +1,7 @@
+/* ==========================================================
+   General Button Style (Used for main action buttons)
+   ========================================================== */
+
 QPushButton.generalButton {
     border: 2px solid #5a4a3a;
     border-radius: 12px;
@@ -8,34 +12,46 @@ QPushButton.generalButton {
 }
 
 QPushButton.generalButton:hover {
-    background: rgba(0,0,0,0.05);
+    background: rgba(0, 0, 0, 0.05);
 }
 
 QPushButton.generalButton:pressed {
-    background: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.10);
 }
 
-/* Reusable icon-only button style */
-.IconButton {
+
+
+/* ==========================================================
+   Icon-Only Button Style (Used for Settings/Home icons)
+   ========================================================== */
+
+QPushButton.IconButton {
     background: transparent;
     border: none;
 }
 
-.IconButton:hover {
-    background: rgba(0,0,0,0.12);
+QPushButton.IconButton:hover {
+    background: rgba(0, 0, 0, 0.12);
     border-radius: 8px;
 }
 
-/* ----- General App Background ----- */
+
+
+/* ==========================================================
+   Application Background (For top-level QWidget)
+   ========================================================== */
+
 .AppBackground {
     background: #f5f2eb;
 }
 
-/* -----------------------------------------
-   Switch Button Style (used in Translator)
-------------------------------------------*/
 
-.SwitchButton {
+
+/* ==========================================================
+   Switch Button Style (Used in Translator window)
+   ========================================================== */
+
+QPushButton.SwitchButton {
     background: rgba(255, 255, 255, 0.45);
     border: 2px solid #5a4a3a;
     border-radius: 10px;
@@ -44,33 +60,46 @@ QPushButton.generalButton:pressed {
     color: #2b241c;
 }
 
-.SwitchButton:hover {
+QPushButton.SwitchButton:hover {
     background: rgba(255, 255, 255, 0.65);
 }
 
-.SwitchButton:pressed {
+QPushButton.SwitchButton:pressed {
     background: rgba(255, 255, 255, 0.85);
 }
 
 
-/* ===========================
-      Header Label Style
-   =========================== */
 
-.LabelHeader {
+/* ==========================================================
+   Header Label Style (Large title labels)
+   ========================================================== */
+
+QLabel.LabelHeader {
     font-family: "Georgia";
     font-size: 36px;
     font-weight: bold;
     letter-spacing: 1px;
-
     color: #3a2816;
 
     background: rgba(255, 255, 255, 0.35);
     border: 3px solid #6d543a;
     border-radius: 12px;
-
     padding: 12px 24px;
 
-    /* Center alignment via QSS */
+    /* Center alignment */
     qproperty-alignment: "AlignCenter";
+}
+
+/* ===========================
+    Label Style for Translator
+   =========================== */
+
+.LabelTranslator {
+    font-size: 20px;
+    color: #2e261d;
+
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    padding: 8px;
 }

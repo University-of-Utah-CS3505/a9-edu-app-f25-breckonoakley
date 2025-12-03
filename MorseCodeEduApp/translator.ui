@@ -63,7 +63,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="displayLabel">
+    <widget class="QLabel" name="translatedLanguageLabel">
      <property name="styleSheet">
       <string notr="true"/>
      </property>

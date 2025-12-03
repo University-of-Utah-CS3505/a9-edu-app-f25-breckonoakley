@@ -14,35 +14,26 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
+    // ---- Morse to English, English to Morse Button ----
     ui->switchTranslationsButton->setProperty("class", "SwitchButton");
     ui->switchTranslationsButton->setStyleSheet(sharedCss);
 
-    // Home button (icon-only clean)
-    ui->homeButton->setFlat(true);
-    ui->homeButton->setStyleSheet(
-        "QPushButton {"
-        "    background: transparent;"
-        "    border: none;"
-        "}"
-        "QPushButton:hover {"
-        "    background: rgba(255,255,255,0.2);"
-        "    border-radius: 8px;"
-        "}"
-        );
+    // ---- Home Button ----
+    ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
+    ui->homeButton->setIconSize(QSize(45,45));
+    ui->homeButton->setProperty("class", "IconButton");
+    ui->homeButton->setStyleSheet(sharedCss);
 
+    // ---- Translator Labels ----
+    ui->translatedLanguageLabel->setProperty("class", "LabelTranslator");
+    ui->translatedLanguageLabel->setStyleSheet(sharedCss);
 
-    //-------------------------------------------------------------
-    //  C. Display Label — big, clean title
-    //-------------------------------------------------------------
-    ui->displayLabel->setStyleSheet(
-        "QLabel {"
-        "    font-size: 20px;"
-        "    color: #2e261d;"
-        "    background: rgba(255, 255, 255, 0.25);"
-        "    border-radius: 6px;"
-        "    padding: 8px;"
-        "}"
-        );
+    ui->textEditorLabel->setProperty("class", "LabelTranslator");
+    ui->textEditorLabel->setStyleSheet(sharedCss);
+
+    ui->translatedTextLabel->setWordWrap(true);
+    ui->translatedTextLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
+    ui->translatedTextLabel->setMaximumHeight(250);
 
     ui->translatedTextLabel->setStyleSheet(
         "QLabel {"
@@ -50,18 +41,9 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
         "    color: #2e261d;"
         "    background: rgba(255, 255, 255, 0.25);"
         "    border-radius: 6px;"
-        "    padding: 8px;"
+        "    padding: 6px;"
         "}"
-        );
-
-    ui->textEditorLabel->setStyleSheet(
-        "QLabel {"
-        "    font-size: 18px;"
-        "    font-weight: 600;"
-        "    color: #3e3427;"
-        "    padding-left: 5px;"
-        "}"
-        );
+    );
 
     ui->translationTextEditor->setStyleSheet(
         "QPlainTextEdit {"
@@ -76,12 +58,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
         "    border: 2px solid #8b7256;"
         "    background: rgba(255, 255, 255, 0.75);"
         "}"
-        );
-
-    ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
-    ui->homeButton->setIconSize(QSize(35,35));
-    ui->switchTranslationsButton->setIcon(QIcon(":/imageFiles/swap.png"));
-    ui->switchTranslationsButton->setIconSize(QSize(35,35));
+    );
 
     ui->translationTextEditor->setPlaceholderText("Type below...");
 
@@ -151,7 +128,6 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::endLetterMorse);
 
-
     // Letter + " " Pressed
     connect(ui->translationTextEditor
             , &MorsePlainTextEdit::letterKeyPressedEnglish
@@ -181,12 +157,12 @@ void Translator::switchTextEditorLabel()
 
     if(inEnglishTypingMode){
         ui->textEditorLabel->setText("English");
-        ui->displayLabel->setText("Morse");
+        ui->translatedLanguageLabel->setText("Morse");
 
     }
     else{
         ui->textEditorLabel->setText("Morse");
-        ui->displayLabel->setText("English");
+        ui->translatedLanguageLabel->setText("English");
     }
     emit textEditorLabelChanged(inEnglishTypingMode);
 }
