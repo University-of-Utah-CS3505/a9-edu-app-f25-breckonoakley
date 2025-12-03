@@ -1,11 +1,13 @@
 #include "homepage.h"
 #include "ui_homepage.h"
 
-Homepage::Homepage(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::Homepage)
+Homepage::Homepage(MorseCodeModel& model, QWidget *parent)
+    : QWidget(parent),
+    ui(new Ui::Homepage)
 {
     ui->setupUi(this);
+
+    // settingsWindow settings(model);
 
     this->setStyleSheet(
         // Main page background
@@ -121,5 +123,6 @@ Homepage::~Homepage()
 }
 
 void Homepage::settingsButtonClicked(){
+    settingsWindow settings(model, this);
     settings.exec();
 }

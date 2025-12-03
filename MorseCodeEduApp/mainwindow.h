@@ -9,6 +9,7 @@
 #include "eyespy.h"
 #include "listen.h"
 #include "timetrial.h"
+#include "settingswindow.h"
 
 #include <QMainWindow>
 
@@ -33,6 +34,7 @@ public:
     EyeSpy eyeSpyWindow;
     Listen listenWindow;
     TimeTrial timeTrialWindow;
+    settingsWindow settingsWindow;
 
 private:
     Ui::MainWindow *ui;

@@ -6,9 +6,11 @@
 #include <QDebug>
 
 
-settingsWindow::settingsWindow(QWidget *parent)
+settingsWindow::settingsWindow(MorseCodeModel& model,QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::settingsWindow){
+    , ui(new Ui::settingsWindow)
+    , model(model)
+{
     ui->setupUi(this);
 
     this->setModal(true);
@@ -45,7 +47,16 @@ settingsWindow::~settingsWindow(){
 }
 
 void settingsWindow::onConfigureButtonClicked(){
+    QString dotText = ui->dotKeyEdit->text();
+    QString dashText = ui->dashKeyEdit->text();
 
+    if (!dotText.isEmpty())
+        model.setMorseDot(dotText[0]);
+
+    if (!dashText.isEmpty())
+        model.setMorseDash(dotText[0]);
+
+    close();
 }
 
 

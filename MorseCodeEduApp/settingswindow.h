@@ -2,6 +2,7 @@
 #define SETTINGSWINDOW_H
 
 #include <QDialog>
+#include "morsecodemodel.h"
 
 namespace Ui {
 class settingsWindow;
@@ -12,16 +13,16 @@ class settingsWindow : public QDialog
     Q_OBJECT
 
 public:
-    explicit settingsWindow(QWidget *parent = nullptr);
+    explicit settingsWindow(MorseCodeModel& model, QWidget *parent = nullptr);
     ~settingsWindow();
+
+private:
+    MorseCodeModel& model;
+    Ui::settingsWindow *ui;
 
 private slots:
     void onConfigureButtonClicked();
-
     void onCancelButtonClicked();
-
-private:
-    Ui::settingsWindow *ui;
 };
 
 #endif // SETTINGSWINDOW_H

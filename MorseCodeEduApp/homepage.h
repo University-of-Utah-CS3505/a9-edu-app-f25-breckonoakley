@@ -4,7 +4,6 @@
 #include <QWidget>
 #include "settingswindow.h"
 
-
 namespace Ui {
 class Homepage;
 }
@@ -12,14 +11,14 @@ class Homepage;
 class Homepage : public QWidget
 {
     Q_OBJECT
+    MorseCodeModel model;
 
 public:
-    explicit Homepage(QWidget *parent = nullptr);
+    explicit Homepage(MorseCodeModel& model, QWidget *parent = nullptr);
     ~Homepage();
 
 private:
     Ui::Homepage *ui;
-    settingsWindow settings;
 
 public slots:
     void settingsButtonClicked();

@@ -22,6 +22,9 @@ public:
     QChar getMorseDot();
     QChar getMorseDash();
 
+    void setMorseDot(QChar dot);
+    void setMorseDash(QChar dash);
+
 private:
     void buildMaps();
 

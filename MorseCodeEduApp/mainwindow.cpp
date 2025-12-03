@@ -11,6 +11,8 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     , eyeSpyWindow(model)
     , listenWindow(model)
     , timeTrialWindow(model)
+    , homepageWindow(model)
+    , settingsWindow(model)
 {
     ui->setupUi(this);
     ui->stackedWidget->addWidget(&gameSelectorWindow);
