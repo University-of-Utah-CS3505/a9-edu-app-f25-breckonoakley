@@ -168,7 +168,7 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
 
 void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning) {
     if(!isRunning){
-        for(QString word : wordList){
+        for(const QString &word : wordList){
             QPushButton *wordButton = ui->scrollWidget->findChild<QPushButton*>(word);
             if(wordButton){
                 wordButton->setText(word);
@@ -185,7 +185,7 @@ void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool 
 
     int row = 0;
     int col = 0;
-    for(QString word : wordList){
+    for(const QString &word : wordList){
         if(isMorseMode){
             QLabel *wordLabel = new QLabel(word);
             wordLabel->setObjectName(word);
@@ -259,6 +259,7 @@ void WordSearch::crossOutWordList(QString word, bool isMorseMode){
             wordButton->setStyleSheet(QString("QPushButton {background-color: green;} "
                                               "QPushButton:hover {background-color: rgb(50,200,50);}"
                                               "QPushButton:pressed {background-color: rgb(25,125,25);}"));
+            wordButton->setText(word);
         }
 
     }

@@ -29,7 +29,6 @@ void WordSearchModel::createWordSearch(){
     morseGrid.clear();
 
     randomizeWordList();
-    emit currentWordList(wordList, isMorseMode, isRunning);
 
     switch(difficulty){
         case(normal):
@@ -45,9 +44,12 @@ void WordSearchModel::createWordSearch(){
         letterGrid[row].resize(gridSize);
     }
 
-    for(QString word : wordList){
-        placeWord(word);
+    for(const QString &word : std::as_const(wordList)){
+        if(!placeWord(word)){
+            return;
+        }
     }
+
 
     fillEmptyCells();
 
@@ -66,23 +68,33 @@ void WordSearchModel::createWordSearch(){
     }
 }
 
-void WordSearchModel::placeWord(QString word){
+bool WordSearchModel::placeWord(QString word){
     bool successfullyPlaced = false;
+    int totalAttempts = 0;
     while(!successfullyPlaced){
-        int randRow = std::rand() % gridSize;
-        int randCol = std::rand() % gridSize;
-        Direction randDir = Direction(std::rand() % 8 + 1); // +1 is so we don't get none as a direction
+        if(totalAttempts > 500){
+            isRunning = false;
+            createWordSearch();
+            return false;
+        }
+
+        int randRow = rand() % gridSize;
+        int randCol = rand() % gridSize;
+        Direction randDir = Direction(rand() % 8 + 1); // +1 is so we don't get none as a direction
         if (canPlaceWord(word, randRow, randCol, randDir)) {
             for(int i = 0; i < word.length(); i++){
                 QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
-
                 int row = coord.x();
                 int col = coord.y();
+
                 letterGrid[row][col] = QString(word[i]);
             }
             successfullyPlaced = true;
+            totalAttempts = 0;
         }
+        totalAttempts++;
     }
+    return true;
 }
 
 bool WordSearchModel::canPlaceWord(QString word, int randRow, int randCol, Direction randDir){
@@ -139,7 +151,7 @@ void WordSearchModel::fillEmptyCells(){
     for(int row = 0; row < letterGrid.size(); row++){
         for(int col = 0; col < letterGrid.size(); col ++){
             if(letterGrid[row][col].isEmpty()){
-                char randomLetter = 'A' + (std::rand() % 26);
+                char randomLetter = 'A' + (rand() % 26);
                 letterGrid[row][col] = QString(randomLetter);
             }
         }
@@ -194,6 +206,7 @@ void WordSearchModel::cellPressedLogic(int row, int col){
 void WordSearchModel::cellEnteredLogic(int row, int col){
     if(!mouseClicked)
         return;
+
     int dx = col - startCol;
     int dy = row - startRow;
 
@@ -284,7 +297,7 @@ void WordSearchModel::createFileWordList(){
         ":/textFiles/HardWords.txt"
     };
 
-    for(QString filePath : filePaths){
+    for(const QString &filePath : filePaths){
         QFile file(filePath);
         QTextStream in(&file);
 
@@ -301,8 +314,8 @@ void WordSearchModel::createFileWordList(){
 }
 
 void WordSearchModel::randomizeWordList(){
-    int wordCount;
     int maxWordSize;
+    int wordCount;
     switch(difficulty){
         case normal:
             maxWordSize = 7;
@@ -316,11 +329,13 @@ void WordSearchModel::randomizeWordList(){
 
     wordList.clear();
     while(wordList.size() != wordCount){
-        QString word = fileWordList.at(std::rand() % fileWordList.size());
+        QString word = fileWordList.at(rand() % fileWordList.size());
         if(word.size() < maxWordSize){
             wordList.insert(word);
         }
     }
+
+    emit currentWordList(wordList, isMorseMode, isRunning);
 }
 
 void WordSearchModel::setNormalMode(){
@@ -344,8 +359,8 @@ void WordSearchModel::readSoundButton(QString word){
     // Space between words = 7 unit
     int delay = 0;
     int timeUnit = 300;
-    for (QChar c : morseVersion) {
-        if (c == '.') {
+    for (QChar morseChar : std::as_const(morseVersion)) {
+        if (morseChar == this->morseDot) {
             QTimer::singleShot(delay, this, [this](){
                 emit playDotSound();
             });
@@ -353,7 +368,7 @@ void WordSearchModel::readSoundButton(QString word){
             delay += timeUnit;
             delay += timeUnit;
         }
-        else if (c == '-') {
+        else if (morseChar == this->morseDash) {
             QTimer::singleShot(delay, this, [this](){
                 emit playDashSound();
             });
@@ -361,7 +376,7 @@ void WordSearchModel::readSoundButton(QString word){
             delay += timeUnit * 3;
             delay += timeUnit;
         }
-        else if (c == ' '){
+        else if (morseChar == this->morseSpace){
             delay -= timeUnit; // Removes the extra time from symbol gap since this is a letter gap
             delay += timeUnit * 3;
         }
