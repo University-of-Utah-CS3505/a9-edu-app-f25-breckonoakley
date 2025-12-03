@@ -14,6 +14,31 @@
         <file>eye.png</file>
         <file>search.png</file>
         <file>timer.png</file>
+        <file>bear.png</file>
+        <file>cat.png</file>
+        <file>dog.png</file>
+        <file>egg.png</file>
+        <file>frog.png</file>
+        <file>grape.png</file>
+        <file>hat.png</file>
+        <file>igloo.png</file>
+        <file>jam.png</file>
+        <file>koala.png</file>
+        <file>lion.png</file>
+        <file>mouse.png</file>
+        <file>nail.png</file>
+        <file>orca.png</file>
+        <file>pie.png</file>
+        <file>quill.png</file>
+        <file>ring.png</file>
+        <file>shoe.png</file>
+        <file>top.png</file>
+        <file>ufo.png</file>
+        <file>van.png</file>
+        <file>watchs.png</file>
+        <file>xray.png</file>
+        <file>yarn.png</file>
+        <file>zebra.png</file>
     </qresource>
     <qresource prefix="/textFiles">
         <file>HardWords.txt</file>

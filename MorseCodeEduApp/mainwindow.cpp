@@ -36,7 +36,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , this
             , [this](){
                 ui->stackedWidget->setCurrentWidget(&translatorWindow);
-            });
+    });
 
     connect(&homepageWindow
             , &Homepage::learnButtonClicked
@@ -44,27 +44,31 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , [this](){
                 this->learnWindow.reset();
                 ui->stackedWidget->setCurrentWidget(&learnWindow);
-            });
+    });
 
     connect(&gameSelectorWindow
             , &GameSelector::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&gameSelectorWindow
             , &GameSelector::wordSearchClicked
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&wordSearchWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&wordSearchWindow);
+    });
 
     connect(&gameSelectorWindow
             , &GameSelector::eyeSpyClicked
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&eyeSpyWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&eyeSpyWindow);
+    });
 
     connect(&gameSelectorWindow
             , &GameSelector::listenClicked
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&listenWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&listenWindow);
+    });
 
     connect(&gameSelectorWindow
             , &GameSelector::timeTrialClicked
@@ -74,32 +78,38 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     connect(&learnWindow
             , &Learn::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&translatorWindow
             , &Translator::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&translatorWindow
             , &Translator::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&wordSearchWindow
             , &WordSearch::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&eyeSpyWindow
             , &EyeSpy::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&listenWindow
             , &Listen::homeButtonPressed
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
+    });
 
     connect(&timeTrialWindow
             , &TimeTrial::homeButtonPressed

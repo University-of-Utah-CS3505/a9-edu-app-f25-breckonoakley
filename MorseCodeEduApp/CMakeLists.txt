@@ -15,6 +15,9 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Multimedia)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -47,9 +50,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         eyespymodel.h eyespymodel.cpp
         listen.h listen.cpp listen.ui
         listenmodel.h listenmodel.cpp
+        playsound.h playsound.cpp
         settingswindow.h settingswindow.cpp settingswindow.ui
         timetrial.h timetrial.cpp timetrial.ui
-
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET MorseCodeEduApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -75,6 +78,9 @@ target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt6::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Multimedia)
 
 target_include_directories(MorseCodeEduApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
