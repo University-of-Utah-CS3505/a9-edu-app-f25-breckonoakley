@@ -34,30 +34,30 @@
       </layout>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
+      <layout class="QHBoxLayout" name="dotKeyHBox">
        <item>
-        <widget class="QLabel" name="label">
+        <widget class="QLabel" name="dotKeyLabel">
          <property name="text">
           <string>Dot Key:</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="lineEdit"/>
+        <widget class="QLineEdit" name="dotKeyEdit"/>
        </item>
       </layout>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <layout class="QHBoxLayout" name="dashKeyHox">
        <item>
-        <widget class="QLabel" name="label_2">
+        <widget class="QLabel" name="dashKeyLabel">
          <property name="text">
           <string>Dash Key</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="lineEdit_2"/>
+        <widget class="QLineEdit" name="dashKeyEdit"/>
        </item>
       </layout>
      </item>
