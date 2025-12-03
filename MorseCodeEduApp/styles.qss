@@ -1,0 +1,76 @@
+QPushButton.generalButton {
+    border: 2px solid #5a4a3a;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2b241c;
+}
+
+QPushButton.generalButton:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+QPushButton.generalButton:pressed {
+    background: rgba(0,0,0,0.1);
+}
+
+/* Reusable icon-only button style */
+.IconButton {
+    background: transparent;
+    border: none;
+}
+
+.IconButton:hover {
+    background: rgba(0,0,0,0.12);
+    border-radius: 8px;
+}
+
+/* ----- General App Background ----- */
+.AppBackground {
+    background: #f5f2eb;
+}
+
+/* -----------------------------------------
+   Switch Button Style (used in Translator)
+------------------------------------------*/
+
+.SwitchButton {
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid #5a4a3a;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 17px;
+    color: #2b241c;
+}
+
+.SwitchButton:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.SwitchButton:pressed {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ===========================
+      Header Label Style
+   =========================== */
+
+.LabelHeader {
+    font-family: "Georgia";
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    color: #3a2816;
+
+    background: rgba(255, 255, 255, 0.35);
+    border: 3px solid #6d543a;
+    border-radius: 12px;
+
+    padding: 12px 24px;
+
+    /* Center alignment via QSS */
+    qproperty-alignment: "AlignCenter";
+}

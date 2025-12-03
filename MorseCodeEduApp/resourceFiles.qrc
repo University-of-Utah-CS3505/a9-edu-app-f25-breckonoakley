@@ -46,4 +46,7 @@
         <file>EasyWords.txt</file>
         <file>Sentences.txt</file>
     </qresource>
+    <qresource prefix="/styleFiles">
+        <file>styles.qss</file>
+    </qresource>
 </RCC>

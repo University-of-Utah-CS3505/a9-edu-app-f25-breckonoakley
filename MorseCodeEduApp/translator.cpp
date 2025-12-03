@@ -1,5 +1,6 @@
 #include "translator.h"
 #include "ui_translator.h"
+#include "styleloader.h"
 #include <iostream>
 
 Translator::Translator(MorseCodeModel& model, QWidget *parent)
@@ -11,39 +12,10 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->setupUi(this);
 
-    this->setStyleSheet(
-        // Background on the root widget
-        "QWidget#Translator {"
-        "    border-image: url(:/imageFiles/morseAppBG.png) 0 0 0 0 stretch stretch;"
-        "}"
-        // All internal containers transparent
-        "QWidget#Translator QWidget {"
-        "    background: transparent;"
-        "}"
-        );
+    QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
-    // Add softness to the entire layout
-    ui->verticalLayout->setContentsMargins(20, 20, 20, 20);
-    ui->verticalLayout->setSpacing(15);
-
-    QString modernButtonStyle = R"(
-    QPushButton {
-        background: rgba(255, 255, 255, 0.45);
-        border: 2px solid #5a4a3a;
-        border-radius: 10px;
-        padding: 6px 14px;
-        font-size: 17px;
-        color: #2b241c;
-    }
-    QPushButton:hover {
-        background: rgba(255, 255, 255, 0.65);
-    }
-    QPushButton:pressed {
-        background: rgba(255, 255, 255, 0.85);
-    }
-)";
-
-    ui->switchTranslationsButton->setStyleSheet(modernButtonStyle);
+    ui->switchTranslationsButton->setProperty("class", "SwitchButton");
+    ui->switchTranslationsButton->setStyleSheet(sharedCss);
 
     // Home button (icon-only clean)
     ui->homeButton->setFlat(true);

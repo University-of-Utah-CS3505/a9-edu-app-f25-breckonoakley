@@ -1,5 +1,7 @@
 #include "homepage.h"
 #include "ui_homepage.h"
+#include <QFile>
+#include "styleloader.h"
 
 Homepage::Homepage(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent),
@@ -7,49 +9,11 @@ Homepage::Homepage(MorseCodeModel& model, QWidget *parent)
 {
     ui->setupUi(this);
 
-    // settingsWindow settings(model);
+    QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
-    this->setStyleSheet(
-        // Main page background
-        "QWidget#Homepage {"
-        "    background: #f5f2eb;"        // soft modern beige
-        "}"
-        // All child widgets transparent unless styled
-        "QWidget#Homepage QWidget {"
-        "    background: transparent;"
-        "}"
-        );
-
-    // Soft spacing for main vertical layout
-    ui->verticalLayout->setContentsMargins(20, 20, 20, 20);
-    ui->verticalLayout->setSpacing(20);
-
-    ui->label->setStyleSheet(
-        "QLabel {"
-        "    font-family: 'Georgia';"
-        "    font-size: 36px;"
-        "    font-weight: bold;"
-        "    letter-spacing: 1px;"
-        "    color: #3a2816;"
-        "    background: rgba(255, 255, 255, 0.35);"
-        "    border: 3px solid #6d543a;"
-        "    border-radius: 12px;"
-        "    padding: 12px 24px;"
-        "    qproperty-alignment: AlignCenter;"
-        "}"
-        );
-
-    // ---- Base button style (Qt compatible) ----
-    QString baseButtonStyle = R"(
-    QPushButton {
-        border: 2px solid #5a4a3a;
-        border-radius: 12px;
-        padding: 12px 18px;
-        font-size: 20px;
-        font-weight: 600;
-        color: #2b241c;
-    }
-)";
+    // ---- Game Label ----
+    ui->label->setProperty("class", "LabelHeader");
+    ui->label->setStyleSheet(sharedCss);
 
     // ---- Pastel color blocks with hover + pressed ----
     QString pastelRed =
@@ -67,32 +31,17 @@ Homepage::Homepage(MorseCodeModel& model, QWidget *parent)
         "QPushButton:hover { background: #fff6c6; }"
         "QPushButton:pressed { background: #e6dba0; }";
 
-    // ---- Apply unique color to each ----
-    ui->learnButton->setStyleSheet(baseButtonStyle + pastelRed);
-    ui->translatorButton->setStyleSheet(baseButtonStyle + pastelBlue);
-    ui->gamesButton->setStyleSheet(baseButtonStyle + pastelYellow);
+    // --- Buttons ---
+    ui->learnButton->setProperty("class", "generalButton");
+    ui->translatorButton->setProperty("class", "generalButton");
+    ui->gamesButton->setProperty("class", "generalButton");
 
-    ui->settingsButton->setFlat(true);
-    ui->settingsButton->setStyleSheet(
-        "QPushButton {"
-        "    background: transparent;"
-        "    border: none;"
-        "}"
-        "QPushButton:hover {"
-        "    background: rgba(0,0,0,0.12);"
-        "    border-radius: 8px;"
-        "}"
-        );
-    ui->settingsButton->setIcon(QIcon(":/imageFiles/settingsIcon.png"));
-    ui->settingsButton->setIconSize(QSize(35,35));
+    ui->learnButton->setStyleSheet(sharedCss + pastelRed);
+    ui->translatorButton->setStyleSheet(sharedCss + pastelYellow);
+    ui->gamesButton->setStyleSheet(sharedCss + pastelBlue);
 
-    ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
-    ui->horizontalLayout_2->setSpacing(15);
-    ui->horizontalLayout_2->setContentsMargins(0, 0, 0, 0);
-
-    ui->verticalLayout_2->setSpacing(10);
-    ui->verticalLayout_2->setContentsMargins(0, 0, 0, 0);
-
+    // --- Settings Button ---
+    ui->settingsButton->setProperty("class", "IconButton");
     ui->settingsButton->setIcon(QIcon(":/imageFiles/settingsIcon.png"));
     ui->settingsButton->setIconSize(QSize(35,35));
 

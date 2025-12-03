@@ -53,6 +53,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         playsound.h playsound.cpp
         settingswindow.h settingswindow.cpp settingswindow.ui
         timetrial.h timetrial.cpp timetrial.ui
+        styleloader.h styleloader.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET MorseCodeEduApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
