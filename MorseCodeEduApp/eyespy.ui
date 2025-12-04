@@ -83,7 +83,11 @@
        </widget>
       </item>
       <item>
-       <widget class="MorsePlainTextEdit" name="translationTextEditor"/>
+       <widget class="MorsePlainTextEdit" name="translationTextEditor">
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
       </item>
      </layout>
     </widget>

@@ -12,6 +12,10 @@ void MorsePlainTextEdit::setMode(bool englishMode)
 }
 
 void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
+    if (isReadOnly()) {
+        event->ignore();
+        return;
+    }
     if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
 
         qDebug() << "mode =" << mode;

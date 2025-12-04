@@ -43,6 +43,11 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
             this,
             &EyeSpy::clearSceneContents);
 
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::twoSpacesPressed
+            , this
+            , &EyeSpy::handleTwoSpacesPressed);
+
 }
 
 EyeSpy::~EyeSpy()
@@ -53,9 +58,11 @@ EyeSpy::~EyeSpy()
 void EyeSpy::toggleStartStop(bool isRunning){
     if(isRunning){
         ui->startButton->setText("Stop");
+        ui->translationTextEditor->setReadOnly(false);
     }
     else{
         ui->startButton->setText("Start");
+        ui->translationTextEditor->setReadOnly(true);
     }
 }
 
@@ -84,3 +91,6 @@ void EyeSpy::clearSceneContents(){
     scene->clear();
 }
 
+void EyeSpy::handleTwoSpacesPressed(){
+    qDebug() << "two spaces";
+}

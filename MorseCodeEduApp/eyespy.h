@@ -33,6 +33,7 @@ public slots:
     void toggleStartStop(bool isRunning);
     void spawnImageInScene(const QString& imageName);
     void clearSceneContents();
+    void handleTwoSpacesPressed();
 };
 
 #endif // EYESPY_H
