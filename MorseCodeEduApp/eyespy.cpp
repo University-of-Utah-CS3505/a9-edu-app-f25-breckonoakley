@@ -63,7 +63,7 @@ void EyeSpy::spawnImageInScene(const QString& name)
 
     QRectF rect = scene->sceneRect();
 
-    const qreal scale = 0.05;
+    const qreal scale = 0.3;
     qreal imgW = image.width() * scale;
     qreal imgH = image.height() * scale;
 

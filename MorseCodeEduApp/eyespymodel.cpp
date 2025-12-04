@@ -7,7 +7,9 @@ EyeSpyModel::EyeSpyModel(MorseCodeModel& model, QObject *parent)
     isRunning = false;
     isMorseMode = true;
     mistakes = 0;
-    imageNames = {"apple"};
+    imageNames = {"apple", "bear", "dog", "cat", "egg", "frog", "grape", "hat", "igloo",
+                    "jam", "koala", "lion", "mouse", "nail", "orca", "pie", "quill", "ring"
+                    "shoe", "top", "ufo", "van", "watchs", "xray", "yarn", "zebra"};
 
     for (QString& name : imageNames) {
         QPixmap image = QPixmap(":/imageFiles/" + name + ".png");
