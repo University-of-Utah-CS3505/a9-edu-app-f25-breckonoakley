@@ -191,6 +191,9 @@ void WordSearchModel::mouseReleaseLogic(){
             emit userHasWon();
         }
     }
+    else {
+        emit incorrectWord(currentSelectedCells);
+    }
 }
 
 void WordSearchModel::cellPressedLogic(int row, int col){

@@ -1,17 +1,29 @@
 #include "wordsearch.h"
 #include "ui_wordsearch.h"
+#include "styleloader.h"
 #include <QDebug>
-#include <qlabel.h>
+#include <QLabel>
+#include <QTimer>
 
 WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::WordSearch)
 {
+
+
     ui->setupUi(this);
     wordModel = new WordSearchModel(this);
 
+    QString sharedCss = loadStyle(":/styleFiles/styles.qss");
+    this->setStyleSheet(sharedCss);
+
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
+    ui->homeButton->setProperty("class", "IconButton");
+    ui->homeButton->setStyleSheet(sharedCss);
+
+    ui->startButton->setProperty("class", "generalButton");
+    ui->startButton->setStyleSheet(sharedCss);
 
     ui->tableWidget->hide();
 
@@ -96,6 +108,11 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , &WordSearchModel::userHasWon
             , this
             , &WordSearch::displayWinScreen);
+
+    connect(wordModel
+            , &WordSearchModel::incorrectWord
+            , this
+            , &WordSearch::shakeCells);
 
 }
 
@@ -230,6 +247,7 @@ void WordSearch::unhighlightCells(QVector<QPoint> cells){
 }
 
 void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
+    int delay = 0;
     for(auto point : cells){
         int row = point.x();
         int col = point.y();
@@ -237,10 +255,13 @@ void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
 
         cell->setData(Qt::UserRole, true); // Assigns a boolean to the backend of the cell
 
-        cell->setBackground(QBrush(QColor("green")));
-        QFont gridFont = cell->font();
-        gridFont.setBold(true);
-        cell->setFont(gridFont);
+        QTimer::singleShot(delay, this, [this, cell](){
+            cell->setBackground(QBrush(QColor("green")));
+            QFont gridFont = cell->font();
+            gridFont.setBold(true);
+            cell->setFont(gridFont);
+        });
+        delay += 50;
     }
 }
 
@@ -281,6 +302,37 @@ void WordSearch::displayWinScreen(){
     QLabel *winText = new QLabel("You Win");
     winText->setObjectName("win");
     ui->horizontalLayout->addWidget(winText);
+}
+
+void WordSearch::shakeCells(QVector<QPoint> cells){
+    int totalShakes = 4;
+    for (auto point : cells) {
+        int row = point.x();
+        int col = point.y();
+        QTableWidgetItem* cell = ui->tableWidget->item(row, col);
+
+        if(cell->data(Qt::UserRole + 1).isNull()){
+            cell->setData(Qt::UserRole + 1, cell->text()); // Store the original string independently from the shaking so it supports spam clicks
+        }
+
+        int delayBetweenShakes = 100;
+        for (int i = 0; i < totalShakes; i++) {
+            int currentShakeDelay = i * delayBetweenShakes;
+            QTimer::singleShot(currentShakeDelay, this, [cell, i]() {
+                if(i % 2 == 0){
+                    QString rightIndentedText = "      " + cell->data(Qt::UserRole + 1).toString();
+                    cell->setText(rightIndentedText);
+                }
+                else{
+                    QString leftIndentedText = cell->data(Qt::UserRole + 1).toString() + "      ";
+                    cell->setText(leftIndentedText);
+                }
+            });
+        }
+        QTimer::singleShot(totalShakes * delayBetweenShakes, this, [cell]() {
+            cell->setText(cell->data(Qt::UserRole + 1).toString());
+        });
+    }
 }
 
 WordSearch::~WordSearch()

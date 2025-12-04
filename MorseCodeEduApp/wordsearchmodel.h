@@ -52,6 +52,7 @@ signals:
     void highlightCell(int row, int col);
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
+    void incorrectWord(QVector<QPoint> cells);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
     void crossOutWordList(QString word, bool isMorseMode);
     void currentLetterGrid(QVector<QVector<QString>> letterGrid, bool isRunning);

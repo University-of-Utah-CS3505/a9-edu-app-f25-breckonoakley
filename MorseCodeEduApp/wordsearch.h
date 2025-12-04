@@ -39,6 +39,7 @@ public slots:
     void displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);
     void highlightCorrectWord(QVector<QPoint> cells, QString word);
     void crossOutWordList(QString word, bool isMorseMode);
+    void shakeCells(QVector<QPoint> cells);
 };
 
 #endif // WORDSEARCH_H
