@@ -9,22 +9,24 @@
 #include <QDebug>
 #include <QRandomGenerator>
 #include <QTimer>
+#include <QGraphicsPixmapItem>
+#include <QQueue>
 
 class EyeSpyModel : public QObject
 {
     Q_OBJECT
 public:
     explicit EyeSpyModel(MorseCodeModel& model, QObject *parent = nullptr);
-    const QMap<QString, QPixmap>& images();
-
+    QMap<QString, QPixmap> images;
+    QMap<QString, QPixmap> getImages();
+    void addImageItemToMap(const QString&, QGraphicsPixmapItem*);
 private:
     MorseCodeModel& morseModel;
     bool isRunning;
     bool isMorseMode;
     int mistakes;
     QVector<QString> imageNames;
-    QMap<QString, QPixmap> englishToImage;
-    QMap<QString, QPixmap> morseToImage;
+    QMap<QString, QQueue<QGraphicsPixmapItem*>> englishToImage;
     QTimer* timer = nullptr;
 
 signals:

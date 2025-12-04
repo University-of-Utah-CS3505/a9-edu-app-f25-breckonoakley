@@ -13,12 +13,12 @@ EyeSpyModel::EyeSpyModel(MorseCodeModel& model, QObject *parent)
 
     for (QString& name : imageNames) {
         QPixmap image = QPixmap(":/imageFiles/" + name + ".png");
-        englishToImage[name] = image;
+        images[name] = image;
     }
 }
 
-const QMap<QString, QPixmap>& EyeSpyModel::images(){
-    return englishToImage;
+QMap<QString, QPixmap> EyeSpyModel::getImages(){
+    return images;
 }
 
 void EyeSpyModel::startGame(){
@@ -47,10 +47,14 @@ void EyeSpyModel::startGame(){
 }
 
 void EyeSpyModel::addImagesContinuously(){
-    QStringList keys = englishToImage.keys();
+    QStringList keys = images.keys();
     int index = QRandomGenerator::global()->bounded(keys.size());
     QString randomName = keys.at(index);
     emit spawnImage(randomName);
 }
 
+
+void EyeSpyModel::addImageItemToMap(const QString& name, QGraphicsPixmapItem* item){
+    englishToImage[name].enqueue(item);
+}
 

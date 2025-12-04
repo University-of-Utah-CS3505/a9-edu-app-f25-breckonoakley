@@ -23,9 +23,7 @@ private:
     Ui::EyeSpy *ui;
     EyeSpyModel *eyeSpyModel;
     QGraphicsScene *scene;
-
-protected:
-    void resizeEvent(QResizeEvent *event) override;
+    bool inEnglishTypingMode;
 
 signals:
     void homeButtonPressed();
