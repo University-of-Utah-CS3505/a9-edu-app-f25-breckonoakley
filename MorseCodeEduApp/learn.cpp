@@ -2,6 +2,7 @@
 #include "ui_learn.h"
 #include <QScrollArea>
 #include <iostream>
+#include "styleloader.h"
 
 Learn::Learn(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
@@ -11,12 +12,23 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
 {
     ui->setupUi(this);
 
+    QString sharedCss = loadStyle(":/styleFiles/styles.qss");
+
+    this->setStyleSheet(sharedCss);
+
     this->setupInstructionsOverlay();
     this->instructionsVisible = false;
 
 
+    // Home Button
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
+    ui->homeButton->setProperty("class", "IconButton");
+    ui->homeButton->setStyleSheet(sharedCss);
+
+    // Instructions Button
+    ui->showInstructionsButton->setProperty("class", "generalButton");
+    ui->showInstructionsButton->setStyleSheet(sharedCss);
 
     ui->stackedWidget->setCurrentWidget(ui->learnMainPage);
     ui->currentMorseLettersLabel->setText("Characters for Morse Input: \nDash: " + (QString)model.getMorseDash() + "\nDot: " + (QString)model.getMorseDot());

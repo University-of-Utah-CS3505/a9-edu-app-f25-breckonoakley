@@ -25,10 +25,10 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     ui->homeButton->setStyleSheet(sharedCss);
 
     // ---- Translator Labels ----
-    ui->translatedLanguageLabel->setProperty("class", "LabelTranslator");
+    ui->translatedLanguageLabel->setProperty("class", "LabelInstruction");
     ui->translatedLanguageLabel->setStyleSheet(sharedCss);
 
-    ui->textEditorLabel->setProperty("class", "LabelTranslator");
+    ui->textEditorLabel->setProperty("class", "LabelInstruction");
     ui->textEditorLabel->setStyleSheet(sharedCss);
 
     ui->translatedTextLabel->setWordWrap(true);

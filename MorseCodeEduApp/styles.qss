@@ -94,7 +94,7 @@ QLabel.LabelHeader {
     Label Style for Translator
    =========================== */
 
-.LabelTranslator {
+.LabelInstruction {
     font-size: 20px;
     color: #2e261d;
 
@@ -102,4 +102,67 @@ QLabel.LabelHeader {
     border-radius: 6px;
 
     padding: 8px;
+}
+
+#Learn QLabel {
+    /* applies to all QLabels inside widget named Learn */
+    font-size: 20px;
+    color: #2e261d;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* Buttons inside the Learn widget */
+#Learn QPushButton {
+    border: 1px solid #5a4a3a;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2b241c;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+
+
+#Learn QPushButton {
+    background: white;
+    border: 1px solid #5a4a3a;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2b241c;
+}
+
+/* Hover effect — light gray */
+#Learn QPushButton:hover {
+    background: #f0f0f0;
+}
+
+/* Checked / Selected state */
+#Learn QPushButton:checked {
+    background: #e6e6e6;
+    border: 2px solid #8b7256;
+}
+
+
+
+
+
+#Learn QPlainTextEdit {
+QPlainTextEdit {
+    background: rgba(255, 255, 255, 0.55);
+    border: 2px solid #6c5b47;
+    border-radius: 10px;
+    font-size: 18px;
+    padding: 10px;
+    color: #2b241c;
+}
+
+#LearnQPlainTextEdit:focus {
+    border: 2px solid #8b7256;
+    background: rgba(255, 255, 255, 0.75);
+}
 }
