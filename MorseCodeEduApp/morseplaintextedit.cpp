@@ -7,7 +7,7 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 
 void MorsePlainTextEdit::setMode(bool englishMode)
 {
-    mode = englishMode;
+    inEnglishMode = englishMode;
     qDebug() << "inEnglishTypingMode =" << englishMode;
 }
 
@@ -18,10 +18,10 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
     }
     if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
 
-        qDebug() << "mode =" << mode;
+        qDebug() << "english mode =" << inEnglishMode;
 
         // handle delete of English Char
-        if (mode){
+        if (inEnglishMode){
 
             // 1. Perform the actual deletion
             QPlainTextEdit::keyPressEvent(event);
@@ -29,7 +29,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             // 2. Now get the UPDATED text
             QString updatedText = this->toPlainText();
 
-            qDebug() << "emit deletePressedEnglish" << mode;
+            qDebug() << "emit deletePressedEnglish" << inEnglishMode;
 
             // 3. Emit the updated text
             emit deletePressedEnglish(updatedText);
@@ -51,11 +51,11 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
                 deletedText = "";
             }
 
-            // emit DELETED CHARACTER ONLY
-            emit deletePressedMorse(deletedText);
-
             // now perform the actual deletion
             QPlainTextEdit::keyPressEvent(event);
+
+            // emit DELETED CHARACTER ONLY
+            emit deletePressedMorse(deletedText);
 
             return;
         }
@@ -69,7 +69,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
         if (c == ' ') {
             // Handle english space
-            if (mode){
+            if (inEnglishMode){
                 insertPlainText(" ");
                 emit letterKeyPressedEnglish(this->toPlainText());
                 return;
@@ -105,7 +105,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
             insertPlainText(upperChar);  // Inserts A–Z, ".", "-"
 
-            if (mode)
+            if (inEnglishMode)
             {
                 // Send ONLY the typed English char (already uppercase)
                 emit letterKeyPressedEnglish(upperChar);
@@ -124,6 +124,45 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
     // Non-text navigation keys
     QPlainTextEdit::keyPressEvent(event);
+
+    QTextCursor c = textCursor();
+    c.movePosition(QTextCursor::End);
+    c.clearSelection();
+    setTextCursor(c);
+}
+
+void MorsePlainTextEdit::mousePressEvent(QMouseEvent *event)
+{
+    QPlainTextEdit::mousePressEvent(event);
+
+    QTextCursor c = textCursor();
+    c.movePosition(QTextCursor::End);
+    c.clearSelection();
+    setTextCursor(c);
+}
+
+void MorsePlainTextEdit::mouseMoveEvent(QMouseEvent *event)
+{
+    // Ignore selecting text
+    QPlainTextEdit::mouseMoveEvent(event);
+
+    // Always force cursor to end with NO selection
+    QTextCursor c = textCursor();
+    c.movePosition(QTextCursor::End);
+    c.clearSelection();
+    setTextCursor(c);
+}
+
+void MorsePlainTextEdit::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    // Call base class just to maintain normal event flow
+    QPlainTextEdit::mouseDoubleClickEvent(event);
+
+    // Force cursor to end and clear any selection
+    QTextCursor c = textCursor();
+    c.movePosition(QTextCursor::End);
+    c.clearSelection();
+    setTextCursor(c);
 }
 
 
