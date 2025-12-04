@@ -151,8 +151,7 @@ QLabel.LabelHeader {
 
 
 
-#Learn QPlainTextEdit {
-QPlainTextEdit {
+#Learn MorsePlainTextEdit {
     background: rgba(255, 255, 255, 0.55);
     border: 2px solid #6c5b47;
     border-radius: 10px;
@@ -161,8 +160,7 @@ QPlainTextEdit {
     color: #2b241c;
 }
 
-#LearnQPlainTextEdit:focus {
+#Learn QPlainTextEdit:focus {
     border: 2px solid #8b7256;
     background: rgba(255, 255, 255, 0.75);
-}
 }
