@@ -54,7 +54,7 @@ void settingsWindow::onConfigureButtonClicked(){
         model.setMorseDot(dotText[0]);
 
     if (!dashText.isEmpty())
-        model.setMorseDash(dotText[0]);
+        model.setMorseDash(dashText[0]);
 
     close();
 }

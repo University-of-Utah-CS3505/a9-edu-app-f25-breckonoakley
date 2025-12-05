@@ -74,25 +74,25 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::switchTextEditorLabel);
 
-    connect(this
-            , &Translator::translateMorseChar
-            , &model
-            , &MorseCodeModel::translatorTranslateMorseChar);
+    // connect(this
+    //         , &Translator::translateMorseChar
+    //         , &model
+    //         , &MorseCodeModel::translatorTranslateMorseChar);
 
-    connect(this
-            , &Translator::translateEnglishChar
-            , &model
-            , &MorseCodeModel::translatorTranslateEnglish);
+    // connect(this
+    //         , &Translator::translateEnglishChar
+    //         , &model
+    //         , &MorseCodeModel::translatorTranslateEnglish);
 
-    connect(&model
-            , &MorseCodeModel::displayTranslation
-            , this
-            , &Translator::appendTranslation);
+    // connect(&model
+    //         , &MorseCodeModel::displayTranslation
+    //         , this
+    //         , &Translator::appendTranslation);
 
-    connect(&model
-            , &MorseCodeModel::isValidMorseInput
-            , this
-            , &Translator::deleteInvalidMorseCharacter);
+    // connect(&model
+    //         , &MorseCodeModel::isValidMorseInput
+    //         , this
+    //         , &Translator::deleteInvalidMorseCharacter);
 
     // Deletion Connect Calls
     // connect(ui->translationTextEditor
@@ -100,17 +100,17 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     //         , this
     //         , &Translator::translateText);
 
-    connect(ui->translationTextEditor,
-            &MorsePlainTextEdit::deletePressedEnglish,
-            this,
-            [this, &model](const QString &updatedText)
-            {
-                // 1. Clear the output label BEFORE translating
-                ui->translatedTextLabel->clear();
+    // connect(ui->translationTextEditor,
+    //         &MorsePlainTextEdit::deletePressedEnglish,
+    //         this,
+    //         [this, &model](const QString &updatedText)
+    //         {
+    //             // 1. Clear the output label BEFORE translating
+    //             ui->translatedTextLabel->clear();
 
-                // 2. Now forward the updated English text to the model to translate it
-                model.translatorTranslateEnglish(updatedText);
-            });
+    //             // 2. Now forward the updated English text to the model to translate it
+    //             model.translatorTranslateEnglish(updatedText);
+    //         });
 
     // Space Pressed Connect Calls
     // connect(ui->translationTextEditor
@@ -123,21 +123,81 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     //         , this
     //         , &Translator::endWord);
 
-    connect(ui->translationTextEditor
-            , &MorsePlainTextEdit::spacePressed
-            , this
-            , &Translator::endLetterMorse);
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::spacePressed
+    //         , this
+    //         , &Translator::endLetterMorse);
 
     // Letter + " " Pressed
-    connect(ui->translationTextEditor
-            , &MorsePlainTextEdit::letterKeyPressedEnglish
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::letterKeyPressedEnglish
+    //         , &model
+    //         , &MorseCodeModel::translatorTranslateEnglish);
+
+    // connect(ui->translationTextEditor
+    //         , &MorsePlainTextEdit::letterKeyPressedMorse
+    //         , &model
+    //         , &MorseCodeModel::translatorTranslateMorseChar);
+
+
+
+
+    connect(this
+            , &Translator::translateMorseCharacter
+            , &model
+            , &MorseCodeModel::translatorTranslateMorseChar);
+
+    connect(this
+            , &Translator::translateEnglishText
             , &model
             , &MorseCodeModel::translatorTranslateEnglish);
 
-    connect(ui->translationTextEditor
-            , &MorsePlainTextEdit::letterKeyPressedMorse
+    connect(&model
+            , &MorseCodeModel::displayTranslation
+            , this
+            , &Translator::displayTranslation);
+
+    connect(this
+            , &Translator::tryToTranslateMorseCharacter
             , &model
-            , &MorseCodeModel::translatorTranslateMorseChar);
+            , &MorseCodeModel::translatorIsValidMorseCharInput);
+
+    connect(&model
+            , &MorseCodeModel::isValidMorseInput
+            , this
+            , &Translator::onValidMorseCharacter);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::letterKeyPressedEnglish
+            , this
+            , &Translator::onLetterKeyPressedEnglish);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::spacePressed
+            , this
+            , &Translator::onSpacePressed);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::twoSpacesPressed
+            , this
+            , &Translator::onTwoSpacesPressed);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::threeSpacesPressed
+            , this
+            , &Translator::onThreeSpacesPressed);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::deletePressedEnglish
+            , this
+            , &Translator::onDeletePressedEnglish);
+
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::deletePressedMorse
+            , this
+            , &Translator::onDeletePressedMorse);
+
+
 }
 
 Translator::~Translator()
@@ -152,8 +212,11 @@ void Translator::switchTextEditorLabel()
     // Let the MorsePlainTextEditor know what mode we are in
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
-    ui->translationTextEditor->clear();
-    ui->translatedTextLabel->clear();
+    // ui->translationTextEditor->clear();
+    // ui->translatedTextLabel->clear();
+    QString currentTranslation = ui->translatedTextLabel->text();
+    ui->translatedTextLabel->setText(ui->translationTextEditor->toPlainText());
+    ui->translationTextEditor->setPlainText(currentTranslation);
 
     if(inEnglishTypingMode){
         ui->textEditorLabel->setText("English");
@@ -164,98 +227,220 @@ void Translator::switchTextEditorLabel()
         ui->textEditorLabel->setText("Morse");
         ui->translatedLanguageLabel->setText("English");
     }
+
     emit textEditorLabelChanged(inEnglishTypingMode);
 }
 
 
-void Translator::translateText(){
-    QString text = ui->translationTextEditor->toPlainText();
+// void Translator::translateText(){
+//     QString text = ui->translationTextEditor->toPlainText();
 
-    if(inEnglishTypingMode){
-        std::cout << "emit translateEnglishChar" << std::endl;
-        emit translateEnglishChar(text.back());
+//     if(inEnglishTypingMode){
+//         std::cout << "emit translateEnglishChar" << std::endl;
+//         emit translateEnglishChar(text.back());
+//     }
+//     else{
+//         // if(text.back() == ' '){
+//         //     text = text.removeLast();
+//         //     if(text.lastIndexOf(' ') != -1){
+//         //         emit translateMorseChar(text.right(text.lastIndexOf(' ')));
+//         //     }
+//         //     else{
+//         //         emit translateMorseChar(text);
+//         //     }
+//         // }
+//     }
+// }
+
+// void Translator::getTranslationCharSize(){
+//     int charSize;
+// }
+
+// void Translator::appendTranslation(const QString& translatedText){
+//     QString current = ui->translatedTextLabel->text();
+//     current.append(translatedText);
+//     ui->translatedTextLabel->setText(current);
+// }
+
+// void Translator::deleteInvalidMorseCharacter(){
+//     QString text = ui->translationTextEditor->toPlainText();
+
+//     text = text.left(text.lastIndexOf(' '));
+//     text = text.left(text.lastIndexOf(' '));
+
+//     ui->translationTextEditor->setPlainText(text);
+// }
+
+// void Translator::deletePressedEnglish(const QString& englishText){
+
+//     // qDebug() << "========== deletePressedEnglish() START ==========";
+//     // qDebug() << "Incoming updated English text:" << englishText;
+
+//     // // 1. Clear the current Morse output
+//     // qDebug() << "Clearing translatedTextLabel...";
+//     // ui->translatedTextLabel->clear();
+
+//     // // 2. Re-translate the entire remaining English text
+//     // qDebug() << "Beginning full string retranslation...";
+
+//     // for (QChar c : englishText)
+//     // {
+//     //     qDebug() << "Processing character:" << c;
+
+//     //     if (c.isLetter())
+//     //     {
+//     //         qDebug() << " -> Letter detected. Emitting translateEnglishChar:" << c;
+//     //         emit translateEnglishChar(c);
+//     //         qDebug() << "   Label after letter emit:" << ui->translatedTextLabel->text();
+//     //     }
+//     //     else if (c == ' ')
+//     //     {
+//     //         qDebug() << " -> Space detected. Appending space to label.";
+//     //         ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + " ");
+//     //         qDebug() << "   Label after space append:" << ui->translatedTextLabel->text();
+//     //     }
+//     //     else
+//     //     {
+//     //         qDebug() << " -> Ignored non-letter, non-space character:" << c;
+//     //     }
+//     // }
+// }
+
+// void Translator::endLetterMorse(){
+//     QString text = ui->translationTextEditor->toPlainText();
+
+//     QString lastLetter;
+//     int i = text.length() - 1;
+
+//     // iterate backward until space or start
+//     while (i >= 0 && text[i] != ' ') {
+//         lastLetter.prepend(text[i]);
+//         i--;
+//     }
+
+//     qDebug() << "Last Morse letter:" << lastLetter;
+
+//     emit translateMorseChar(lastLetter);
+// }
+
+
+
+
+
+
+void Translator::onDeletePressedEnglish(const QString& text){
+    if(!this->inEnglishTypingMode){
+        return;
+    }
+
+    emit translateEnglishText(ui->translationTextEditor->toPlainText());
+}
+
+void Translator::onDeletePressedMorse(const QString& text){
+    if(this->inEnglishTypingMode){
+        return;
+    }
+
+    if(text == " "){
+        ui->translatedTextLabel->setText(ui->translatedTextLabel->text().left(ui->translatedTextLabel->text().length() - 1));
+    }
+}
+
+void Translator::onThreeSpacesPressed(){
+    if(this->inEnglishTypingMode){
+        return;
+    }
+
+    ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + ".");
+}
+
+void Translator::onTwoSpacesPressed(){
+    if(this->inEnglishTypingMode){
+        return;
+    }
+
+    ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + " ");
+}
+
+void Translator::onSpacePressed(){
+    std::cout << "On Space Pressed Reached" << std::endl;
+    if(this->inEnglishTypingMode){
+        return;
+    }
+
+    QString morseText = ui->translationTextEditor->toPlainText();
+
+    int lastSpaceIndex = morseText.lastIndexOf(' ', morseText.length() - 2);
+
+    QString lastMorseChar;
+    if (lastSpaceIndex == -1) {
+        lastMorseChar = morseText;
+    } else {
+        lastMorseChar = morseText.mid(lastSpaceIndex + 1);
+    }
+
+    std::cout << "Last morse char: " << lastMorseChar.toStdString() << std::endl;
+
+    emit tryToTranslateMorseCharacter(lastMorseChar);
+}
+
+void Translator::onLetterKeyPressedEnglish(const QString& text){
+    if(!this->inEnglishTypingMode){
+        return;
+    }
+
+    emit translateEnglishText(ui->translationTextEditor->toPlainText());
+}
+
+void Translator::displayTranslation(const QString& translatedText){
+    if(this->inEnglishTypingMode){
+        ui->translatedTextLabel->setText(translatedText);
     }
     else{
-        // if(text.back() == ' '){
-        //     text = text.removeLast();
-        //     if(text.lastIndexOf(' ') != -1){
-        //         emit translateMorseChar(text.right(text.lastIndexOf(' ')));
-        //     }
-        //     else{
-        //         emit translateMorseChar(text);
-        //     }
-        // }
+        ui->translatedTextLabel->setText(ui->translatedTextLabel->text().append(translatedText));
     }
 }
 
-void Translator::getTranslationCharSize(){
-    int charSize;
-}
+void Translator::onValidMorseCharacter(bool valid){
+    QString morseText = ui->translationTextEditor->toPlainText();
 
-void Translator::appendTranslation(const QString translatedText){
-    QString current = ui->translatedTextLabel->text();
-    current.append(translatedText);
-    ui->translatedTextLabel->setText(current);
-}
+    if(valid){
+        int lastSpaceIndex = morseText.lastIndexOf(' ', morseText.length() - 2);
 
-void Translator::deleteInvalidMorseCharacter(){
-    QString text = ui->translationTextEditor->toPlainText();
+        QString lastMorseChar;
+        if (lastSpaceIndex == -1) {
+            lastMorseChar = morseText;
+        } else {
+            lastMorseChar = morseText.mid(lastSpaceIndex + 1);
+        }
 
-    text = text.left(text.lastIndexOf(' '));
-    text = text.left(text.lastIndexOf(' '));
-
-    ui->translationTextEditor->setPlainText(text);
-}
-
-void Translator::deletePressedEnglish(const QString& englishText){
-
-    // qDebug() << "========== deletePressedEnglish() START ==========";
-    // qDebug() << "Incoming updated English text:" << englishText;
-
-    // // 1. Clear the current Morse output
-    // qDebug() << "Clearing translatedTextLabel...";
-    // ui->translatedTextLabel->clear();
-
-    // // 2. Re-translate the entire remaining English text
-    // qDebug() << "Beginning full string retranslation...";
-
-    // for (QChar c : englishText)
-    // {
-    //     qDebug() << "Processing character:" << c;
-
-    //     if (c.isLetter())
-    //     {
-    //         qDebug() << " -> Letter detected. Emitting translateEnglishChar:" << c;
-    //         emit translateEnglishChar(c);
-    //         qDebug() << "   Label after letter emit:" << ui->translatedTextLabel->text();
-    //     }
-    //     else if (c == ' ')
-    //     {
-    //         qDebug() << " -> Space detected. Appending space to label.";
-    //         ui->translatedTextLabel->setText(ui->translatedTextLabel->text() + " ");
-    //         qDebug() << "   Label after space append:" << ui->translatedTextLabel->text();
-    //     }
-    //     else
-    //     {
-    //         qDebug() << " -> Ignored non-letter, non-space character:" << c;
-    //     }
-    // }
-}
-
-void Translator::endLetterMorse(){
-    QString text = ui->translationTextEditor->toPlainText();
-
-    QString lastLetter;
-    int i = text.length() - 1;
-
-    // iterate backward until space or start
-    while (i >= 0 && text[i] != ' ') {
-        lastLetter.prepend(text[i]);
-        i--;
+        emit translateMorseCharacter(lastMorseChar);
     }
+    else{
+        int lastSpaceIndex = morseText.lastIndexOf(' ', morseText.length() - 2);
+        QString cleaned;
 
-    qDebug() << "Last Morse letter:" << lastLetter;
+        if(lastSpaceIndex == -1) {
+            cleaned = "";
+        }
+        else{
+            cleaned = morseText.left(lastSpaceIndex + 1);
+        }
 
-    emit translateMorseChar(lastLetter);
+        ui->translationTextEditor->setPlainText(cleaned);
+
+        QTextCursor c = ui->translationTextEditor->textCursor();
+        c.movePosition(QTextCursor::End);
+        ui->translationTextEditor->setTextCursor(c);
+    }
 }
+
+
+
+
+
+
+
+
+
 

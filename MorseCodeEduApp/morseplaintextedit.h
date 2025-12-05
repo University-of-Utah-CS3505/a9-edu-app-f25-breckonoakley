@@ -12,24 +12,27 @@ public:
     void setMode(bool englishMode);
 
 private:
-    bool mode;
+    bool inEnglishMode;
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
 
 signals:
-    void deletePressedEnglish(QString text);
-    void deletePressedMorse(QString& text);
+    void deletePressedEnglish(const QString& text);
+    void deletePressedMorse(const QString& text);
 
-    void spacePressedEnglish(QString text);
-    void spacePressedMorse(QString text);
+    void spacePressedEnglish(const QString& text);
+    void spacePressedMorse(const QString& text);
 
     void threeSpacesPressed();
     void twoSpacesPressed();
     void spacePressed();
 
-    void letterKeyPressedEnglish(QString text);
-    void letterKeyPressedMorse(QString text);
+    void letterKeyPressedEnglish(const QString& text);
+    void letterKeyPressedMorse(const QString& text);
 
 };
 

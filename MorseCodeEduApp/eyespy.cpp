@@ -5,6 +5,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::EyeSpy)
 {
+    inEnglishTypingMode = false;
     ui->setupUi(this);
     eyeSpyModel = new EyeSpyModel(model);
     scene = new QGraphicsScene(this);
@@ -14,6 +15,8 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
+
+    ui->translationTextEditor->setMode(inEnglishTypingMode);
 
     connect(ui->homeButton
             , &QPushButton::clicked
@@ -40,6 +43,11 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
             this,
             &EyeSpy::clearSceneContents);
 
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::twoSpacesPressed
+            , this
+            , &EyeSpy::handleTwoSpacesPressed);
+
 }
 
 EyeSpy::~EyeSpy()
@@ -50,15 +58,17 @@ EyeSpy::~EyeSpy()
 void EyeSpy::toggleStartStop(bool isRunning){
     if(isRunning){
         ui->startButton->setText("Stop");
+        ui->translationTextEditor->setReadOnly(false);
     }
     else{
         ui->startButton->setText("Start");
+        ui->translationTextEditor->setReadOnly(true);
     }
 }
 
 void EyeSpy::spawnImageInScene(const QString& name)
 {
-    const QPixmap& image = eyeSpyModel->images().value(name);
+    const QPixmap& image = eyeSpyModel->getImages().value(name);
     QGraphicsPixmapItem* item = new QGraphicsPixmapItem(image);
 
     QRectF rect = scene->sceneRect();
@@ -74,14 +84,13 @@ void EyeSpy::spawnImageInScene(const QString& name)
     item->setPos(x, y);
 
     scene->addItem(item);
+    eyeSpyModel->addImageItemToMap(name, item);
 }
 
 void EyeSpy::clearSceneContents(){
     scene->clear();
 }
 
-void EyeSpy::resizeEvent(QResizeEvent *event)
-{
-    QWidget::resizeEvent(event);
-    scene->setSceneRect(0, 0, ui->imageViewer->width(), ui->imageViewer->height());
+void EyeSpy::handleTwoSpacesPressed(){
+    qDebug() << "two spaces";
 }

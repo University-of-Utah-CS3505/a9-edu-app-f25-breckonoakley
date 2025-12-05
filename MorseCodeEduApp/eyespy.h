@@ -23,9 +23,7 @@ private:
     Ui::EyeSpy *ui;
     EyeSpyModel *eyeSpyModel;
     QGraphicsScene *scene;
-
-protected:
-    void resizeEvent(QResizeEvent *event) override;
+    bool inEnglishTypingMode;
 
 signals:
     void homeButtonPressed();
@@ -35,6 +33,7 @@ public slots:
     void toggleStartStop(bool isRunning);
     void spawnImageInScene(const QString& imageName);
     void clearSceneContents();
+    void handleTwoSpacesPressed();
 };
 
 #endif // EYESPY_H
