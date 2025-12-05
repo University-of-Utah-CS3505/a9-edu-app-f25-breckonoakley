@@ -1,7 +1,16 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Jacob Wixom
+*/
 #include "learn.h"
 #include "ui_learn.h"
 #include <QScrollArea>
-#include <iostream>
 #include "styleloader.h"
 
 Learn::Learn(MorseCodeModel& model, QWidget *parent)
@@ -13,7 +22,6 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
     ui->setupUi(this);
 
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
-
     this->setStyleSheet(sharedCss);
 
     this->setupInstructionsOverlay();
@@ -38,9 +46,7 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
 
     this->inMorseMode = true;
     this->showTranslation = false;
-    //TODO delete these
-    this->currentCharacterEnglish = "English";
-    this->currentCharacterMorse = "Morse";
+
 
     connect(ui->homeButton
             , &QPushButton::clicked
@@ -281,6 +287,8 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
 Learn::~Learn()
 {
     delete ui;
+    delete this->instructionsOverlay;
+    delete this->instructionsLabel;
 }
 
 void Learn::reset(){
@@ -306,7 +314,6 @@ void Learn::resetUI(){
         }
     }
     else if(this->learnModel.getInWordPracticeMode()){
-        std::cout << "Reset UI For Word Reached" << std::endl;
         if(this->inMorseMode){
             ui->wordPracticeInstructionsLabel->setText("Enter the Morse translation of the English word below:");
             ui->wordSwitchButton->setText("Switch to English Input");
@@ -319,7 +326,6 @@ void Learn::resetUI(){
         }
     }
     else if(this->learnModel.getInSentencePracticeMode()){
-        std::cout << "Reset UI For Sentence Reached" << std::endl;
         if(this->inMorseMode){
             ui->sentencePracticeInstructionsLabel->setText("Enter the Morse translation of the English sentence below:");
             ui->sentenceSwitchButton->setText("Switch to English Input");
@@ -336,34 +342,31 @@ void Learn::resetUI(){
 }
 
 void Learn::setupInstructionsOverlay(){
-    // Create the overlay as a child of overlayWidget
+    // This will create the overlay
     this->instructionsOverlay = new QWidget(this->ui->overlayWidget);
     this->instructionsOverlay->setStyleSheet("background-color: rgba(0,0,0,255);");
     this->instructionsOverlay->hide();
 
-    // Make a layout inside the overlay
+    // This sets the layout in the overlay
     QVBoxLayout *overlayLayout = new QVBoxLayout(this->instructionsOverlay);
     overlayLayout->setContentsMargins(24,24,24,24);
     overlayLayout->setSpacing(12);
 
-    // Create the scroll area
+    // This allows it to be scrollable
     QScrollArea *scrollArea = new QScrollArea(this->instructionsOverlay);
     scrollArea->setWidgetResizable(true);
     scrollArea->setStyleSheet("background: transparent; border: none;");
 
-    // Get instructions text
+
     QString instructions = this->getInstructionsString();
 
-    // Create the label to hold the instructions
+    // This will make the label to hold the instructions
     this->instructionsLabel = new QLabel(instructions);
     this->instructionsLabel->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
     this->instructionsLabel->setStyleSheet("color: white; font-size: 18px;");
     this->instructionsLabel->setWordWrap(true);
 
-    // Add the label to the scroll area
     scrollArea->setWidget(this->instructionsLabel);
-
-    // Add the scroll area to the overlay layout
     overlayLayout->addWidget(scrollArea);
 }
 
@@ -389,8 +392,7 @@ QString Learn::getInstructionsString(){
     return instructions;
 }
 
-void Learn::resizeEvent(QResizeEvent *event)
-{
+void Learn::resizeEvent(QResizeEvent *event){
     QWidget::resizeEvent(event);
 
     if (this->instructionsOverlay) {
@@ -415,7 +417,6 @@ void Learn::toggleInstructions(){
 }
 
 void Learn::setupCharacterButtons(){
-    std::cout << "Setup Character Buttons Reached" << std::endl;
     QString validChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     int row = 0;
@@ -428,21 +429,23 @@ void Learn::setupCharacterButtons(){
         btn->setMinimumSize(40, 40);
 
         ui->characterGridLayout->addWidget(btn, row, col);
-        characterButtons[c] = btn;
+        this->characterButtons[c] = btn;
 
+        // This is what allows the buttons to be clicked and adds the characters to the set. Do not delete
         connect(btn
                 , &QPushButton::toggled
                 , this
                 , [this, c](bool checked) {
                     if (checked){
-                        charactersSelectedSet.insert(c);
+                        this->charactersSelectedSet.insert(c);
                     }
                     else{
-                        charactersSelectedSet.remove(c);
+                        this->charactersSelectedSet.remove(c);
                     }
         });
 
         col++;
+        // You can set the size here. I think 6 looks good
         if(col == 6){
             col = 0;
             row++;
@@ -451,7 +454,6 @@ void Learn::setupCharacterButtons(){
 }
 
 void Learn::characterDisplayCurrentCharacter(){
-    std::cout << "Character Display Current Character Reached" << std::endl;
     if(this->inMorseMode){
         ui->characterPracticeCharacterLabel->setText(this->currentCharacterEnglish);
     }
@@ -461,7 +463,6 @@ void Learn::characterDisplayCurrentCharacter(){
 }
 
 void Learn::wordDisplayCurrentWord(){
-    std::cout << "Word Display Current Word Reached" << std::endl;
     if(this->inMorseMode){
         ui->wordPracticeWordLabel->setText(this->currentWordEnglish);
     }
@@ -471,7 +472,6 @@ void Learn::wordDisplayCurrentWord(){
 }
 
 void Learn::sentenceDisplayCurrentSentence(){
-    std::cout << "Sentence Display Current Sentence Reached" << std::endl;
     if(this->inMorseMode){
         ui->sentencePracticeSentenceLabel->setText(this->currentSentenceEnglish);
     }
@@ -481,7 +481,6 @@ void Learn::sentenceDisplayCurrentSentence(){
 }
 
 void Learn::handleCharacterCorrectInput(bool correct){
-    std::cout << "Handle Character Correct Input Reached" << std::endl;
     if(correct){
         ui->characterPracticeInstructionsLabel->setText(ui->characterPracticeInstructionsLabel->text().append("\n\nCorrect!"));
 
@@ -494,8 +493,6 @@ void Learn::handleCharacterCorrectInput(bool correct){
 }
 
 void Learn::handleWordCorrectInput(bool correct){
-    std::cout << "Handle Word Correct Input Reached" << std::endl;
-
     if(this->inMorseMode){
         QString currentMorseInput = ui->wordPracticeTextEdit->toPlainText();
         int totalSpacesSoFar = currentMorseInput.count(" ");
@@ -516,20 +513,6 @@ void Learn::handleWordCorrectInput(bool correct){
         else{
             this->resetUI();
             ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\n\nCharacter incorrect, please try again"));
-
-            // This is to delete the most recent morse character
-            // if (!currentMorseInput.isEmpty() && currentMorseInput.back() == ' ')
-            // {
-            //     currentMorseInput.chop(1);
-            // }
-
-            // while (!currentMorseInput.isEmpty() && currentMorseInput.back() != ' ')
-            // {
-            //     currentMorseInput.chop(1);
-            // }
-
-            // ui->wordPracticeTextEdit->setPlainText(currentMorseInput);
-
             ui->wordPracticeTextEdit->clear();
         }
     }
@@ -544,15 +527,12 @@ void Learn::handleWordCorrectInput(bool correct){
         else{
             this->resetUI();
             ui->wordPracticeInstructionsLabel->setText(ui->wordPracticeInstructionsLabel->text().append("\nWord entered incorrect, please try again"));
-
             ui->wordPracticeTextEdit->clear();
         }
     }
 }
 
 void Learn::handleSentenceCorrectInput(bool correct){
-    std::cout << "Handle Sentence Correct Input Reached" << std::endl;
-
     if(this->inMorseMode){
         QString currentMorseInput = ui->sentencePracticeTextEdit->toPlainText();
         int totalSpacesSoFar = currentMorseInput.count(" ");
@@ -573,7 +553,6 @@ void Learn::handleSentenceCorrectInput(bool correct){
         else{
             this->resetUI();
             ui->sentencePracticeInstructionsLabel->setText(ui->sentencePracticeInstructionsLabel->text().append("\n\nCharacter incorrect, please try again"));
-
             ui->sentencePracticeTextEdit->clear();
         }
     }
@@ -588,7 +567,6 @@ void Learn::handleSentenceCorrectInput(bool correct){
         else{
             this->resetUI();
             ui->sentencePracticeInstructionsLabel->setText(ui->sentencePracticeInstructionsLabel->text().append("\nSentence entered incorrect, please try again"));
-
             ui->sentencePracticeTextEdit->clear();
         }
     }
@@ -604,38 +582,27 @@ void Learn::onHomeButtonPressed(){
 }
 
 void Learn::onInputsMatchCorrectTranslation(bool correctTranslation){
-    std::cout << "Inputs Match Correct Translation Reached" << std::endl;
     if(this->learnModel.getInCharacterPracticeMode()){
-        std::cout << "Inputs Match Correct Translation Character Reached" << std::endl;
         this->handleCharacterCorrectInput(correctTranslation);
     }
     else if(this->learnModel.getInWordPracticeMode()){
-        std::cout << "Inputs Match Correct Translation Word Reached" << std::endl;
         this->handleWordCorrectInput(correctTranslation);
     }
     else if(this->learnModel.getInSentencePracticeMode()){
-        std::cout << "Inputs Match Correct Translation Sentences Reached" << std::endl;
         this->handleSentenceCorrectInput(correctTranslation);
     }
 }
 
 // ---------- Main Learn Page ---------
 void Learn::onCharacterPracticeButtonPressed(){
-    std::cout << "On Character Practice Button Pressed Reached" << std::endl;
     ui->stackedWidget->setCurrentWidget(ui->learnCharacterSelectionPage);
-
-    // emit characterPracticeButtonPressed();
 }
 
 void Learn::onWordPracticeButtonPressed(){
-    std::cout << "On Word Practice Button Pressed Reached" << std::endl;
     ui->stackedWidget->setCurrentWidget(ui->learnWordDifficultyPage);
-
-    // emit wordPracticeButtonPressed();
 }
 
 void Learn::onSentencePracticeButtonPressed(){
-    std::cout << "On Sentence Practice Button Pressed Reached" << std::endl;
     ui->stackedWidget->setCurrentWidget(ui->learnSentencePracticePage);
     ui->sentencePracticeTextEdit->setMode(false);
 
@@ -644,7 +611,6 @@ void Learn::onSentencePracticeButtonPressed(){
 
 // ---------- Character Selection Page ----------
 void Learn::onCharacterSelectionStartButtonPressed(){
-    std::cout << "On Character Selection Start Button Pressed Reached" << std::endl;
     if(this->charactersSelectedSet.size() > 0){
         ui->stackedWidget->setCurrentWidget(ui->learnCharacterPracticePage);
         ui->characterPracticeTextEdit->setMode(false);
@@ -657,27 +623,23 @@ void Learn::onCharacterSelectionStartButtonPressed(){
 }
 
 void Learn::onNoCharactersSelected(){
-    std::cout << "On No Characters Selected Reached" << std::endl;
     ui->characterSelectionLabel->setText("At least one character must be selected in order to start!");
 }
 
 // ---------- Words Difficulty Selection Page ----------
 void Learn::onEasyWordButtonPressed(){
-    std::cout << "On Easy Word Button Pressed Reached" << std::endl;
     this->setupWordPractice();
 
     emit easyWordButtonPressed();
 }
 
 void Learn::onMediumWordButtonPressed(){
-    std::cout << "On Medium Word Button Pressed Reached" << std::endl;
     this->setupWordPractice();
 
     emit mediumWordButtonPressed();
 }
 
 void Learn::onHardWordButtonPressed(){
-    std::cout << "On Hard Word Button Pressed Reached" << std::endl;
     this->setupWordPractice();
 
     emit hardWordButtonPressed();
@@ -692,7 +654,6 @@ void Learn::setupWordPractice(){
 
 // ---------- Character Practice Page ----------
 void Learn::characterOnSpaceBarPressed(){
-    std::cout << "Character On Space Bar Pressed Reached" << std::endl;
     if(!this->inMorseMode){
         return;
     }
@@ -702,7 +663,6 @@ void Learn::characterOnSpaceBarPressed(){
 }
 
 void Learn::characterOnLetterKeyPressedEnglish(){
-    std::cout << "Character On Letter Key Pressed English Reached" << std::endl;
     if(this->inMorseMode){
         return;
     }
@@ -712,7 +672,6 @@ void Learn::characterOnLetterKeyPressedEnglish(){
 }
 
 void Learn::characterOnShowTranslationButtonPressed(){
-    std::cout << "Character On Show Translation Button Pressed Reached" << std::endl;
     if(!this->showTranslation){
         if(!this->inMorseMode){
             ui->characterPracticeCharacterLabel->setText(this->currentCharacterMorse + "   Translation: " + this->currentCharacterEnglish);
@@ -729,7 +688,6 @@ void Learn::characterOnShowTranslationButtonPressed(){
 }
 
 void Learn::characterOnSwitchModePressed(){
-    std::cout << "Character On Switch Mode Pressed Reached" << std::endl;
     ui->characterPracticeTextEdit->clear();
 
     this->showTranslation = false;
@@ -740,7 +698,6 @@ void Learn::characterOnSwitchModePressed(){
 }
 
 void Learn::charactersUpdateCharacters(const QString& morse, const QString& english){
-    std::cout << "Character Update Characters Reached" << std::endl;
     this->currentCharacterMorse = morse;
     this->currentCharacterEnglish = english;
 
@@ -750,11 +707,11 @@ void Learn::charactersUpdateCharacters(const QString& morse, const QString& engl
 
 // ---------- Word Practice Page ----------
 void Learn::wordOnSpaceBarPressed(){
-    std::cout << "Word On Space Bar Pressed Reached" << std::endl;
     if(!this->inMorseMode){
         return;
     }
 
+    // The logic below all until the emit is to get the last morse character entered including the space after it, but not before it
     QString morseInputSoFar = ui->wordPracticeTextEdit->toPlainText();
     int totalSpaces = morseInputSoFar.count(" ");
 
@@ -768,8 +725,6 @@ void Learn::wordOnSpaceBarPressed(){
         morseInputSoFar = morseInputSoFar.mid(prevSpace + 1, lastSpace - prevSpace);
     }
 
-    std::cout << "Morse Input So Far: " << morseInputSoFar.toStdString() << std::endl;
-    std::cout << "Total Spaces: " << totalSpaces << std::endl;
     if(totalSpaces > this->currentWordEnglish.size()){
         totalSpaces = currentWordEnglish.size();
     }
@@ -778,7 +733,6 @@ void Learn::wordOnSpaceBarPressed(){
 }
 
 void Learn::wordOnLetterKeyPressedEnglish(){
-    std::cout << "Word On Letter Key Pressed English Reached" << std::endl;
     if(this->inMorseMode){
         return;
     }
@@ -790,7 +744,6 @@ void Learn::wordOnLetterKeyPressedEnglish(){
 }
 
 void Learn::wordOnShowTranslationButtonPressed(){
-    std::cout << "Word On Show Translation Button Pressed Reached" << std::endl;
     if(!this->showTranslation){
         if(!this->inMorseMode){
             ui->wordPracticeWordLabel->setText(this->currentWordMorse + "   Translation: " + this->currentWordEnglish);
@@ -807,7 +760,6 @@ void Learn::wordOnShowTranslationButtonPressed(){
 }
 
 void Learn::wordOnSwitchModePressed(){
-    std::cout << "Word On Switch Mode Pressed Reached" << std::endl;
     ui->wordPracticeTextEdit->clear();
 
     this->showTranslation = false;
@@ -818,7 +770,6 @@ void Learn::wordOnSwitchModePressed(){
 }
 
 void Learn::wordUpdateWord(const QString& morse, const QString& english){
-    std::cout << "Word Update Word Reached" << std::endl;
     this->currentWordMorse = morse;
     this->currentWordEnglish = english;
 
@@ -828,11 +779,11 @@ void Learn::wordUpdateWord(const QString& morse, const QString& english){
 
 // ---------- Sentence Practice Page ----------
 void Learn::sentenceOnSpaceBarPressed(){
-    std::cout << "Sentence On Space Bar Pressed Reached" << std::endl;
     if(!this->inMorseMode){
         return;
     }
 
+    // The logic below all until the emit is to get the last morse character entered including the space after it, but not before it
     QString morseInputSoFar = ui->sentencePracticeTextEdit->toPlainText();
     int totalSpaces = morseInputSoFar.count(" ");
 
@@ -846,8 +797,6 @@ void Learn::sentenceOnSpaceBarPressed(){
         morseInputSoFar = morseInputSoFar.mid(prevSpace + 1, lastSpace - prevSpace);
     }
 
-    std::cout << "Morse Input So Far: " << morseInputSoFar.toStdString() << std::endl;
-    std::cout << "Total Spaces: " << totalSpaces << std::endl;
     if(totalSpaces > this->currentSentenceEnglish.size()){
         totalSpaces = currentSentenceEnglish.size();
     }
@@ -856,7 +805,6 @@ void Learn::sentenceOnSpaceBarPressed(){
 }
 
 void Learn::sentenceOnLetterKeyPressedEnglish(){
-    std::cout << "Sentence On Letter Key Pressed English Reached" << std::endl;
     if(this->inMorseMode){
         return;
     }
@@ -868,7 +816,6 @@ void Learn::sentenceOnLetterKeyPressedEnglish(){
 }
 
 void Learn::sentenceOnShowTranslationButtonPressed(){
-    std::cout << "Sentence On Show Translation Button Pressed Reached" << std::endl;
     if(!this->showTranslation){
         if(!this->inMorseMode){
             ui->sentencePracticeSentenceLabel->setText(this->currentSentenceMorse + "\nTranslation: " + this->currentSentenceEnglish);
@@ -885,7 +832,6 @@ void Learn::sentenceOnShowTranslationButtonPressed(){
 }
 
 void Learn::sentenceOnSwitchModePressed(){
-    std::cout << "Sentence On Switch Mode Pressed Reached" << std::endl;
     ui->sentencePracticeTextEdit->clear();
 
     this->showTranslation = false;
@@ -896,7 +842,6 @@ void Learn::sentenceOnSwitchModePressed(){
 }
 
 void Learn::sentenceUpdateSentence(const QString& morse, const QString& english){
-    std::cout << "Sentence Update Sentence Reached" << std::endl;
     this->currentSentenceMorse = morse;
     this->currentSentenceEnglish = english;
 
