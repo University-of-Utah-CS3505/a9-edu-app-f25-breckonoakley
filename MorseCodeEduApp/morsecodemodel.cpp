@@ -1,7 +1,15 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Jacob Wixom
+*/
 #include "morsecodemodel.h"
 #include <vector>
-#include <iostream>
-#include <QDebug>
 
 using std::vector;
 using std::make_pair;
@@ -30,23 +38,11 @@ QChar MorseCodeModel::getMorseDash(){
 }
 
 void MorseCodeModel::setMorseDot(QChar dot){
-    qDebug() << "[MorseCodeModel] setMorseDot() called";
-    qDebug() << "    Old dot:" << this->morseDot;
-    qDebug() << "    New dot:" << dot;
-
     this->morseDot = dot;
-
-    qDebug() << "    Updated model.dot =" << this->morseDot;
 }
 
 void MorseCodeModel::setMorseDash(QChar dash){
-    qDebug() << "[MorseCodeModel] setMorseDash() called";
-    qDebug() << "    Old dash:" << this->morseDash;
-    qDebug() << "    New dash:" << dash;
-
     this->morseDash = dash;
-
-    qDebug() << "    Updated model.dash =" << this->morseDash;
 }
 
 bool MorseCodeModel::validMorseChar(const QString& morseChar){
@@ -112,7 +108,6 @@ bool MorseCodeModel::checkMorseInputMatchesEnglishChar(const QString& morse, con
 }
 
 QString MorseCodeModel::translateEnglishTextToMorseText(const QString& englishText){
-    std::cout << "translating English To Morse Start" << std::endl;
     vector<Morse> morseTextVector;
 
     for(int i = 0; i < englishText.size(); i++){
@@ -123,13 +118,11 @@ QString MorseCodeModel::translateEnglishTextToMorseText(const QString& englishTe
         }
     }
 
-    std::cout << "translating English To Morse End" << std::endl;
     return convertMorseTextVectorToString(morseTextVector);
 }
 
 QString MorseCodeModel::translateMorseCharToEnglishChar(const QString& morseChar){
     vector<Morse> morseCharVector;
-    // std::cout << "this is the morse char: " << morseChar.toStdString() << std::endl;
     this->fillMorseCharVector(morseChar, morseCharVector);
 
     if(!this->validMorseCharVector(morseCharVector)){
@@ -140,7 +133,6 @@ QString MorseCodeModel::translateMorseCharToEnglishChar(const QString& morseChar
 }
 
 QString MorseCodeModel::convertMorseTextVectorToString(const vector<Morse>& morseTextVector){
-    // std::cout << "convert Morse Text To String Start. Size of vector: " << morseTextVector.size() << std::endl;
     QString morseString;
 
     for(int i = 0; i < morseTextVector.size(); i++){
@@ -158,7 +150,6 @@ QString MorseCodeModel::convertMorseTextVectorToString(const vector<Morse>& mors
         }
     }
 
-    // std::cout << "convert Morse Text To String Start: " << morseString.toStdString() << std::endl;
     return morseString;
 }
 
@@ -174,13 +165,6 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
     }
 
     for(int i = 0; i < morseChar.size(); i++){
-        // if(morseChar[i] == this->morseSpace){
-        //     break;
-        // }
-        // else if(morseChar[i] == this->morsePeriod){
-        //     break;
-        // }
-        // else
         if(morseChar[i] == this->morseDash){
             morseVector.push_back(dash);
         }
@@ -188,22 +172,6 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
             morseVector.push_back(dot);
         }
     }
-
-    // TODO TESTING STUFF (DELETE LATER)
-    // QString charTest;
-    // for(Morse morse : morseVector){
-    //     if(morse == dash){
-    //         charTest = charTest + this->morseDash;
-    //     }
-    //     else if(morse == dot){
-    //         charTest = charTest + this->morseDot;
-    //     }
-    //     else{
-    //         charTest = charTest + "WRONG";
-    //     }
-    // }
-    // std::cout << "this is the morse char vector: " << charTest.toStdString() << std::endl;
-
 }
 
 void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vector<Morse>& morseVector){
@@ -224,7 +192,6 @@ void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vect
 }
 
 void MorseCodeModel::fillMorseTextVectorFromEnglish(const QString& englishText, vector<Morse>& morseVector){
-    std::cout << "Starting Fill Morse Text Vector From English" << std::endl;
     for(int i = 0; i < englishText.size(); i++){
         if(this->validEnglishText(englishText[i])){
             for(Morse morse : this->englishToMorseMap.at(englishText[i])){
@@ -232,7 +199,6 @@ void MorseCodeModel::fillMorseTextVectorFromEnglish(const QString& englishText, 
             }
         }
     }
-    std::cout << "Ending Fill Morse Text Vector From English" << std::endl;
 }
 
 void MorseCodeModel::buildMaps(){
@@ -394,15 +360,13 @@ void MorseCodeModel::buildMaps(){
 }
 
 
-// ---------- Translator Slots ----------
 
+// ---------- SLOTS ----------
 void MorseCodeModel::translatorTranslateMorseChar(const QString& morseChar){
     emit displayTranslation(translateMorseCharToEnglishChar(morseChar));
 }
 
 void MorseCodeModel::translatorTranslateEnglish(const QString& english){
-    // std::cout << "start of translatorTrnslateEnglish" << std::endl;
-
     emit displayTranslation(this->translateEnglishTextToMorseText(english));
 }
 
@@ -415,8 +379,6 @@ void MorseCodeModel::translatorIsValidMorseCharInput(const QString& morseChar){
 }
 
 void MorseCodeModel::translatorMorseCharInputMatchesEnglish(const QString& morseChar, const QString& englishChar){
-    std::cout << "Morse Char: " << morseChar.toStdString() << std::endl;
-    std::cout << "English Char: " << englishChar.toStdString() << std::endl;
     emit inputsMatchCorrectTranslation(this->translateMorseCharToEnglishChar(morseChar) == englishChar);
 }
 
