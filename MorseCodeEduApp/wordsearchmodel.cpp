@@ -183,12 +183,12 @@ void WordSearchModel::mouseReleaseLogic(){
     qDebug() << "Word: " << selectedWord;
     if(wordList.contains(selectedWord)){
         foundWords.insert(selectedWord);
-        emit highlightCorrectWord(currentSelectedCells, selectedWord);
+        emit highlightCorrectWord(currentSelectedCells);
         emit crossOutWordList(selectedWord, isMorseMode);
 
         if(foundWords.size() == wordList.size()){
             createWordSearch(); // Used to update isRunning, shouldn't run anything besides modify UI.
-            emit userHasWon();
+            emit userHasWon(selectedWord);
         }
     }
     else {

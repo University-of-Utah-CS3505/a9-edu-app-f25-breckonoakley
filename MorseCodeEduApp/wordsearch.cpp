@@ -4,6 +4,7 @@
 #include <QDebug>
 #include <QLabel>
 #include <QTimer>
+#include <QMovie>
 
 WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
@@ -25,7 +26,18 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     ui->startButton->setProperty("class", "generalButton");
     ui->startButton->setStyleSheet(sharedCss);
 
+    ui->showTableButton->setProperty("class", "generalButton");
+    ui->showTableButton->setStyleSheet(sharedCss);
+
+    ui->winLabel->setProperty("class", "LabelInstruction");
+    ui->winLabel->setStyleSheet(sharedCss);
+
+    // QFont winFont = ui->winLabel->font();
+    // winFont.setPointSize(32);
+    // ui->winLabel->setFont(winFont);
+
     ui->tableWidget->hide();
+    ui->winWidget->hide();
 
     ui->normalMode->click();
 
@@ -68,6 +80,14 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
             , &WordSearch::soundButtonClicked
             , wordModel
             , &WordSearchModel::readSoundButton);
+
+    connect(ui->showTableButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+                ui->winWidget->hide();
+                ui->tableWidget->show();
+            });
 
     connect(wordModel
             , &WordSearchModel::closeGame
@@ -122,12 +142,9 @@ void WordSearch::closeGame(){
     ui->comboBox->setEnabled(true);
     ui->difficultyWidget->show();
 
-    QLabel *winText = this->findChild<QLabel*>("win");
-    if(winText){
-        ui->horizontalLayout->removeWidget(winText);
-        winText->deleteLater();
-    }
+    ui->winWidget->hide();
 
+    // Clear the word list
     QLayoutItem *item;
     while((item = ui->gridLayout->takeAt(0)) != 0){
         delete item->widget();
@@ -147,12 +164,7 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
         return;
     }
 
-    // Only remove the win message when user starts a new game
-    QLabel *winText = this->findChild<QLabel*>("win");
-    if(winText){
-        ui->horizontalLayout->removeWidget(winText);
-        winText->deleteLater();
-    }
+    ui->winWidget->hide();
 
     ui->startButton->setText("Stop");
     ui->comboBox->setEnabled(false);
@@ -246,7 +258,7 @@ void WordSearch::unhighlightCells(QVector<QPoint> cells){
     }
 }
 
-void WordSearch::highlightCorrectWord(QVector<QPoint> cells, QString word){
+void WordSearch::highlightCorrectWord(QVector<QPoint> cells){
     int delay = 0;
     for(auto point : cells){
         int row = point.x();
@@ -298,10 +310,15 @@ bool WordSearch::eventFilter(QObject *object, QEvent *event){
     return false;
 }
 
-void WordSearch::displayWinScreen(){
-    QLabel *winText = new QLabel("You Win");
-    winText->setObjectName("win");
-    ui->horizontalLayout->addWidget(winText);
+void WordSearch::displayWinScreen(QString word){
+    QTimer::singleShot(50 * (word.size() + 2), this, [this](){
+        ui->tableWidget->hide();
+        ui->winWidget->show();
+    });
+    QMovie* movie = new QMovie(":/imageFiles/fireworks.gif");
+    ui->firework1->setMovie(movie);
+    ui->firework2->setMovie(movie);
+    movie->start();
 }
 
 void WordSearch::shakeCells(QVector<QPoint> cells){

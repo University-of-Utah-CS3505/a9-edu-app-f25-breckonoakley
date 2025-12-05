@@ -32,12 +32,12 @@ signals:
 
 public slots:
     void closeGame();
-    void displayWinScreen();
+    void displayWinScreen(QString word);
     void unhighlightCells(QVector<QPoint> cells);
     void highlightSingleCell(int row, int col);
     void displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning);
     void displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);
-    void highlightCorrectWord(QVector<QPoint> cells, QString word);
+    void highlightCorrectWord(QVector<QPoint> cells);
     void crossOutWordList(QString word, bool isMorseMode);
     void shakeCells(QVector<QPoint> cells);
 };

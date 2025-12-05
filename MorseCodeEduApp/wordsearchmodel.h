@@ -47,13 +47,13 @@ private:
     DIRECTIONENUM::Direction determineUserDirection(int dx, int dy);
 
 signals:
-    void userHasWon();
+    void userHasWon(QString word);
     void closeGame();
     void highlightCell(int row, int col);
     void unhighlightCells(QVector<QPoint> cells);
     void selectedCells(QVector<QPoint> cells);
     void incorrectWord(QVector<QPoint> cells);
-    void highlightCorrectWord(QVector<QPoint> cells, QString word);
+    void highlightCorrectWord(QVector<QPoint> cells);
     void crossOutWordList(QString word, bool isMorseMode);
     void currentLetterGrid(QVector<QVector<QString>> letterGrid, bool isRunning);
     void currentWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);

@@ -39,6 +39,7 @@
         <file>xray.png</file>
         <file>yarn.png</file>
         <file>zebra.png</file>
+        <file>fireworks.gif</file>
     </qresource>
     <qresource prefix="/textFiles">
         <file>HardWords.txt</file>
