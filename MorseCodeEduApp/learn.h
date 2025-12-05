@@ -32,6 +32,11 @@ class Learn : public QWidget
     Q_OBJECT
 
 public:
+    ///
+    /// \brief Learn Constructs the learn UI and a LearnModel to support it
+    /// \param model Reference to MorseCodeModel
+    /// \param parent Parent widget
+    ///
     explicit Learn(MorseCodeModel& model, QWidget *parent = nullptr);
     ~Learn();
 

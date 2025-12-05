@@ -1,7 +1,16 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Jacob Wixom
+*/
 #include "learnmodel.h"
 #include <random>
 #include <QFile>
-#include <iostream>
 
 LearnModel::LearnModel(const MorseCodeModel& source, QObject* parent)
     : MorseCodeModel(parent)
@@ -42,7 +51,6 @@ void LearnModel::setAllModesFalse(){
 }
 
 void LearnModel::fillVectorFromTextFile(const QString& filePath, QVector<QString>& vector){
-    std::cout << "Fill Vector Reached" << std::endl;
     if(vector.size() > 0){
         vector.clear();
     }
@@ -61,9 +69,7 @@ void LearnModel::fillVectorFromTextFile(const QString& filePath, QVector<QString
             vector.append(line);
         }
     }
-    std::cout << "Fill Vector Size: " << vector.size() << std::endl;
 }
-
 
 
 
@@ -88,6 +94,7 @@ void LearnModel::sentencePracticeButtonPressed(){
     this->onSentenceCorrectInput();
 }
 
+
 // ---------- Character Selection Page ----------
 void LearnModel::charactersSelected(const QSet<QChar>& characters){
     this->setAllModesFalse();
@@ -95,6 +102,7 @@ void LearnModel::charactersSelected(const QSet<QChar>& characters){
 
     this->charactersToLearn = characters.values();
 
+    // This will sort the vector of characters. Letters first, numbers last
     std::sort(this->charactersToLearn.begin(), this->charactersToLearn.end(), [](QChar a, QChar b) {
 
         bool aIsNumber = a.isDigit();
@@ -110,6 +118,7 @@ void LearnModel::charactersSelected(const QSet<QChar>& characters){
     this->onCharacterCorrectInput();
 }
 
+
 // ---------- Words Difficulty Selection Page ----------
 void LearnModel::easyWordButtonPressedSlot(){
     this->setAllModesFalse();
@@ -120,6 +129,7 @@ void LearnModel::easyWordButtonPressedSlot(){
 
     this->onWordCorrectInput();
 }
+
 void LearnModel::mediumWordButtonPressedSlot(){
     this->setAllModesFalse();
     this->wordPracticeMode = true;
@@ -129,6 +139,7 @@ void LearnModel::mediumWordButtonPressedSlot(){
 
     this->onWordCorrectInput();
 }
+
 void LearnModel::hardWordButtonPressedSlot(){
     this->setAllModesFalse();
     this->wordPracticeMode = true;
@@ -138,6 +149,7 @@ void LearnModel::hardWordButtonPressedSlot(){
 
     this->onWordCorrectInput();
 }
+
 
 // ---------- Character Practice Page ----------
 void LearnModel::onCharacterCorrectInput(){
