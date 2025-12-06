@@ -12,6 +12,9 @@ Listen::Listen(MorseCodeModel& model, QWidget *parent)
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
 
+    ui->soundButton->setIcon(QIcon(":imageFiles/SoundIcon.png"));
+    ui->soundButton->setIconSize(QSize(64,64));
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
