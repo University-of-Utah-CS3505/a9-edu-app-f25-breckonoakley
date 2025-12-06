@@ -31,9 +31,10 @@ signals:
 
 public slots:
     void toggleStartStop(bool isRunning);
-    void spawnImageInScene(const QString& imageName);
+    void spawnImageInScene(QString& imageName);
     void clearSceneContents();
-    void handleTwoSpacesPressed();
+    void handleThreeSpacesPressed();
+    void removeItemFromScene(QGraphicsPixmapItem*);
 };
 
 #endif // EYESPY_H

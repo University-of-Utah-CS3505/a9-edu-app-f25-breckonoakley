@@ -54,9 +54,21 @@ void EyeSpyModel::addImagesContinuously(){
 }
 
 
-void EyeSpyModel::addImageItemToMap(const QString& name, QGraphicsPixmapItem* item){
+void EyeSpyModel::addImageItemToMap(QString& name, QGraphicsPixmapItem* item){
+    name = name.toUpper();
     englishToImage[name].enqueue(item);
 }
 
 
+void EyeSpyModel::handlePeriodEntered(QString word){
+    qDebug()<< word;
+    word = word.trimmed();
+    if (englishToImage.contains(word)){
+        emit removeItem(englishToImage[word].dequeue());
+    }
+    else{
+        mistakes++;
+    }
 
+
+}

@@ -19,7 +19,8 @@ public:
     explicit EyeSpyModel(MorseCodeModel& model, QObject *parent = nullptr);
     QMap<QString, QPixmap> images;
     QMap<QString, QPixmap> getImages();
-    void addImageItemToMap(const QString&, QGraphicsPixmapItem*);
+    void addImageItemToMap(QString&, QGraphicsPixmapItem*);
+    void handlePeriodEntered(QString);
 private:
     MorseCodeModel& morseModel;
     bool isRunning;
@@ -32,8 +33,9 @@ private:
 signals:
     void addImage(const QPixmap& image);
     void toggleGameStartButton(bool isRunning);
-    void spawnImage(const QString& imageName);
+    void spawnImage(QString& imageName);
     void clearScene();
+    void removeItem(QGraphicsPixmapItem*);
 
 public slots:
     void startGame();

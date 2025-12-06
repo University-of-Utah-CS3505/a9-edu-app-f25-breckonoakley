@@ -45,7 +45,12 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     connect(ui->translationTextEditor
             , &MorsePlainTextEdit::twoSpacesPressed
             , this
-            , &EyeSpy::handleTwoSpacesPressed);
+            , &EyeSpy::handleThreeSpacesPressed);
+
+    connect(eyeSpyModel
+            ,&EyeSpyModel::removeItem
+            , this
+            , &EyeSpy::removeItemFromScene);
 
 }
 
@@ -65,7 +70,7 @@ void EyeSpy::toggleStartStop(bool isRunning){
     }
 }
 
-void EyeSpy::spawnImageInScene(const QString& name)
+void EyeSpy::spawnImageInScene(QString& name)
 {
     const QPixmap& image = eyeSpyModel->getImages().value(name);
     QGraphicsPixmapItem* item = new QGraphicsPixmapItem(image);
@@ -90,6 +95,12 @@ void EyeSpy::clearSceneContents(){
     scene->clear();
 }
 
-void EyeSpy::handleTwoSpacesPressed(){
-    qDebug() << "two spaces";
+void EyeSpy::handleThreeSpacesPressed(){
+    eyeSpyModel->handlePeriodEntered(ui->translationTextEditor->toPlainText());
+    ui->translationTextEditor->setPlainText("");
 }
+
+void EyeSpy::removeItemFromScene(QGraphicsPixmapItem* item){
+    scene->removeItem(item);
+}
+
