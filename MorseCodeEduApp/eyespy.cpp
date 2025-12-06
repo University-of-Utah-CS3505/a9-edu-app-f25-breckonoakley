@@ -17,6 +17,24 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
+    QString baseGameButtonStyle = R"(
+    QPushButton {
+        border: 2px solid #5a4a3a;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b241c;
+    }
+    )";
+
+    QString pastelGreen =
+        "QPushButton { background: #c8f7c5; }"
+        "QPushButton:hover { background: #d8f9d6; }"
+        "QPushButton:pressed { background: #b3e2b0; }";
+
+    ui->startButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
@@ -47,10 +65,26 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
             , this
             , &EyeSpy::handleThreeSpacesPressed);
 
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::englishSpacePressed
+            , this
+            , &EyeSpy::handleThreeSpacesPressed);
+
     connect(eyeSpyModel
             ,&EyeSpyModel::removeItem
             , this
             , &EyeSpy::removeItemFromScene);
+
+    connect(ui->modeSelectionBox,
+            QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this,
+            [this](int index)
+            {
+                bool english = (index == 1);
+
+                ui->translationTextEditor->setMode(english);
+                eyeSpyModel->setMorseMode(!english);
+            });
 
 }
 
@@ -96,6 +130,7 @@ void EyeSpy::clearSceneContents(){
 }
 
 void EyeSpy::handleThreeSpacesPressed(){
+    qDebug() << "three spaces pressed";
     eyeSpyModel->handlePeriodEntered(ui->translationTextEditor->toPlainText());
     ui->translationTextEditor->setPlainText("");
 }

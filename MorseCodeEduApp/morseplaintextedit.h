@@ -24,6 +24,7 @@ signals:
     void deletePressedEnglish(const QString& text);
     void deletePressedMorse(const QString& text);
 
+    void englishSpacePressed();
     void spacePressedEnglish(const QString& text);
     void spacePressedMorse(const QString& text);
 

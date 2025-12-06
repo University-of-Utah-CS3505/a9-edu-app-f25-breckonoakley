@@ -61,6 +61,7 @@ void EyeSpyModel::addImageItemToMap(QString& name, QGraphicsPixmapItem* item){
 
 void EyeSpyModel::handlePeriodEntered(QString word)
 {
+    qDebug() << "period entered";
     word = word.trimmed();
 
     QString translatedWord = word;
@@ -89,4 +90,9 @@ void EyeSpyModel::handlePeriodEntered(QString word)
     {
         mistakes++;
     }
+}
+
+void EyeSpyModel::setMorseMode(bool morse)
+{
+    isMorseMode = morse;
 }
