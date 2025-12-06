@@ -70,10 +70,20 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
-    connect(ui->homeButton
-            , &QPushButton::clicked
-            , this
-            , [this](){emit homeButtonPressed();});
+    connect(ui->homeButton,
+            &QPushButton::clicked,
+            this,
+            [this]() {
+
+                // Clear input field
+                ui->translationTextEditor->clear();
+
+                // Clear output label
+                ui->translatedTextLabel->clear();
+
+                // Emit signal to MainWindow
+                emit homeButtonPressed();
+            });
 
     connect(ui->switchTranslationsButton
             , &QPushButton::clicked
@@ -188,9 +198,6 @@ void Translator::switchTextEditorLabel()
 
     emit textEditorLabelChanged(inEnglishTypingMode);
 }
-
-
-
 
 void Translator::onDeletePressedEnglish(const QString& text){
     if(!this->inEnglishTypingMode){
