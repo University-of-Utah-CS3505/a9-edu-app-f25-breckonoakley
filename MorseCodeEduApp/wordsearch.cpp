@@ -1,3 +1,13 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Quang Nguyen
+*/
 #include "wordsearch.h"
 #include "ui_wordsearch.h"
 #include "styleloader.h"
@@ -10,7 +20,6 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::WordSearch)
 {
-
 
     ui->setupUi(this);
     wordModel = new WordSearchModel(this);
@@ -32,19 +41,13 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     ui->winLabel->setProperty("class", "LabelInstruction");
     ui->winLabel->setStyleSheet(sharedCss);
 
-    // QFont winFont = ui->winLabel->font();
-    // winFont.setPointSize(32);
-    // ui->winLabel->setFont(winFont);
-
     ui->tableWidget->hide();
     ui->winWidget->hide();
-
-    ui->normalMode->click();
 
     connect(ui->homeButton
             , &QPushButton::clicked
             , wordModel
-            , &WordSearchModel::homeButtonLogic);
+            , &WordSearchModel::resetModel);
 
     connect(ui->startButton
             , &QPushButton::clicked
@@ -54,12 +57,14 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     connect(ui->comboBox
             , &QComboBox::currentTextChanged
             , wordModel
-            , &WordSearchModel::changeSearchType);
+            , &WordSearchModel::changeGameMode);
 
     connect(ui->normalMode
             , &QRadioButton::clicked
             , wordModel
             , &WordSearchModel::setNormalMode);
+
+    ui->normalMode->click(); // Defaults the user to be in normalMode
 
     connect(ui->hardMode
             , &QRadioButton::clicked
@@ -84,7 +89,7 @@ WordSearch::WordSearch(MorseCodeModel &model, QWidget *parent)
     connect(ui->showTableButton
             , &QPushButton::clicked
             , this
-            , [this]() {
+            , [this](){
                 ui->winWidget->hide();
                 ui->tableWidget->show();
             });
@@ -153,7 +158,7 @@ void WordSearch::closeGame(){
     emit homeButtonPressed();
 }
 
-void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning) {
+void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool isRunning){
     if(!isRunning){
         ui->startButton->setText("Start");
         ui->comboBox->setEnabled(true);
@@ -165,7 +170,6 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
     }
 
     ui->winWidget->hide();
-
     ui->startButton->setText("Stop");
     ui->comboBox->setEnabled(false);
     ui->difficultyWidget->hide();
@@ -195,7 +199,7 @@ void WordSearch::displayWordSearch(QVector<QVector<QString>> letterGrid, bool is
     }
 }
 
-void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning) {
+void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning){
     if(!isRunning){
         for(const QString &word : wordList){
             QPushButton *wordButton = ui->scrollWidget->findChild<QPushButton*>(word);
@@ -235,7 +239,7 @@ void WordSearch::displayWordList(QSet<QString> wordList, bool isMorseMode, bool 
                     });
         }
         col++;
-        if (col >= 5) {
+        if (col >= 5){
             col = 0;
             row++;
         }
@@ -315,6 +319,7 @@ void WordSearch::displayWinScreen(QString word){
         ui->tableWidget->hide();
         ui->winWidget->show();
     });
+
     QMovie* movie = new QMovie(":/imageFiles/fireworks.gif");
     ui->firework1->setMovie(movie);
     ui->firework2->setMovie(movie);
@@ -323,7 +328,7 @@ void WordSearch::displayWinScreen(QString word){
 
 void WordSearch::shakeCells(QVector<QPoint> cells){
     int totalShakes = 4;
-    for (auto point : cells) {
+    for (auto point : cells){
         int row = point.x();
         int col = point.y();
         QTableWidgetItem* cell = ui->tableWidget->item(row, col);
@@ -333,9 +338,9 @@ void WordSearch::shakeCells(QVector<QPoint> cells){
         }
 
         int delayBetweenShakes = 100;
-        for (int i = 0; i < totalShakes; i++) {
+        for (int i = 0; i < totalShakes; i++){
             int currentShakeDelay = i * delayBetweenShakes;
-            QTimer::singleShot(currentShakeDelay, this, [cell, i]() {
+            QTimer::singleShot(currentShakeDelay, this, [cell, i](){
                 if(i % 2 == 0){
                     QString rightIndentedText = "      " + cell->data(Qt::UserRole + 1).toString();
                     cell->setText(rightIndentedText);
@@ -346,7 +351,8 @@ void WordSearch::shakeCells(QVector<QPoint> cells){
                 }
             });
         }
-        QTimer::singleShot(totalShakes * delayBetweenShakes, this, [cell]() {
+
+        QTimer::singleShot(totalShakes * delayBetweenShakes, this, [cell](){
             cell->setText(cell->data(Qt::UserRole + 1).toString());
         });
     }
