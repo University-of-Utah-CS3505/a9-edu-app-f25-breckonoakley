@@ -13,14 +13,14 @@ void MorsePlainTextEdit::setMode(bool englishMode)
 
 void MorsePlainTextEdit::updateDot(QChar dot)
 {
-    dotChar = dot.toUpper();
-    qDebug() << "dotChar updated to" << dotChar;
+    dotKey = dot;  // key the user presses
+    qDebug() << "dotKey updated to" << dotKey;
 }
 
 void MorsePlainTextEdit::updateDash(QChar dash)
 {
-    dashChar = dash.toUpper();
-    qDebug() << "dashChar updated to" << dashChar;
+    dashKey = dash;
+    qDebug() << "dashKey updated to" << dashKey;
 }
 
 
@@ -30,8 +30,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
         return;
     }
     if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete){
-
-        qDebug() << "english mode =" << inEnglishMode;
 
         // handle delete of English Char
         if (inEnglishMode){
@@ -112,28 +110,37 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             }
         }
 
-        // Handle Character
-        if (c.isLetter() || c == dotChar || c == dashChar)
+        // Handle Char
+        if (inEnglishMode)
         {
-            QString upperChar = QString(c).toUpper();
-
-            insertPlainText(upperChar);  // Inserts A–Z, ".", "-"
-
-            if (inEnglishMode)
+            // English: letters only, normalize to uppercase
+            if (c.isLetter())
             {
-                // Send ONLY the typed English char (already uppercase)
-                emit letterKeyPressedEnglish(upperChar);
+                QString upper = QString(c).toUpper();
+                insertPlainText(upper);
+                emit letterKeyPressedEnglish(upper);
             }
-            else
-            {
-                // Send ONLY the typed Morse character ('.' or '-')
-                // emit letterKeyPressedMorse(upperChar);
-            }
-
             return;
         }
-        // ignore everything else
-        return;
+        else
+        {
+            // Morse mode
+            if (c == dotKey)
+            {
+                insertPlainText(QString(dotSymbol));
+                emit letterKeyPressedMorse(QString(dotSymbol));
+                return;
+            }
+            if (c == dashKey)
+            {
+                insertPlainText(QString(dashSymbol));
+                emit letterKeyPressedMorse(QString(dashSymbol));
+                return;
+            }
+
+            // reject everything else
+            return;
+        }
     }
 
     // Non-text navigation keys

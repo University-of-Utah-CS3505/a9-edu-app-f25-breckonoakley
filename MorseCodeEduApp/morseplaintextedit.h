@@ -19,8 +19,13 @@ private:
 
     MorseCodeModel* model = nullptr;
 
-    QChar dotChar = '.';
-    QChar dashChar = '-';
+    // Keys the user presses
+    QChar dotKey = '.';
+    QChar dashKey = '-';
+
+    // The actual Morse symbols printed
+    const QChar dotSymbol = '.';
+    const QChar dashSymbol = '-';
 
 
 protected:
