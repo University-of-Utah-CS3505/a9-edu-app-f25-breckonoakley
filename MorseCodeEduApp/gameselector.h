@@ -22,7 +22,7 @@ signals:
     void homeButtonPressed();
     void wordSearchClicked();
     void eyeSpyClicked();
-    void timeTrialClicked();
+    void simulatorClicked();
     void listenClicked();
 };
 

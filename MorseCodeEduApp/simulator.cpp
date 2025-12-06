@@ -1,9 +1,9 @@
-#include "timetrial.h"
-#include "ui_timetrial.h"
+#include "simulator.h"
+#include "ui_simulator.h"
 
-TimeTrial::TimeTrial(MorseCodeModel& model, QWidget *parent)
+Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::TimeTrial)
+    , ui(new Ui::Simulator)
     , model(model)
 {
     ui->setupUi(this);
@@ -17,7 +17,7 @@ TimeTrial::TimeTrial(MorseCodeModel& model, QWidget *parent)
             , [this](){emit homeButtonPressed();});
 }
 
-TimeTrial::~TimeTrial()
+Simulator::~Simulator()
 {
     delete ui;
 }

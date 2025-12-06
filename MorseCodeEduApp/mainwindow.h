@@ -8,7 +8,7 @@
 #include "wordsearch.h"
 #include "eyespy.h"
 #include "listen.h"
-#include "timetrial.h"
+#include "simulator.h"
 #include "settingswindow.h"
 
 #include <QMainWindow>
@@ -33,7 +33,7 @@ public:
     WordSearch wordSearchWindow;
     EyeSpy eyeSpyWindow;
     Listen listenWindow;
-    TimeTrial timeTrialWindow;
+    Simulator simulatorWindow;
     settingsWindow settingsWindow;
 
 private:

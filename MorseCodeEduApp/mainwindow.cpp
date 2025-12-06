@@ -10,7 +10,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     , learnWindow(model)
     , eyeSpyWindow(model)
     , listenWindow(model)
-    , timeTrialWindow(model)
+    , simulatorWindow(model)
     , homepageWindow(model)
     , settingsWindow(model)
 {
@@ -22,7 +22,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     ui->stackedWidget->addWidget(&wordSearchWindow);
     ui->stackedWidget->addWidget(&eyeSpyWindow);
     ui->stackedWidget->addWidget(&listenWindow);
-    ui->stackedWidget->addWidget(&timeTrialWindow);
+    ui->stackedWidget->addWidget(&simulatorWindow);
 
     ui->stackedWidget->setCurrentWidget(&homepageWindow);
 
@@ -73,9 +73,9 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     });
 
     connect(&gameSelectorWindow
-            , &GameSelector::timeTrialClicked
+            , &GameSelector::simulatorClicked
             , this
-            , [this](){ui->stackedWidget->setCurrentWidget(&timeTrialWindow);});
+            , [this](){ui->stackedWidget->setCurrentWidget(&simulatorWindow);});
 
     connect(&learnWindow
             , &Learn::homeButtonPressed
@@ -113,8 +113,8 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);
     });
 
-    connect(&timeTrialWindow
-            , &TimeTrial::homeButtonPressed
+    connect(&simulatorWindow
+            , &Simulator::homeButtonPressed
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
 
