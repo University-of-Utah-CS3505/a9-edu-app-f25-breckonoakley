@@ -52,7 +52,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         listenmodel.h listenmodel.cpp
         playsound.h playsound.cpp
         settingswindow.h settingswindow.cpp settingswindow.ui
-        timetrial.h timetrial.cpp timetrial.ui
+        simulator.h simulator.cpp simulator.ui
         styleloader.h styleloader.cpp
     )
 # Define target properties for Android with Qt 6 as:

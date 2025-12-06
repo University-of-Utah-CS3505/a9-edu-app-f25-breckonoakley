@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>TimeTrial</class>
- <widget class="QDialog" name="TimeTrial">
+ <class>Simulator</class>
+ <widget class="QDialog" name="Simulator">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -54,6 +54,19 @@
      <height>175</height>
     </rect>
    </property>
+   <widget class="QPlainTextEdit" name="wholeText">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>401</width>
+      <height>171</height>
+     </rect>
+    </property>
+    <property name="plainText">
+     <string>More type here</string>
+    </property>
+   </widget>
   </widget>
   <widget class="QWidget" name="widget_3" native="true">
    <property name="geometry">
@@ -64,6 +77,19 @@
      <height>70</height>
     </rect>
    </property>
+   <widget class="QPlainTextEdit" name="letterEntry">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>401</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="plainText">
+     <string>Type here</string>
+    </property>
+   </widget>
   </widget>
  </widget>
  <resources/>

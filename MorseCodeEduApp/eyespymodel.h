@@ -39,6 +39,7 @@ signals:
 public slots:
     void startGame();
     void addImagesContinuously();
+    void setMorseMode(bool);
 
 };
 

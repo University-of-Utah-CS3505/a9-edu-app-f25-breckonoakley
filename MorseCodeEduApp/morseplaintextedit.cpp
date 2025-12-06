@@ -71,6 +71,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             // Handle english space
             if (inEnglishMode){
                 insertPlainText(" ");
+                emit englishSpacePressed();
                 emit letterKeyPressedEnglish(this->toPlainText());
                 return;
             }

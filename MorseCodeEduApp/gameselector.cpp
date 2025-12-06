@@ -131,7 +131,7 @@ GameSelector::GameSelector(QWidget *parent)
     connect(ui->timeTrialButton
             , &QPushButton::clicked
             , this
-            , &GameSelector::timeTrialClicked);
+            , &GameSelector::simulatorClicked);
 }
 
 GameSelector::~GameSelector()
