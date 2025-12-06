@@ -19,6 +19,15 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
+    QString baseLabelStyle =
+        "QLabel {"
+        "   padding:6px 14px;"
+        "   border-radius:8px;"
+        "   color:#333;"
+        "   font-size:18px;"
+        "   font-weight:bold;"
+        "}";
+
     QString baseGameButtonStyle = R"(
     QPushButton {
         border: 2px solid #5a4a3a;
@@ -86,6 +95,11 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
         "    background: rgba(255, 255, 255, 0.75);"
         "}"
         );
+
+    ui->timer->setStyleSheet(baseLabelStyle + "QLabel { background: #b3d1ff; }");
+    ui->scoreCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #c8f7c5; }");
+    ui->mistakesCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #ffb3b3; }");
+
 
     ui->translationTextEditor->setPlaceholderText("Type here...");
 
