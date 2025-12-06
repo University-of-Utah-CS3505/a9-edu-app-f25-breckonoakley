@@ -3,6 +3,7 @@
 
 #include <QPlainTextEdit>
 #include <QKeyEvent>
+#include "morsecodemodel.h"
 
 class MorsePlainTextEdit : public QPlainTextEdit
 {
@@ -10,9 +11,17 @@ class MorsePlainTextEdit : public QPlainTextEdit
 public:
     explicit MorsePlainTextEdit(QWidget *parent = nullptr);
     void setMode(bool englishMode);
+    void updateDot(QChar dot);
+    void updateDash(QChar dash);
 
 private:
     bool inEnglishMode;
+
+    MorseCodeModel* model = nullptr;
+
+    QChar dotChar = '.';
+    QChar dashChar = '-';
+
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

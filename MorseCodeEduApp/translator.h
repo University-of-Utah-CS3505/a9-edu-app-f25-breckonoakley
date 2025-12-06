@@ -41,18 +41,6 @@ signals:
 public slots:
     void switchTextEditorLabel();
 
-    // void translateText();
-    // void getTranslationCharSize();
-    // void appendTranslation(const QString& translatedText);
-    // void deleteInvalidMorseCharacter();
-    // void deletePressedEnglish(const QString& text);
-
-    // // Appending Morse Endings slors
-    // // void endSentence();
-    // // void endWord();
-    // void endLetterMorse();
-
-
     void onDeletePressedEnglish(const QString& text);
     void onDeletePressedMorse(const QString& text);
 
@@ -64,6 +52,9 @@ public slots:
 
     void displayTranslation(const QString& translatedText);
     void onValidMorseCharacter(bool valid);
+
+    void onMorseDotChanged(QChar dot);
+    void onMorseDashChanged(QChar dash);
 };
 
 #endif // TRANSLATOR_H

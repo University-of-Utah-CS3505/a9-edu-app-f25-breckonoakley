@@ -10,6 +10,7 @@
 */
 #include "morsecodemodel.h"
 #include <vector>
+#include <QDebug>
 
 using std::vector;
 using std::make_pair;
@@ -37,12 +38,31 @@ QChar MorseCodeModel::getMorseDash(){
     return this->morseDash;
 }
 
-void MorseCodeModel::setMorseDot(QChar dot){
+void MorseCodeModel::setMorseDot(QChar dot)
+{
+    qDebug() << "MorseCodeModel::setMorseDot CALLED";
+    qDebug() << "  Incoming dot:" << dot;
+
     this->morseDot = dot;
+
+    qDebug() << "  Stored morseDot:" << this->morseDot;
+    qDebug() << "  Emitting morseDotChanged(" << dot << ")";
+
+    emit morseDotChanged(dot);
 }
 
-void MorseCodeModel::setMorseDash(QChar dash){
+
+void MorseCodeModel::setMorseDash(QChar dash)
+{
+    qDebug() << "MorseCodeModel::setMorseDash CALLED";
+    qDebug() << "  Incoming dash:" << dash;
+
     this->morseDash = dash;
+
+    qDebug() << "  Stored morseDash:" << this->morseDash;
+    qDebug() << "  Emitting morseDashChanged(" << dash << ")";
+
+    emit morseDashChanged(dash);
 }
 
 bool MorseCodeModel::validMorseChar(const QString& morseChar){

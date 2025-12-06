@@ -11,6 +11,19 @@ void MorsePlainTextEdit::setMode(bool englishMode)
     qDebug() << "inEnglishTypingMode =" << englishMode;
 }
 
+void MorsePlainTextEdit::updateDot(QChar dot)
+{
+    dotChar = dot.toUpper();
+    qDebug() << "dotChar updated to" << dotChar;
+}
+
+void MorsePlainTextEdit::updateDash(QChar dash)
+{
+    dashChar = dash.toUpper();
+    qDebug() << "dashChar updated to" << dashChar;
+}
+
+
 void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
     if (isReadOnly()) {
         event->ignore();
@@ -100,7 +113,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
         }
 
         // Handle Character
-        if (c.isLetter() || c == '-' || c == '.')
+        if (c.isLetter() || c == dotChar || c == dashChar)
         {
             QString upperChar = QString(c).toUpper();
 
@@ -165,5 +178,3 @@ void MorsePlainTextEdit::mouseDoubleClickEvent(QMouseEvent *event)
     c.clearSelection();
     setTextCursor(c);
 }
-
-
