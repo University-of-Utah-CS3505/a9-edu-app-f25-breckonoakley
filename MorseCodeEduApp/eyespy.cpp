@@ -10,8 +10,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     eyeSpyModel = new EyeSpyModel(model);
     scene = new QGraphicsScene(this);
     ui->imageViewer->setScene(scene);
-    scene->setSceneRect(0, 0, ui->imageViewer->width(), ui->imageViewer->height());
-
+    scene->setSceneRect(0, 0, ui->imageViewer->viewport()->width(), ui->imageViewer->viewport()->height());
 
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
@@ -62,7 +61,7 @@ void EyeSpy::toggleStartStop(bool isRunning){
     }
     else{
         ui->startButton->setText("Start");
-        ui->translationTextEditor->setReadOnly(true);
+        ui->translationTextEditor->setReadOnly(false);
     }
 }
 
