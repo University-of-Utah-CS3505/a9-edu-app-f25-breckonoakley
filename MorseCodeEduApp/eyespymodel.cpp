@@ -1,8 +1,7 @@
 #include "eyespymodel.h"
 
-EyeSpyModel::EyeSpyModel(MorseCodeModel& model, QObject *parent)
-    : QObject{parent}
-    , morseModel(model)
+EyeSpyModel::EyeSpyModel(QObject *parent)
+    : MorseCodeModel{parent}
 {
     isRunning = false;
     isMorseMode = true;
@@ -32,7 +31,7 @@ void EyeSpyModel::startGame(){
         timer = new QTimer(this);
         connect(timer, &QTimer::timeout,
                 this, &EyeSpyModel::addImagesContinuously);
-        timer->start(3000);
+        timer->start(5000);
     }
     else
     {
@@ -60,15 +59,34 @@ void EyeSpyModel::addImageItemToMap(QString& name, QGraphicsPixmapItem* item){
 }
 
 
-void EyeSpyModel::handlePeriodEntered(QString word){
-    qDebug()<< word;
+void EyeSpyModel::handlePeriodEntered(QString word)
+{
     word = word.trimmed();
-    if (englishToImage.contains(word)){
-        emit removeItem(englishToImage[word].dequeue());
+
+    QString translatedWord = word;
+
+    // If in Morse mode, translate Morse to English
+    if (isMorseMode)
+    {
+        translatedWord = translateMorseCharToEnglishChar(word);
+        if (translatedWord.isEmpty())
+        {
+            QStringList morseLetters = word.split(' ', Qt::SkipEmptyParts);
+            translatedWord.clear();
+
+            for (const QString& morseLetter : morseLetters)
+                translatedWord += translateMorseCharToEnglishChar(morseLetter);
+        }
     }
-    else{
+
+    translatedWord = translatedWord.toUpper();
+
+    if (englishToImage.contains(translatedWord))
+    {
+        emit removeItem(englishToImage[translatedWord].dequeue());
+    }
+    else
+    {
         mistakes++;
     }
-
-
 }

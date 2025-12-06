@@ -7,7 +7,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 {
     inEnglishTypingMode = false;
     ui->setupUi(this);
-    eyeSpyModel = new EyeSpyModel(model);
+    eyeSpyModel = new EyeSpyModel();
     scene = new QGraphicsScene(this);
     ui->imageViewer->setScene(scene);
     scene->setSceneRect(0, 0, ui->imageViewer->viewport()->width(), ui->imageViewer->viewport()->height());

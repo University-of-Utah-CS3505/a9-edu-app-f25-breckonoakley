@@ -12,17 +12,16 @@
 #include <QGraphicsPixmapItem>
 #include <QQueue>
 
-class EyeSpyModel : public QObject
+class EyeSpyModel : public MorseCodeModel
 {
     Q_OBJECT
 public:
-    explicit EyeSpyModel(MorseCodeModel& model, QObject *parent = nullptr);
+    explicit EyeSpyModel(QObject *parent = nullptr);
     QMap<QString, QPixmap> images;
     QMap<QString, QPixmap> getImages();
     void addImageItemToMap(QString&, QGraphicsPixmapItem*);
     void handlePeriodEntered(QString);
 private:
-    MorseCodeModel& morseModel;
     bool isRunning;
     bool isMorseMode;
     int mistakes;
