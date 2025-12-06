@@ -6,6 +6,7 @@
 #include <eyespymodel.h>
 #include <QGraphicsScene>
 #include <QGraphicsPixmapItem>
+#include <QTime>
 
 namespace Ui {
 class EyeSpy;
@@ -24,6 +25,9 @@ private:
     EyeSpyModel *eyeSpyModel;
     QGraphicsScene *scene;
     bool inEnglishTypingMode;
+    QTimer* countdownTimer;
+    int remainingSeconds = 60;
+    void gameOver();
 
 signals:
     void homeButtonPressed();
