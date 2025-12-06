@@ -23,7 +23,9 @@ private:
 
 signals:
     void homeButtonPressed();
-    void startButtonPressed();
+    void soundButtonPressed();
+    void checkButtonePressed();
+    void nextButtonPressed();
 };
 
 #endif // LISTEN_H
