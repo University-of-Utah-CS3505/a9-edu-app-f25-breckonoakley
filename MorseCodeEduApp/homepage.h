@@ -27,6 +27,7 @@ signals:
     void learnButtonClicked();
     void translatorButtonClicked();
     void gamesButtonClicked();
+    void openSettingsRequested();
 
 };
 

@@ -12,6 +12,12 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->setupUi(this);
 
+    qDebug() << "Translator model address:" << &model;
+
+    qDebug() << "Translator parent:" << this->parent();
+
+
+
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
     // ---- Morse to English, English to Morse Button ----
@@ -134,10 +140,10 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::onMorseDotChanged);
 
-    connect(&model
-            , &MorseCodeModel::morseDashChanged
-            , this
-            , &Translator::onMorseDashChanged);
+    connect(&model,
+            &MorseCodeModel::morseDashChanged,
+            this,
+            &Translator::onMorseDashChanged);
 }
 
 Translator::~Translator()

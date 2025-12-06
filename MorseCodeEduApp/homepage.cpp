@@ -72,6 +72,5 @@ Homepage::~Homepage()
 }
 
 void Homepage::settingsButtonClicked(){
-    settingsWindow settings(model, this);
-    settings.exec();
+    emit openSettingsRequested();
 }

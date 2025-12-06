@@ -5,7 +5,7 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , model(model)
-    , translatorWindow(model)
+    , translatorWindow(model, this)
     , wordSearchWindow(model)
     , learnWindow(model)
     , eyeSpyWindow(model)
@@ -15,6 +15,10 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
     , settingsWindow(model)
 {
     ui->setupUi(this);
+
+    qDebug() << "MainWindow model address:" << &model;
+
+
     ui->stackedWidget->addWidget(&gameSelectorWindow);
     ui->stackedWidget->addWidget(&homepageWindow);
     ui->stackedWidget->addWidget(&translatorWindow);
@@ -117,6 +121,12 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
             , &Simulator::homeButtonPressed
             , this
             , [this](){ui->stackedWidget->setCurrentWidget(&homepageWindow);});
+
+    connect(&homepageWindow, &Homepage::openSettingsRequested,
+            this, [this]() {
+                settingsWindow.exec();
+            });
+
 
 }
 

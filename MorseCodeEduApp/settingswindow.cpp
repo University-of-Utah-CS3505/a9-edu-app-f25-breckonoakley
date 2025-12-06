@@ -13,6 +13,10 @@ settingsWindow::settingsWindow(MorseCodeModel& model,QWidget *parent)
 {
     ui->setupUi(this);
 
+    qDebug() << "SettingsWindow model address:" << &model;
+
+
+
     this->setModal(true);
 
     this->setWindowTitle("Settings");
