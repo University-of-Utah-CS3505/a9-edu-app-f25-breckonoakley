@@ -5,22 +5,17 @@ MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
 {
 }
 
-void MorsePlainTextEdit::setMode(bool englishMode)
-{
+void MorsePlainTextEdit::setMode(bool englishMode){
     inEnglishMode = englishMode;
-    qDebug() << "inEnglishTypingMode =" << englishMode;
 }
 
-void MorsePlainTextEdit::updateDot(QChar dot)
-{
-    dotKey = dot;  // key the user presses
-    qDebug() << "dotKey updated to" << dotKey;
+void MorsePlainTextEdit::updateDot(QChar dot){
+    dotKey = dot;
 }
 
 void MorsePlainTextEdit::updateDash(QChar dash)
 {
     dashKey = dash;
-    qDebug() << "dashKey updated to" << dashKey;
 }
 
 
@@ -44,7 +39,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
             // 3. Emit the updated text
             emit deletePressedEnglish(updatedText);
-
 
             return;
         }

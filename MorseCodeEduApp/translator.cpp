@@ -196,6 +196,11 @@ void Translator::switchTextEditorLabel()
         ui->translatedLanguageLabel->setText("English");
     }
 
+    // On switch keep cursor at the end on the text edit box
+    QTextCursor c = ui->translationTextEditor->textCursor();
+    c.movePosition(QTextCursor::End);
+    ui->translationTextEditor->setTextCursor(c);
+
     emit textEditorLabelChanged(inEnglishTypingMode);
 }
 

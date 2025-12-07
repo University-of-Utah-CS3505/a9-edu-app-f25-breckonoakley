@@ -40,13 +40,8 @@ QChar MorseCodeModel::getMorseDash(){
 
 void MorseCodeModel::setMorseDot(QChar dot)
 {
-    qDebug() << "MorseCodeModel::setMorseDot CALLED";
-    qDebug() << "  Incoming dot:" << dot;
 
     this->morseDot = dot;
-
-    qDebug() << "  Stored morseDot:" << this->morseDot;
-    qDebug() << "  Emitting morseDotChanged(" << dot << ")";
 
     emit morseDotChanged(dot);
 }
@@ -54,13 +49,8 @@ void MorseCodeModel::setMorseDot(QChar dot)
 
 void MorseCodeModel::setMorseDash(QChar dash)
 {
-    qDebug() << "MorseCodeModel::setMorseDash CALLED";
-    qDebug() << "  Incoming dash:" << dash;
 
     this->morseDash = dash;
-
-    qDebug() << "  Stored morseDash:" << this->morseDash;
-    qDebug() << "  Emitting morseDashChanged(" << dash << ")";
 
     emit morseDashChanged(dash);
 }
@@ -163,10 +153,14 @@ QString MorseCodeModel::convertMorseTextVectorToString(const vector<Morse>& mors
             morseString += this->morseSpace;
         }
         else if(morseTextVector[i] == dot){
-            morseString += this->morseDot;
+            // morseString += this->morseDot;
+            morseString += '.';
+
         }
         else if(morseTextVector[i] == dash){
-            morseString += this->morseDash;
+            // morseString += this->morseDash;
+            morseString += '-';
+
         }
     }
 
@@ -185,10 +179,16 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
     }
 
     for(int i = 0; i < morseChar.size(); i++){
-        if(morseChar[i] == this->morseDash){
+        // if(morseChar[i] == this->morseDash){
+        //     morseVector.push_back(dash);
+        // }
+        // else if(morseChar[i] == this->morseDot){
+        //     morseVector.push_back(dot);
+        // }
+        if(morseChar[i] == "-"){
             morseVector.push_back(dash);
         }
-        else if(morseChar[i] == this->morseDot){
+        else if(morseChar[i] == "."){
             morseVector.push_back(dot);
         }
     }
@@ -199,13 +199,13 @@ void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vect
         if(morseText[i] == ' '){
             morseVector.push_back(space);
         }
-        else if(morseText[i] == '.'){
-            morseVector.push_back(period);
-        }
-        else if(morseText[i] == morseDash){
+        // else if(morseText[i] == '.'){
+        //     morseVector.push_back(period);
+        // }
+        else if(morseText[i] == "-"){
             morseVector.push_back(dash);
         }
-        else if(morseText[i] == morseDot){
+        else if(morseText[i] == "."){
             morseVector.push_back(dot);
         }
     }
