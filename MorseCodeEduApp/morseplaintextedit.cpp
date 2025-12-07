@@ -1,3 +1,13 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Breckon Oakley
+*/
 #include "morseplaintextedit.h"
 
 MorsePlainTextEdit::MorsePlainTextEdit(QWidget *parent)
@@ -13,8 +23,7 @@ void MorsePlainTextEdit::updateDot(QChar dot){
     dotKey = dot;
 }
 
-void MorsePlainTextEdit::updateDash(QChar dash)
-{
+void MorsePlainTextEdit::updateDash(QChar dash){
     dashKey = dash;
 }
 
@@ -28,7 +37,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
         // handle delete of English Char
         if (inEnglishMode){
-
             // 1. Perform the actual deletion
             QPlainTextEdit::keyPressEvent(event);
 
@@ -47,8 +55,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             QString before = this->toPlainText();
             QString deletedText;
 
-            if (!before.isEmpty())
-            {
+            if (!before.isEmpty()){
                 // last character before deletion
                 deletedText = QString(before.back());
             }
@@ -105,28 +112,23 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
         }
 
         // Handle Char
-        if (inEnglishMode)
-        {
+        if (inEnglishMode){
             // English: letters only, normalize to uppercase
-            if (c.isLetter())
-            {
+            if (c.isLetter()){
                 QString upper = QString(c).toUpper();
                 insertPlainText(upper);
                 emit letterKeyPressedEnglish(upper);
             }
             return;
         }
-        else
-        {
+        else{
             // Morse mode
-            if (c == dotKey)
-            {
+            if (c == dotKey){
                 insertPlainText(QString(dotSymbol));
                 emit letterKeyPressedMorse(QString(dotSymbol));
                 return;
             }
-            if (c == dashKey)
-            {
+            if (c == dashKey){
                 insertPlainText(QString(dashSymbol));
                 emit letterKeyPressedMorse(QString(dashSymbol));
                 return;
@@ -146,8 +148,7 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
     setTextCursor(c);
 }
 
-void MorsePlainTextEdit::mousePressEvent(QMouseEvent *event)
-{
+void MorsePlainTextEdit::mousePressEvent(QMouseEvent *event){
     QPlainTextEdit::mousePressEvent(event);
 
     QTextCursor c = textCursor();
@@ -156,8 +157,7 @@ void MorsePlainTextEdit::mousePressEvent(QMouseEvent *event)
     setTextCursor(c);
 }
 
-void MorsePlainTextEdit::mouseMoveEvent(QMouseEvent *event)
-{
+void MorsePlainTextEdit::mouseMoveEvent(QMouseEvent *event){
     // Ignore selecting text
     QPlainTextEdit::mouseMoveEvent(event);
 
@@ -168,8 +168,7 @@ void MorsePlainTextEdit::mouseMoveEvent(QMouseEvent *event)
     setTextCursor(c);
 }
 
-void MorsePlainTextEdit::mouseDoubleClickEvent(QMouseEvent *event)
-{
+void MorsePlainTextEdit::mouseDoubleClickEvent(QMouseEvent *event){
     // Call base class just to maintain normal event flow
     QPlainTextEdit::mouseDoubleClickEvent(event);
 

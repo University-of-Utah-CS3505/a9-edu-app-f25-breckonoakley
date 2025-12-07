@@ -74,20 +74,31 @@ QPushButton.SwitchButton:pressed {
    Header Label Style (Large title labels)
    ========================================================== */
 
-QLabel.LabelHeader {
+/* --- Title Container Box --- */
+QWidget.TitleBox {
+    border: 3px solid #6b5335;
+    border-radius: 18px;
+    padding: 18px 24px;
+    background: #ffffff;
+}
+
+/* --- Main Title (matches your LabelHeader style) --- */
+QLabel.TitleMain {
     font-family: "Georgia";
     font-size: 36px;
     font-weight: bold;
     letter-spacing: 1px;
     color: #3a2816;
-
-    background: rgba(255, 255, 255, 0.35);
-    border: 3px solid #6d543a;
-    border-radius: 12px;
-    padding: 12px 24px;
-
-    /* Center alignment */
     qproperty-alignment: "AlignCenter";
+}
+
+/* --- Subtitle (smaller, complementary style) --- */
+QLabel.TitleSub {
+    font-family: "Georgia";
+    font-size: 16px;
+    color: #3a2816;
+    qproperty-alignment: "AlignCenter";
+    padding-top: 8px;
 }
 
 /* ===========================
