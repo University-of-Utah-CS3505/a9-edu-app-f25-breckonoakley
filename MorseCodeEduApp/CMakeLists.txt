@@ -28,6 +28,7 @@ set(PROJECT_SOURCES
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
     qt_add_executable(MorseCodeEduApp
         MANUAL_FINALIZATION
@@ -54,6 +55,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         settingswindow.h settingswindow.cpp settingswindow.ui
         simulator.h simulator.cpp simulator.ui
         styleloader.h styleloader.cpp
+        simulatormodel.h simulatormodel.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET MorseCodeEduApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -82,6 +84,7 @@ target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 target_link_libraries(MorseCodeEduApp PRIVATE Qt${QT_VERSION_MAJOR}::Multimedia)
+target_link_libraries(MorseCodeEduApp PRIVATE Qt6::Core)
 
 target_include_directories(MorseCodeEduApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}

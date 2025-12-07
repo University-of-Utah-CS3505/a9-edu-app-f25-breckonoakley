@@ -74,7 +74,7 @@ GameSelector::GameSelector(QWidget *parent)
     // Apply individual colors
     ui->wordSearchButton->setStyleSheet(baseGameButtonStyle + pastelRed);
     ui->listenButton->setStyleSheet(baseGameButtonStyle + pastelBlue);
-    ui->timeTrialButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
+    ui->simulatorButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
     ui->eyeSpyButton->setStyleSheet(baseGameButtonStyle + pastelPurple);
 
     // Apply text and icons
@@ -86,9 +86,9 @@ GameSelector::GameSelector(QWidget *parent)
     ui->listenButton->setIcon(QIcon(":/imageFiles/ear.png"));
     ui->listenButton->setIconSize(QSize(30,30));
 
-    ui->timeTrialButton->setText("Time Trial");
-    ui->timeTrialButton->setIcon(QIcon(":/imageFiles/timer.png"));
-    ui->timeTrialButton->setIconSize(QSize(30,30));
+    ui->simulatorButton->setText("Simulator");
+    ui->simulatorButton->setIcon(QIcon(":/imageFiles/timer.png"));
+    ui->simulatorButton->setIconSize(QSize(30,30));
 
     ui->wordSearchButton->setText("Word Search");
     ui->wordSearchButton->setIcon(QIcon(":/imageFiles/search.png"));
@@ -128,7 +128,7 @@ GameSelector::GameSelector(QWidget *parent)
             , this
             , &GameSelector::wordSearchClicked);
 
-    connect(ui->timeTrialButton
+    connect(ui->simulatorButton
             , &QPushButton::clicked
             , this
             , &GameSelector::simulatorClicked);

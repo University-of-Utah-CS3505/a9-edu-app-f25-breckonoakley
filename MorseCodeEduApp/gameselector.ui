@@ -70,7 +70,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QPushButton" name="timeTrialButton">
+       <widget class="QPushButton" name="simulatorButton">
         <property name="minimumSize">
          <size>
           <width>75</width>
@@ -78,7 +78,7 @@
          </size>
         </property>
         <property name="text">
-         <string>Time Trial</string>
+         <string>Simulator</string>
         </property>
        </widget>
       </item>
