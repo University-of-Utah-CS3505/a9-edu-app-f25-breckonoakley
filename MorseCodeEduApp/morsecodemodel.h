@@ -32,6 +32,10 @@ class MorseCodeModel : public QObject
     friend class LearnModel;
 
 public:
+
+    QChar morseDot;
+    QChar morseDash;
+
     ///
     /// \brief MorseCodeModel Constructor for the MorseCodeModel
     /// \param parent Parent QObject
@@ -104,8 +108,6 @@ private:
 protected:
     map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;
     map<vector<MORSEENUM::Morse>, QString> morseToEnglishMap;
-    QChar morseDot;
-    QChar morseDash;
     QChar morseSpace;
     QString morsePeriod;
 
@@ -172,6 +174,9 @@ signals:
     void isValidEnglishInput(bool valid);
     void inputsMatchCorrectTranslation(bool translationsMatch);
     void displayTranslation(QString translatedText);
+    void morseDotChanged(QChar newDot);
+    void morseDashChanged(QChar newDash);
+
 
 
 public slots:

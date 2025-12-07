@@ -1,16 +1,25 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Quang Nguyen
+*/
 #include "wordsearchmodel.h"
 #include <QFile>
 #include <QTimer>
 
 using namespace DIRECTIONENUM;
-using namespace DIFFICULTYENUM;
 
 WordSearchModel::WordSearchModel(QObject *parent)
     : MorseCodeModel(parent)
 {
     isRunning = false;
     isMorseMode = true;
-    difficulty = normal;
+    mouseClicked = false;
     createFileWordList();
 }
 
@@ -27,17 +36,7 @@ void WordSearchModel::createWordSearch(){
     foundWords.clear();
     letterGrid.clear();
     morseGrid.clear();
-
     randomizeWordList();
-
-    switch(difficulty){
-        case(normal):
-            gridSize = 7;
-            break;
-        case(hard):
-            gridSize = 13;
-            break;
-    }
 
     letterGrid.resize(gridSize);
     for(int row = 0; row < gridSize; row++){
@@ -50,7 +49,6 @@ void WordSearchModel::createWordSearch(){
         }
     }
 
-
     fillEmptyCells();
 
     if(isMorseMode){
@@ -61,7 +59,6 @@ void WordSearchModel::createWordSearch(){
             }
             createMorseGrid(rowAsString);
         }
-        // emit currentLetterGrid(letterGrid, isRunning); // REMOVE WHEN FINISHED. I CAN'T READ MORSE
     }
     else{
         emit currentLetterGrid(letterGrid, isRunning);
@@ -71,6 +68,7 @@ void WordSearchModel::createWordSearch(){
 bool WordSearchModel::placeWord(QString word){
     bool successfullyPlaced = false;
     int totalAttempts = 0;
+
     while(!successfullyPlaced){
         if(totalAttempts > 500){
             isRunning = false;
@@ -81,7 +79,8 @@ bool WordSearchModel::placeWord(QString word){
         int randRow = rand() % gridSize;
         int randCol = rand() % gridSize;
         Direction randDir = Direction(rand() % 8 + 1); // +1 is so we don't get none as a direction
-        if (canPlaceWord(word, randRow, randCol, randDir)) {
+
+        if (canPlaceWord(word, randRow, randCol, randDir)){
             for(int i = 0; i < word.length(); i++){
                 QPoint coord = findGridCoordinate(randRow, randCol, i, randDir);
                 int row = coord.x();
@@ -89,6 +88,7 @@ bool WordSearchModel::placeWord(QString word){
 
                 letterGrid[row][col] = QString(word[i]);
             }
+
             successfullyPlaced = true;
             totalAttempts = 0;
         }
@@ -112,7 +112,7 @@ bool WordSearchModel::canPlaceWord(QString word, int randRow, int randCol, Direc
 }
 
 QPoint WordSearchModel::findGridCoordinate(int row, int col, int offset, Direction dir){
-    switch (dir) {
+    switch (dir){
         case horizontalRight:
             col += offset;
             break;
@@ -172,7 +172,6 @@ void WordSearchModel::createMorseGrid(QString rowAsString){
 void WordSearchModel::mouseReleaseLogic(){
     mouseClicked = false;
     emit unhighlightCells(currentSelectedCells);
-    emit selectedCells(currentSelectedCells);
 
     QString selectedWord;
     for(auto point : std::as_const(currentSelectedCells)){
@@ -180,6 +179,7 @@ void WordSearchModel::mouseReleaseLogic(){
         int col = point.y();
         selectedWord += letterGrid[row][col];
     }
+
     qDebug() << "Word: " << selectedWord;
     if(wordList.contains(selectedWord)){
         foundWords.insert(selectedWord);
@@ -212,7 +212,6 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
 
     int dx = col - startCol;
     int dy = row - startRow;
-
     Direction direction = determineUserDirection(dx, dy);
 
     // Allows the UI to "remember" the last valid line the user has drawn if they do an illegal move
@@ -233,7 +232,7 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
         totalLength = abs(dy); // Works for diagonals since absolute value of dx & dy are equal
     }
 
-    for (int i = 1; i <= totalLength; ++i) {
+    for (int i = 1; i <= totalLength; ++i){
         QPoint coord = findGridCoordinate(startRow, startCol, i, direction);
 
         int nextRow = coord.x();
@@ -249,47 +248,48 @@ void WordSearchModel::cellEnteredLogic(int row, int col){
 }
 
 Direction WordSearchModel::determineUserDirection(int dx, int dy){
-    if(dy == 0 && dx != 0) {
-        if(dx > 0) {
+    if(dy == 0 && dx != 0){
+        if(dx > 0){
             return horizontalRight;
         } else {
             return horizontalLeft;
         }
     }
-    else if(dx == 0 && dy != 0) {
-        if(dy > 0) {
+    else if(dx == 0 && dy != 0){
+        if(dy > 0){
             return verticalDown;
         } else {
             return verticalUp;
         }
     }
     // absolute value is used to determine if it's a perfectly straight diagonal
-    else if(abs(dx) == abs(dy)) {
-        if(dx > 0 && dy > 0) {
+    else if(abs(dx) == abs(dy)){
+        if(dx > 0 && dy > 0){
             return diagonalDownRight;
         }
-        else if(dx > 0 && dy < 0) {
+        else if(dx > 0 && dy < 0){
             return diagonalUpRight;
         }
-        else if(dx < 0 && dy > 0) {
+        else if(dx < 0 && dy > 0){
             return diagonalDownLeft;
         }
-        else if(dx < 0 && dy < 0) {
+        else if(dx < 0 && dy < 0){
             return diagonalUpLeft;
         }
     }
     return none;
 }
 
-void WordSearchModel::changeSearchType(QString option){
-    if(option == "Morse Word Search")
+void WordSearchModel::changeGameMode(QString gameMode){
+    if(gameMode == "Morse Word Search"){
         isMorseMode = true;
+    }
     else{
         isMorseMode = false;
     }
 }
 
-void WordSearchModel::homeButtonLogic(){
+void WordSearchModel::resetModel(){
     isRunning = false;
     emit closeGame();
 }
@@ -317,19 +317,6 @@ void WordSearchModel::createFileWordList(){
 }
 
 void WordSearchModel::randomizeWordList(){
-    int maxWordSize;
-    int wordCount;
-    switch(difficulty){
-        case normal:
-            maxWordSize = 7;
-            wordCount = 5;
-            break;
-        case hard:
-            maxWordSize = 10;
-            wordCount = 8;
-            break;
-    }
-
     wordList.clear();
     while(wordList.size() != wordCount){
         QString word = fileWordList.at(rand() % fileWordList.size());
@@ -342,11 +329,15 @@ void WordSearchModel::randomizeWordList(){
 }
 
 void WordSearchModel::setNormalMode(){
-    difficulty = normal;
+    gridSize = 7;
+    maxWordSize = 7;
+    wordCount = 5;
 }
 
 void WordSearchModel::setHardMode(){
-    difficulty = hard;
+    gridSize = 13;
+    maxWordSize = 10;
+    wordCount = 10;
 }
 
 void WordSearchModel::readSoundButton(QString word){
@@ -362,8 +353,8 @@ void WordSearchModel::readSoundButton(QString word){
     // Space between words = 7 unit
     int delay = 0;
     int timeUnit = 300;
-    for (QChar morseChar : std::as_const(morseVersion)) {
-        if (morseChar == this->morseDot) {
+    for (QChar morseChar : std::as_const(morseVersion)){
+        if (morseChar == this->morseDot){
             QTimer::singleShot(delay, this, [this](){
                 emit playDotSound();
             });
@@ -371,7 +362,7 @@ void WordSearchModel::readSoundButton(QString word){
             delay += timeUnit;
             delay += timeUnit;
         }
-        else if (morseChar == this->morseDash) {
+        else if (morseChar == this->morseDash){
             QTimer::singleShot(delay, this, [this](){
                 emit playDashSound();
             });

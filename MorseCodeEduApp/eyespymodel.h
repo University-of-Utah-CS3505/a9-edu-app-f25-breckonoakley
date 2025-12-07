@@ -21,13 +21,16 @@ public:
     QMap<QString, QPixmap> getImages();
     void addImageItemToMap(QString&, QGraphicsPixmapItem*);
     void handlePeriodEntered(QString);
+    void setIsRunning(bool);
 private:
     bool isRunning;
     bool isMorseMode;
     int mistakes;
+    int score;
     QVector<QString> imageNames;
     QMap<QString, QQueue<QGraphicsPixmapItem*>> englishToImage;
     QTimer* timer = nullptr;
+    void stopGame();
 
 signals:
     void addImage(const QPixmap& image);
@@ -35,10 +38,14 @@ signals:
     void spawnImage(QString& imageName);
     void clearScene();
     void removeItem(QGraphicsPixmapItem*);
+    void mistakesUpdated(int);
+    void fail();
+    void scoreUpdated(int);
 
 public slots:
     void startGame();
     void addImagesContinuously();
+    void setMorseMode(bool);
 
 };
 

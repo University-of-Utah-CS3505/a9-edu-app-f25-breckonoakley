@@ -12,10 +12,99 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     ui->imageViewer->setScene(scene);
     scene->setSceneRect(0, 0, ui->imageViewer->viewport()->width(), ui->imageViewer->viewport()->height());
 
+    countdownTimer = new QTimer(this);
+
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(35,35));
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
+
+    QString baseLabelStyle =
+        "QLabel {"
+        "   padding:6px 14px;"
+        "   border-radius:8px;"
+        "   color:#333;"
+        "   font-size:18px;"
+        "   font-weight:bold;"
+        "}";
+
+    QString baseGameButtonStyle = R"(
+    QPushButton {
+        border: 2px solid #5a4a3a;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b241c;
+    }
+    )";
+
+    QString pastelGreen =
+        "QPushButton { background: #c8f7c5; }"
+        "QPushButton:hover { background: #d8f9d6; }"
+        "QPushButton:pressed { background: #b3e2b0; }";
+
+
+    QString pastelBlue =
+        "QPushButton { background: #b3d1ff; }"
+        "QPushButton:hover { background: #c6ddff; }"
+        "QPushButton:pressed { background: #9bbbea; }";
+
+    QString comboStyle = R"(
+    QComboBox {
+        border: 2px solid #5a4a3a;
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b241c;
+        background: #b3d1ff;
+    }
+
+    QComboBox:hover {
+        background: #c6ddff;
+    }
+
+    QComboBox:pressed,
+    QComboBox:drop-down:pressed {
+        background: #9bbbea;
+    }
+    QComboBox::drop-down {
+        border: 0px;
+        width: 30px;
+    }
+
+    QComboBox::down-arrow {
+        image: url(":/imageFiles/swap.png");
+        width: 20px;
+        height: 20px;
+    }
+
+)";
+    ui->translationTextEditor->setStyleSheet(
+        "QPlainTextEdit {"
+        "    background: rgba(255, 255, 255, 0.55);"
+        "    border: 2px solid #6c5b47;"
+        "    border-radius: 10px;"
+        "    font-size: 18px;"
+        "    padding: 10px;"
+        "    color: #2b241c;"
+        "}"
+        "QPlainTextEdit:focus {"
+        "    border: 2px solid #8b7256;"
+        "    background: rgba(255, 255, 255, 0.75);"
+        "}"
+        );
+
+    ui->timer->setStyleSheet(baseLabelStyle + "QLabel { background: #b3d1ff; }");
+    ui->scoreCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #c8f7c5; }");
+    ui->mistakesCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #ffb3b3; }");
+
+
+    ui->translationTextEditor->setPlaceholderText("Type here...");
+
+    ui->startButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
+    ui->modeSelectionBox->setStyleSheet(comboStyle);
 
     connect(ui->homeButton
             , &QPushButton::clicked
@@ -47,11 +136,64 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
             , this
             , &EyeSpy::handleThreeSpacesPressed);
 
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::englishSpacePressed
+            , this
+            , &EyeSpy::handleThreeSpacesPressed);
+
     connect(eyeSpyModel
             ,&EyeSpyModel::removeItem
             , this
             , &EyeSpy::removeItemFromScene);
 
+    connect(ui->modeSelectionBox,
+            QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this,
+            [this](int index)
+            {
+                bool english = (index == 1);
+
+                ui->translationTextEditor->setMode(english);
+                eyeSpyModel->setMorseMode(!english);
+            });
+
+    connect(countdownTimer, &QTimer::timeout, this, [=]() {
+        remainingSeconds--;
+
+        QTime t(0, 0);
+        ui->timer->setText("Time Left: " + t.addSecs(remainingSeconds).toString("mm:ss"));
+
+        // when timer reaches zero
+        if (remainingSeconds <= 0) {
+            countdownTimer->stop();
+            ui->timer->setText("Time Left: 00:00");
+            gameOver();
+        }
+    });
+
+    connect(eyeSpyModel
+            , &EyeSpyModel::mistakesUpdated
+            , this
+            ,[this](int mistakes)
+            {
+                ui->mistakesCounter->setText("Mistakes: " + QString::number(mistakes));
+            });
+
+    connect(eyeSpyModel
+            , &EyeSpyModel::scoreUpdated
+            , this
+            ,[this](int score)
+            {
+                ui->scoreCounter->setText("Score: " + QString::number(score));
+            });
+
+    connect(eyeSpyModel
+            , &EyeSpyModel::fail
+            , this
+            , [this]()
+            {
+                gameOver();
+            });
 }
 
 EyeSpy::~EyeSpy()
@@ -62,11 +204,17 @@ EyeSpy::~EyeSpy()
 void EyeSpy::toggleStartStop(bool isRunning){
     if(isRunning){
         ui->startButton->setText("Stop");
+        ui->scoreCounter->setText("Score: 0");
         ui->translationTextEditor->setReadOnly(false);
+        countdownTimer->start(1000);
     }
     else{
         ui->startButton->setText("Start");
-        ui->translationTextEditor->setReadOnly(false);
+        ui->translationTextEditor->setReadOnly(true);
+        countdownTimer->stop();
+        remainingSeconds = 60;
+        ui->timer->setText("Time Left: 01:00");
+        ui->mistakesCounter->setText("Mistakes: 0");
     }
 }
 
@@ -102,5 +250,15 @@ void EyeSpy::handleThreeSpacesPressed(){
 
 void EyeSpy::removeItemFromScene(QGraphicsPixmapItem* item){
     scene->removeItem(item);
+}
+
+void EyeSpy::gameOver(){
+    eyeSpyModel->setIsRunning(false);
+    toggleStartStop(false);
+    countdownTimer->stop();
+    remainingSeconds = 60;
+    ui->timer->setText("Time Left: 01:00");
+    ui->mistakesCounter->setText("Mistakes: 0");
+    clearSceneContents();
 }
 

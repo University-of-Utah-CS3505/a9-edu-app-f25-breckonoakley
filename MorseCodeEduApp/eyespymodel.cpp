@@ -22,8 +22,8 @@ QMap<QString, QPixmap> EyeSpyModel::getImages(){
 
 void EyeSpyModel::startGame(){
     isRunning = !isRunning;
+    score = 0;
     emit toggleGameStartButton(isRunning);
-
 
     if (isRunning)
     {
@@ -35,21 +35,17 @@ void EyeSpyModel::startGame(){
     }
     else
     {
-        if (timer)
-        {
-            timer->stop();
-            timer->deleteLater();
-            timer = nullptr;
-        }
-        emit clearScene();
+        stopGame();
     }
 }
 
 void EyeSpyModel::addImagesContinuously(){
-    QStringList keys = images.keys();
-    int index = QRandomGenerator::global()->bounded(keys.size());
-    QString randomName = keys.at(index);
-    emit spawnImage(randomName);
+    if(isRunning){
+        QStringList keys = images.keys();
+        int index = QRandomGenerator::global()->bounded(keys.size());
+        QString randomName = keys.at(index);
+        emit spawnImage(randomName);
+    }
 }
 
 
@@ -65,7 +61,7 @@ void EyeSpyModel::handlePeriodEntered(QString word)
 
     QString translatedWord = word;
 
-    // If in Morse mode, translate Morse to English
+    // if in morse mode, translate morse to english
     if (isMorseMode)
     {
         translatedWord = translateMorseCharToEnglishChar(word);
@@ -81,12 +77,40 @@ void EyeSpyModel::handlePeriodEntered(QString word)
 
     translatedWord = translatedWord.toUpper();
 
-    if (englishToImage.contains(translatedWord))
+    if (englishToImage.contains(translatedWord) && !englishToImage[translatedWord].isEmpty())
     {
         emit removeItem(englishToImage[translatedWord].dequeue());
+        score++;
+        emit scoreUpdated(score);
     }
     else
     {
         mistakes++;
+        emit mistakesUpdated(mistakes);
+        if(mistakes > 10){
+            emit fail();
+            stopGame();
+        }
     }
+}
+
+void EyeSpyModel::setMorseMode(bool morse)
+{
+    isMorseMode = morse;
+}
+
+void EyeSpyModel::setIsRunning(bool running){
+    isRunning = running;
+}
+
+void EyeSpyModel::stopGame(){
+    if (timer) {
+        timer->stop();
+        timer->deleteLater();
+        timer = nullptr;
+    }
+    mistakes = 0;
+    isRunning = false;
+    emit toggleGameStartButton(false);
+    emit clearScene();
 }
