@@ -16,8 +16,6 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     qDebug() << "Translator parent:" << this->parent();
 
-
-
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
     // ---- Morse to English, English to Morse Button ----

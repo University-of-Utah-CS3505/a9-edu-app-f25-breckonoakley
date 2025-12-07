@@ -116,6 +116,17 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     ui->startButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
     ui->modeSelectionBox->setStyleSheet(comboStyle);
 
+    auto connectMorse = [&](MorsePlainTextEdit* editor)
+    {
+        connect(&model, &MorseCodeModel::morseDotChanged,
+                editor, &MorsePlainTextEdit::updateDot);
+
+        connect(&model, &MorseCodeModel::morseDashChanged,
+                editor, &MorsePlainTextEdit::updateDash);
+    };
+
+    connectMorse(ui->translationTextEditor);
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , this

@@ -47,6 +47,21 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
     this->inMorseMode = true;
     this->showTranslation = false;
 
+    // Helper to connect all editors to model changes
+    auto connectMorse = [&](MorsePlainTextEdit* editor)
+    {
+        connect(&model, &MorseCodeModel::morseDotChanged,
+                editor, &MorsePlainTextEdit::updateDot);
+
+        connect(&model, &MorseCodeModel::morseDashChanged,
+                editor, &MorsePlainTextEdit::updateDash);
+    };
+
+    // Connect ALL MorsePlainTextEdit widgets in Learn
+    connectMorse(ui->characterPracticeTextEdit);
+    connectMorse(ui->wordPracticeTextEdit);
+    connectMorse(ui->sentencePracticeTextEdit);
+
 
     connect(ui->homeButton
             , &QPushButton::clicked
