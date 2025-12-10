@@ -65,6 +65,11 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
             , &simulatorModel
             , &SimulatorModel::addSpace);
 
+    connect(ui->soundButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {std::cout << "Sound button clicked" << std::endl;});
+
 
     // Set up the state of the window and variables
     // setFocusPolicy(Qt::StrongFocus);

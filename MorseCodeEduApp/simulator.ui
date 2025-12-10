@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>400</width>
-    <height>300</height>
+    <height>393</height>
    </rect>
   </property>
   <property name="focusPolicy">
@@ -71,17 +71,11 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <spacer name="horizontalSpacer">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
+       <widget class="QPushButton" name="soundButton">
+        <property name="text">
+         <string>Play Sound</string>
         </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>99</width>
-          <height>20</height>
-         </size>
-        </property>
-       </spacer>
+       </widget>
       </item>
      </layout>
     </widget>
