@@ -5,52 +5,42 @@
 #include <QLineEdit>
 #include <QDebug>
 
-
-settingsWindow::settingsWindow(MorseCodeModel& model,QWidget *parent)
+settingsWindow::settingsWindow(MorseCodeModel& model, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::settingsWindow)
     , model(model)
 {
     ui->setupUi(this);
 
-    qDebug() << "SettingsWindow model address:" << &model;
-
-
-
     this->setModal(true);
-
     this->setWindowTitle("Settings");
 
     // Default values
     ui->dotKeyEdit->setText(".");
     ui->dashKeyEdit->setText("-");
 
-    // Limit input to 1 character
+    // Limit input fields to 1 character
     ui->dotKeyEdit->setMaxLength(1);
     ui->dashKeyEdit->setMaxLength(1);
 
-    // this->setStyleSheet(
-    //     "QDialog {"
-    //     "    background: #f5f2eb;"
-    //     "}"
-    // );
+    connect(ui->cancelButton,
+            &QPushButton::clicked,
+            this,
+            &settingsWindow::onCancelButtonClicked);
 
-    connect(ui->cancelButton
-            , &QPushButton::clicked
-            , this
-            , &settingsWindow::onCancelButtonClicked);
-
-    connect(ui->configureButton
-            , &QPushButton::clicked
-            , this
-            , &settingsWindow::onConfigureButtonClicked);
+    connect(ui->configureButton,
+            &QPushButton::clicked,
+            this,
+            &settingsWindow::onConfigureButtonClicked);
 }
 
-settingsWindow::~settingsWindow(){
+settingsWindow::~settingsWindow()
+{
     delete ui;
 }
 
-void settingsWindow::onConfigureButtonClicked(){
+void settingsWindow::onConfigureButtonClicked()
+{
     QString dotText = ui->dotKeyEdit->text();
     QString dashText = ui->dashKeyEdit->text();
 
@@ -63,8 +53,7 @@ void settingsWindow::onConfigureButtonClicked(){
     close();
 }
 
-
-void settingsWindow::onCancelButtonClicked(){
+void settingsWindow::onCancelButtonClicked()
+{
     close();
 }
-

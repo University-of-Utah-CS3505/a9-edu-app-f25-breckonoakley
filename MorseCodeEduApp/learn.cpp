@@ -6,7 +6,7 @@
     GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
     GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
 
-    Who checked file for code style: Jacob Wixom
+    Who checked file for code style: Jacob Wixom and Breckon Oakley
 */
 #include "learn.h"
 #include "ui_learn.h"
@@ -46,6 +46,21 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
 
     this->inMorseMode = true;
     this->showTranslation = false;
+
+    // Helper to connect all editors to model changes
+    auto connectMorse = [&](MorsePlainTextEdit* editor)
+    {
+        connect(&model, &MorseCodeModel::morseDotChanged,
+                editor, &MorsePlainTextEdit::updateDot);
+
+        connect(&model, &MorseCodeModel::morseDashChanged,
+                editor, &MorsePlainTextEdit::updateDash);
+    };
+
+    // Connect ALL MorsePlainTextEdit widgets in Learn
+    connectMorse(ui->characterPracticeTextEdit);
+    connectMorse(ui->wordPracticeTextEdit);
+    connectMorse(ui->sentencePracticeTextEdit);
 
 
     connect(ui->homeButton

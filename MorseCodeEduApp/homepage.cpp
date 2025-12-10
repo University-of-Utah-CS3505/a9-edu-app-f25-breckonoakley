@@ -11,9 +11,9 @@ Homepage::Homepage(MorseCodeModel& model, QWidget *parent)
 
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
-    // ---- Game Label ----
-    ui->label->setProperty("class", "LabelHeader");
-    ui->label->setStyleSheet(sharedCss);
+    ui->centralHBox->setProperty("class", "TitleBox");
+    ui->mainLabel->setProperty("class", "TitleMain");
+    ui->centralHBox->setStyleSheet(sharedCss);
 
     // ---- Pastel color blocks with hover + pressed ----
     QString pastelRed =

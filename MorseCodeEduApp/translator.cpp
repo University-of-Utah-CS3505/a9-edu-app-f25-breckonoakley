@@ -1,7 +1,16 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Breckon Oakley
+*/
 #include "translator.h"
 #include "ui_translator.h"
 #include "styleloader.h"
-#include <iostream>
 
 Translator::Translator(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
@@ -12,31 +21,26 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->setupUi(this);
 
-    qDebug() << "Translator model address:" << &model;
-
-    qDebug() << "Translator parent:" << this->parent();
-
-
-
+    // Loaded css for .qss in resource files
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
-    // ---- Morse to English, English to Morse Button ----
+    // Morse to English, English to Morse Button
     ui->switchTranslationsButton->setProperty("class", "SwitchButton");
     ui->switchTranslationsButton->setStyleSheet(sharedCss);
 
-    // ---- Home Button ----
+    // Home Button
     ui->homeButton->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton->setIconSize(QSize(45,45));
     ui->homeButton->setProperty("class", "IconButton");
     ui->homeButton->setStyleSheet(sharedCss);
 
-    // ---- Translator Labels ----
+    // Translator Labels
     ui->translatedLanguageLabel->setProperty("class", "LabelInstruction");
     ui->translatedLanguageLabel->setStyleSheet(sharedCss);
-
     ui->textEditorLabel->setProperty("class", "LabelInstruction");
     ui->textEditorLabel->setStyleSheet(sharedCss);
 
+    // Set overflow policy output
     ui->translatedTextLabel->setWordWrap(true);
     ui->translatedTextLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
     ui->translatedTextLabel->setMaximumHeight(250);
@@ -70,6 +74,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
+    // Button connect calls
     connect(ui->homeButton,
             &QPushButton::clicked,
             this,
@@ -90,6 +95,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::switchTextEditorLabel);
 
+    // Translation connect calls
     connect(this
             , &Translator::translateMorseCharacter
             , &model
@@ -145,6 +151,7 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::onDeletePressedMorse);
 
+    // On dot and dash key changed
     connect(&model
             , &MorseCodeModel::morseDotChanged
             , this
@@ -239,7 +246,6 @@ void Translator::onTwoSpacesPressed(){
 }
 
 void Translator::onSpacePressed(){
-    std::cout << "On Space Pressed Reached" << std::endl;
     if(this->inEnglishTypingMode){
         return;
     }
@@ -254,8 +260,6 @@ void Translator::onSpacePressed(){
     } else {
         lastMorseChar = morseText.mid(lastSpaceIndex + 1);
     }
-
-    std::cout << "Last morse char: " << lastMorseChar.toStdString() << std::endl;
 
     emit tryToTranslateMorseCharacter(lastMorseChar);
 }

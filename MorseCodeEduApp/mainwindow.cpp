@@ -16,9 +16,6 @@ MainWindow::MainWindow(MorseCodeModel& model, QWidget *parent)
 {
     ui->setupUi(this);
 
-    qDebug() << "MainWindow model address:" << &model;
-
-
     ui->stackedWidget->addWidget(&gameSelectorWindow);
     ui->stackedWidget->addWidget(&homepageWindow);
     ui->stackedWidget->addWidget(&translatorWindow);
