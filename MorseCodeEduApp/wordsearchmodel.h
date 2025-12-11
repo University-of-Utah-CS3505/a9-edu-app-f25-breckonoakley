@@ -50,6 +50,7 @@ private:
     int gridSize;
     int maxWordSize;
     int wordCount;
+    int timeUnit;
 
     QSet<QString> foundWords;
     QVector<QVector<QString>> letterGrid;

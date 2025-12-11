@@ -19,6 +19,7 @@ WordSearchModel::WordSearchModel(QObject *parent)
 {
     isRunning = false;
     isMorseMode = true;
+    isSoundPlaying = false;
     mouseClicked = false;
     createFileWordList();
 }
@@ -331,12 +332,14 @@ void WordSearchModel::setNormalMode(){
     gridSize = 7;
     maxWordSize = 7;
     wordCount = 5;
+    timeUnit = 115;
 }
 
 void WordSearchModel::setHardMode(){
     gridSize = 13;
     maxWordSize = 10;
     wordCount = 10;
+    timeUnit = 87;
 }
 
 void WordSearchModel::readSoundButton(QString word){
@@ -349,7 +352,6 @@ void WordSearchModel::readSoundButton(QString word){
     }
 
     isSoundPlaying = true;
-    int timeUnit = 175;
     int time = 0;
 
     this->playSoundFromMorseText(morseVersion, timeUnit);
