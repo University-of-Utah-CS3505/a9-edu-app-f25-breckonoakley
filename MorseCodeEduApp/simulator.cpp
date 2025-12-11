@@ -72,7 +72,6 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
 
 
     // Set up the state of the window and variables
-    // setFocusPolicy(Qt::StrongFocus);
     pauseTimer.setTimerType(Qt::PreciseTimer);
     pauseTimer.setInterval(400);
     pauseTimer.setSingleShot(true);
@@ -92,7 +91,11 @@ void Simulator::keyPressEvent(QKeyEvent *event) {
         spacePressDuration.start();
         pauseTimer.stop();
         doublePauseTimer.stop();
+
+        simulatorModel.playSound();
+
     }
+    QWidget::keyPressEvent(event);
 }
 
 void Simulator::keyReleaseEvent(QKeyEvent *event) {
@@ -106,5 +109,8 @@ void Simulator::keyReleaseEvent(QKeyEvent *event) {
         }
         pauseTimer.start();
         doublePauseTimer.start();
+
+        simulatorModel.stopSound();
     }
+    QWidget::keyReleaseEvent(event);
 }

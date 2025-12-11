@@ -56,6 +56,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core)
         simulator.h simulator.cpp simulator.ui
         styleloader.h styleloader.cpp
         simulatormodel.h simulatormodel.cpp
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET MorseCodeEduApp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

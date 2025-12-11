@@ -16,6 +16,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <QSoundEffect>
 
 using std::map;
 using std::string;
@@ -66,6 +67,9 @@ public:
     ///
     void setMorseDash(QChar dash);
 
+    void playSound();
+    void stopSound();
+
 
 private:
     ///
@@ -104,6 +108,7 @@ private:
     ///
     void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
+    QSoundEffect* beepSound;
 
 protected:
     map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;

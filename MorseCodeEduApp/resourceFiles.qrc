@@ -2,6 +2,8 @@
     <qresource prefix="/soundFiles">
         <file>LongBeef.mp3</file>
         <file>ShortBeef.mp3</file>
+        <file>440.wav</file>
+        <file>beep.wav</file>
     </qresource>
     <qresource prefix="/imageFiles">
         <file>homeIcon.png</file>

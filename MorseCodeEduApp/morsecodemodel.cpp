@@ -11,6 +11,7 @@
 #include "morsecodemodel.h"
 #include <vector>
 #include <QDebug>
+#include <QDir>
 
 using std::vector;
 using std::make_pair;
@@ -29,6 +30,35 @@ MorseCodeModel::MorseCodeModel(QObject *parent)
     this->morseDash = '-';
     this->morseSpace = ' ';
     this->morsePeriod = "   ";
+
+    beepSound = new QSoundEffect(this);
+    // 1. Define the resource path
+    QUrl resourceUrl("qrc:/soundFiles/beep.wav");
+
+    // 2. Define the temporary local file path
+    QString tempDir = QDir::tempPath();
+    QString tempFileName = QDir::temp().filePath("beep.wav");
+
+    // 3. Copy the resource file to the temp path
+    QFile::remove(tempFileName); // Remove previous temp file if it exists
+    if (QFile::copy(resourceUrl.toString(), tempFileName))
+    {
+        qDebug() << "Successfully copied resource to temp file:" << tempFileName;
+        // 4. Set the QSoundEffect source to the local file
+        beepSound->setSource(QUrl::fromLocalFile(tempFileName));
+    }
+    else
+    {
+        qCritical() << "Failed to copy resource to temp file!";
+        // Fallback: Try the resource directly just in case
+        beepSound->setSource(resourceUrl);
+    }
+
+    // Check loading status after this:
+    if (!beepSound->isLoaded()) {
+        qCritical() << "QSoundEffect still failed to load, even from temp file.";
+    }
+    beepSound->setVolume(1.0f);
 }
 
 QChar MorseCodeModel::getMorseDot(){
@@ -192,6 +222,14 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
             morseVector.push_back(dot);
         }
     }
+}
+
+void MorseCodeModel::playSound() {
+    this->beepSound->play();
+}
+
+void MorseCodeModel::stopSound() {
+    this->beepSound->stop();
 }
 
 void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vector<Morse>& morseVector){
