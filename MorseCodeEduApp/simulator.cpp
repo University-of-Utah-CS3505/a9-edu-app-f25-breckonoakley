@@ -67,8 +67,8 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
 
     connect(ui->soundButton
             , &QPushButton::clicked
-            , this
-            , [this]() {std::cout << "Sound button clicked" << std::endl;});
+            , &simulatorModel
+            , &SimulatorModel::soundButtonPressed);
 
 
     // Set up the state of the window and variables

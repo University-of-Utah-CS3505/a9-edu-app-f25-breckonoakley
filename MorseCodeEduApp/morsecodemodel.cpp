@@ -12,6 +12,7 @@
 #include <vector>
 #include <QDebug>
 #include <QDir>
+#include <QTimer>
 
 using std::vector;
 using std::make_pair;
@@ -230,6 +231,28 @@ void MorseCodeModel::playSound() {
 
 void MorseCodeModel::stopSound() {
     this->beepSound->stop();
+}
+
+void MorseCodeModel::playSoundFromMorseText(const QString& text) {
+    int time = 0;
+    QTimer timer;
+    timer.setTimerType(Qt::PreciseTimer);
+    for (QChar c : text) {
+        if (c == '.') {
+            timer.singleShot(time, this, &MorseCodeModel::playSound);
+            time += 100;
+            timer.singleShot(time, this, &MorseCodeModel::stopSound);
+        }
+        else if (c == '-') {
+            timer.singleShot(time, this, &MorseCodeModel::playSound);
+            time += 300;
+            timer.singleShot(time, this, &MorseCodeModel::stopSound);
+        }
+        else if (c == ' ') {
+            time += 200;
+        }
+        time += 100;
+    }
 }
 
 void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vector<Morse>& morseVector){

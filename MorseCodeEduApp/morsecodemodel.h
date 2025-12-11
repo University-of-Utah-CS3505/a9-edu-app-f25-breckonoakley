@@ -69,6 +69,7 @@ public:
 
     void playSound();
     void stopSound();
+    void playSoundFromMorseText(const QString& textToPlay);
 
 
 private:
@@ -109,6 +110,7 @@ private:
     void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
     QSoundEffect* beepSound;
+
 
 protected:
     map<QString, vector<MORSEENUM::Morse>> englishToMorseMap;
@@ -230,7 +232,6 @@ public slots:
     /// \param morseText Morse translation used to see if the input is correct
     ///
     void translatorEnglishInputMatchesMorse(const QString& englishText, const QString& morseText);
-
 
 };
 
