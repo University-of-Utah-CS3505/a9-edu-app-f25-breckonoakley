@@ -67,6 +67,6 @@ void SimulatorModel::addSpace() {
 }
 
 void SimulatorModel::soundButtonPressed() {
-    playSoundFromMorseText(messageMorse);
+    playSoundFromMorseText(messageMorse, 100);
     std::cout << "Simulator trying to play sound" << std::endl;
 }

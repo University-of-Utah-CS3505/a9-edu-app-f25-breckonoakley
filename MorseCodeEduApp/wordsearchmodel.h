@@ -44,6 +44,7 @@ private:
     bool isRunning;
     bool isMorseMode;
     bool mouseClicked;
+    bool isSoundPlaying;
     int startRow;
     int startCol;
     int gridSize;
@@ -125,8 +126,6 @@ signals:
     void crossOutWordList(QString word, bool isMorseMode);
     void currentLetterGrid(QVector<QVector<QString>> letterGrid, bool isRunning);
     void currentWordList(QSet<QString> wordList, bool isMorseMode, bool isRunning);
-    void playDotSound();
-    void playDashSound();
 
 public slots:
     ///

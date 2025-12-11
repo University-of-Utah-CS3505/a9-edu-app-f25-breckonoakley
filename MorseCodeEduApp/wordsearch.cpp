@@ -11,7 +11,6 @@
 #include "wordsearch.h"
 #include "ui_wordsearch.h"
 #include "styleloader.h"
-#include <QDebug>
 #include <QLabel>
 #include <QTimer>
 #include <QMovie>

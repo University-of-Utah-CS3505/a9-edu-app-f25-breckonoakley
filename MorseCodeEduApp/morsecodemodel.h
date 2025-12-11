@@ -69,7 +69,7 @@ public:
 
     void playSound();
     void stopSound();
-    void playSoundFromMorseText(const QString& textToPlay);
+    void playSoundFromMorseText(const QString& textToPlay, int timeUnit);
 
 
 private:

@@ -180,7 +180,6 @@ void WordSearchModel::mouseReleaseLogic(){
         selectedWord += letterGrid[row][col];
     }
 
-    qDebug() << "Word: " << selectedWord;
     if(wordList.contains(selectedWord)){
         foundWords.insert(selectedWord);
         emit highlightCorrectWord(currentSelectedCells);
@@ -345,36 +344,31 @@ void WordSearchModel::readSoundButton(QString word){
     QString morseVersion = this->translateEnglishTextToMorseText(word);
     qDebug() << "Morse Variant: " << morseVersion;
 
-    // Referencing this website for timings: https://www.codebug.org.uk/learn/step/541/morse-code-timing-rules/
-    // Dot = 1 unit
-    // Dash = 3 unit
-    // Space between symbols within a letter = 1 unit
-    // Space between letters = 3 unit
-    // Space between words = 7 unit
-    int delay = 0;
-    int timeUnit = 300;
-    for (QChar morseChar : std::as_const(morseVersion)){
-        if (morseChar == this->morseDot){
-            QTimer::singleShot(delay, this, [this](){
-                emit playDotSound();
-            });
-
-            delay += timeUnit;
-            delay += timeUnit;
-        }
-        else if (morseChar == this->morseDash){
-            QTimer::singleShot(delay, this, [this](){
-                emit playDashSound();
-            });
-
-            delay += timeUnit * 3;
-            delay += timeUnit;
-        }
-        else if (morseChar == this->morseSpace){
-            delay -= timeUnit; // Removes the extra time from symbol gap since this is a letter gap
-            delay += timeUnit * 3;
-        }
+    if(isSoundPlaying){
+        return;
     }
+
+    isSoundPlaying = true;
+    int timeUnit = 175;
+    int time = 0;
+
+    this->playSoundFromMorseText(morseVersion, timeUnit);
+    for (QChar c : morseVersion) {
+        if (c == this->morseDot) {
+            time += timeUnit;
+        }
+        else if (c == this->morseDash) {
+            time += timeUnit * 3;
+        }
+        else if (c == this->morseSpace) {
+            time += timeUnit * 2;
+        }
+        time += timeUnit;
+    }
+
+    QTimer::singleShot(time, this, [this, time] {
+        isSoundPlaying = false;
+    });
 }
 
 bool WordSearchModel::isWithinGrid(int row, int col){
