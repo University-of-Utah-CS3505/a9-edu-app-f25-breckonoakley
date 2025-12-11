@@ -67,8 +67,27 @@ public:
     ///
     void setMorseDash(QChar dash);
 
+    ///
+    /// \brief playSound plays a morse code beep for up to 10 seconds
+    ///
     void playSound();
+
+    ///
+    /// \brief stopSound stops the morse code beep
+    ///
     void stopSound();
+
+    ///
+    /// \brief playSoundFromMorseText plays the beeps for the given dots and dashes
+    /// \param textToPlay Text to convert to a sound
+    ///
+    void playSoundFromMorseText(const QString& textToPlay);
+
+    ///
+    /// \brief playSoundFromMorseText plays the beeps for some given dots and dashes
+    /// \param textToPlay The text to play
+    /// \param timeUnit The speed at which it is played. 100 is a solid spot with a smaller number being faster.
+    ///
     void playSoundFromMorseText(const QString& textToPlay, int timeUnit);
 
 
@@ -109,6 +128,9 @@ private:
     ///
     void fillMorseCharVector(const QString& morseChar, vector<MORSEENUM::Morse>& morseVector);
 
+    ///
+    /// \brief beepSound The sound effect that gets played.
+    ///
     QSoundEffect* beepSound;
 
 

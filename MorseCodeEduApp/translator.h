@@ -47,6 +47,9 @@ public:
     ///
     ~Translator();
 
+    ///
+    /// \brief inEnglishTypingMode Tells whether the user is typing in English or Morse
+    ///
     bool inEnglishTypingMode;
 
 private:

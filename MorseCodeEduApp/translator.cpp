@@ -11,6 +11,7 @@
 #include "translator.h"
 #include "ui_translator.h"
 #include "styleloader.h"
+#include <iostream>
 
 Translator::Translator(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
@@ -33,6 +34,12 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
     ui->homeButton->setIconSize(QSize(45,45));
     ui->homeButton->setProperty("class", "IconButton");
     ui->homeButton->setStyleSheet(sharedCss);
+
+    // Sound Button
+    ui->soundButton->setIcon(QIcon(":/imageFiles/SoundIcon.png"));
+    ui->soundButton->setIconSize(QSize(45,45));
+    ui->soundButton->setProperty("class", "IconButton");
+    ui->soundButton->setStyleSheet(sharedCss);
 
     // Translator Labels
     ui->translatedLanguageLabel->setProperty("class", "LabelInstruction");
@@ -94,6 +101,11 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , &QPushButton::clicked
             , this
             , &Translator::switchTextEditorLabel);
+
+    connect(ui->soundButton
+            , &QPushButton::clicked
+            , this
+            , [this](){this->model.playSoundFromMorseText(ui->translatedTextLabel->text());});
 
     // Translation connect calls
     connect(this
@@ -185,6 +197,7 @@ void Translator::onMorseDashChanged(QChar dash)
 void Translator::switchTextEditorLabel()
 {
     inEnglishTypingMode = !inEnglishTypingMode;
+    ui->soundButton->setEnabled(inEnglishTypingMode);
 
     // Let the MorsePlainTextEditor know what mode we are in
     ui->translationTextEditor->setMode(inEnglishTypingMode);
