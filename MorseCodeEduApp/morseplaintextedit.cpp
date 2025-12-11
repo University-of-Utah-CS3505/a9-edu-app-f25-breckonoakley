@@ -133,7 +133,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
                 emit letterKeyPressedMorse(QString(dashSymbol));
                 return;
             }
-
             // reject everything else
             return;
         }

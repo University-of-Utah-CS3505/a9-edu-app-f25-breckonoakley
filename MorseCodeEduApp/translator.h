@@ -73,7 +73,6 @@ public slots:
     ///
     void switchTextEditorLabel();
 
-
     ///
     /// \brief onDeletePressedEnglish handles deletion of english char
     /// \param text the new text to be translated after removal of deleted char
@@ -109,6 +108,13 @@ public slots:
     /// \param text text to be translated
     ///
     void onLetterKeyPressedEnglish(const QString& text);
+
+
+    ///
+    /// \brief onLetterKeyPressedMorse Handles the sound to be played
+    /// \param text Dot or Dash to be played.
+    ///
+    void onLetterKeyPressedMorse(const QString& text);
 
     ///
     /// \brief displayTranslation show the translation in the output area

@@ -34,6 +34,12 @@ MorseCodeModel::MorseCodeModel(QObject *parent)
 
     this->beepSound = new QSoundEffect(this);
     this->beepSound->setSource(QUrl("qrc:/soundFiles/beep.wav"));
+
+    // This stretch is needed because there is a delay the first time the beepSound gets played and this hides it from the user.
+    this->beepSound->setVolume(0.0f);
+    this->playSound();
+    this->stopSound();
+
     this->beepSound->setVolume(1.0f);
 }
 

@@ -163,6 +163,11 @@ Translator::Translator(MorseCodeModel& model, QWidget *parent)
             , this
             , &Translator::onDeletePressedMorse);
 
+    connect(ui->translationTextEditor
+            , &MorsePlainTextEdit::letterKeyPressedMorse
+            , this
+            , &Translator::onLetterKeyPressedMorse);
+
     // On dot and dash key changed
     connect(&model
             , &MorseCodeModel::morseDotChanged
@@ -285,6 +290,10 @@ void Translator::onLetterKeyPressedEnglish(const QString& text){
     emit translateEnglishText(ui->translationTextEditor->toPlainText());
 }
 
+void Translator::onLetterKeyPressedMorse(const QString& text) {
+    this->model.playSoundFromMorseText(text);
+}
+
 void Translator::displayTranslation(const QString& translatedText){
     if(this->inEnglishTypingMode){
         ui->translatedTextLabel->setText(translatedText);
@@ -306,7 +315,6 @@ void Translator::onValidMorseCharacter(bool valid){
         } else {
             lastMorseChar = morseText.mid(lastSpaceIndex + 1);
         }
-
         emit translateMorseCharacter(lastMorseChar);
     }
     else{
@@ -327,13 +335,3 @@ void Translator::onValidMorseCharacter(bool valid){
         ui->translationTextEditor->setTextCursor(c);
     }
 }
-
-
-
-
-
-
-
-
-
-
