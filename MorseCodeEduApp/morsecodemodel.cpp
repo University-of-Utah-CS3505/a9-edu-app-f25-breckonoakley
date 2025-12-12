@@ -169,7 +169,6 @@ QString MorseCodeModel::convertMorseTextVectorToString(const vector<Morse>& mors
 
         }
         else if(morseTextVector[i] == dash){
-            // morseString += this->morseDash;
             morseString += '-';
 
         }
@@ -190,12 +189,6 @@ void MorseCodeModel::fillMorseCharVector(const QString& morseChar, vector<Morse>
     }
 
     for(int i = 0; i < morseChar.size(); i++){
-        // if(morseChar[i] == this->morseDash){
-        //     morseVector.push_back(dash);
-        // }
-        // else if(morseChar[i] == this->morseDot){
-        //     morseVector.push_back(dot);
-        // }
         if(morseChar[i] == "-"){
             morseVector.push_back(dash);
         }
@@ -262,9 +255,6 @@ void MorseCodeModel::fillMorseTextVectorFromMorse(const QString& morseText, vect
         if(morseText[i] == ' '){
             morseVector.push_back(space);
         }
-        // else if(morseText[i] == '.'){
-        //     morseVector.push_back(period);
-        // }
         else if(morseText[i] == "-"){
             morseVector.push_back(dash);
         }
