@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <morsecodemodel.h>
 #include <listenmodel.h>
+#include <QButtonGroup>
 
 namespace Ui {
 class Listen;
@@ -21,11 +22,18 @@ private:
     Ui::Listen *ui;
     ListenModel *listenModel;
 
+    QList<QString> options;
+
+    void displayQuestion();
+    void checkAnswer();
+    QButtonGroup buttonGroup;
 signals:
     void homeButtonPressed();
     void soundButtonPressed();
-    void checkButtonePressed();
+    void checkButtonPressed();
     void nextButtonPressed();
+
+public slots:
 };
 
 #endif // LISTEN_H
