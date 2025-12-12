@@ -83,13 +83,18 @@ void EyeSpyModel::handlePeriodEntered(QString word)
             for (QString& morseLetter : morseLetters)
                 translatedWord += translateMorseCharToEnglishChar(morseLetter);
         }
+        if(translatedWord.isEmpty()){
+            return;
+        }
     }
 
     translatedWord = translatedWord.toUpper();
 
     if (englishToImage.contains(translatedWord) && !englishToImage[translatedWord].isEmpty())
     {
-        emit removeItem(englishToImage[translatedWord].dequeue());
+        auto item = englishToImage[translatedWord].dequeue();
+        if (item)
+            emit removeItem(item);
         score++;
         emit scoreUpdated(score);
     }
@@ -119,6 +124,7 @@ void EyeSpyModel::stopGame(){
         timer->deleteLater();
         timer = nullptr;
     }
+    englishToImage.clear();
     mistakes = 0;
     isRunning = false;
     emit toggleGameStartButton(false);
