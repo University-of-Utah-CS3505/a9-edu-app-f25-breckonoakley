@@ -80,7 +80,7 @@
          </sizepolicy>
         </property>
         <property name="currentIndex">
-         <number>5</number>
+         <number>3</number>
         </property>
         <widget class="QWidget" name="learnMainPage">
          <property name="sizePolicy">
@@ -413,6 +413,13 @@ Hard: 8+ letters</string>
                         </property>
                        </widget>
                       </item>
+                      <item>
+                       <widget class="QPushButton" name="characterSoundButton">
+                        <property name="text">
+                         <string/>
+                        </property>
+                       </widget>
+                      </item>
                      </layout>
                     </widget>
                    </item>
@@ -539,6 +546,13 @@ Hard: 8+ letters</string>
                         </property>
                        </widget>
                       </item>
+                      <item>
+                       <widget class="QPushButton" name="wordSoundButton">
+                        <property name="text">
+                         <string/>
+                        </property>
+                       </widget>
+                      </item>
                      </layout>
                     </widget>
                    </item>
@@ -662,6 +676,13 @@ Hard: 8+ letters</string>
                        <widget class="QPushButton" name="sentenceSwitchButton">
                         <property name="text">
                          <string>Switch To English Input</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="sentenceSoundButton">
+                        <property name="text">
+                         <string/>
                         </property>
                        </widget>
                       </item>

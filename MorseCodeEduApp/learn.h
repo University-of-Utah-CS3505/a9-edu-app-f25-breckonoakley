@@ -145,7 +145,7 @@ private:
 
     ///
     /// \brief handleSentenceCorrectInput If the input was correct and the end of the sentence being translated,
-    ///        shows the next sentence. If the inputw as correct, but it is not the end of a sentence, does nothing.
+    ///        shows the next sentence. If the input was correct, but it is not the end of a sentence, does nothing.
     ///        Otherwise resets the input text box and displays a message prompting the user to try again
     ///        Emits sentenceCorrectInput
     /// \param correct Determines whether the input was correct or not

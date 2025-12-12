@@ -12,6 +12,7 @@
 #include "ui_learn.h"
 #include <QScrollArea>
 #include "styleloader.h"
+#include <QTimer>
 
 Learn::Learn(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)
@@ -41,6 +42,23 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
     ui->stackedWidget->setCurrentWidget(ui->learnMainPage);
     ui->currentMorseLettersLabel->setText("Characters for Morse Input: \nDash: " + (QString)model.getMorseDash() + "\nDot: " + (QString)model.getMorseDot());
     ui->currentMorseLettersForWordLabel->setText("Characters for Morse Input: \nDash: " + (QString)model.getMorseDash() + "\nDot: " + (QString)model.getMorseDot());
+
+    // Sound Buttons
+    ui->characterSoundButton->setIcon(QIcon(":/imageFiles/SoundIcon.png"));
+    ui->characterSoundButton->setIconSize(QSize(27, 27));
+    ui->characterSoundButton->setProperty("class", "IconButton");
+    ui->characterSoundButton->setStyleSheet(sharedCss);
+
+    ui->wordSoundButton->setIcon(QIcon(":/imageFiles/SoundIcon.png"));
+    ui->wordSoundButton->setIconSize(QSize(27, 27));
+    ui->wordSoundButton->setProperty("class", "IconButton");
+    ui->wordSoundButton->setStyleSheet(sharedCss);
+
+    ui->sentenceSoundButton->setIcon(QIcon(":/imageFiles/SoundIcon.png"));
+    ui->sentenceSoundButton->setIconSize(QSize(27, 27));
+    ui->sentenceSoundButton->setProperty("class", "IconButton");
+    ui->sentenceSoundButton->setStyleSheet(sharedCss);
+
 
     this->setupCharacterButtons();
 
@@ -214,6 +232,16 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , this
             , &Learn::characterOnLetterKeyPressedEnglish);
 
+    connect(ui->characterSoundButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+        this->model.playSoundFromMorseText(this->currentCharacterMorse);
+        ui->characterSoundButton->setEnabled(false);
+        QTimer timer;
+        timer.singleShot(1000, this, [this](){ui->characterSoundButton->setEnabled(true);});
+    });
+
 
     // ---------- Word Practice Connects ----------
     connect(ui->wordSwitchButton
@@ -256,6 +284,16 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , this
             , &Learn::wordOnLetterKeyPressedEnglish);
 
+    connect(ui->wordSoundButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+                this->model.playSoundFromMorseText(this->currentWordMorse);
+                ui->wordSoundButton->setEnabled(false);
+                QTimer timer;
+                timer.singleShot(2000, this, [this](){ui->wordSoundButton->setEnabled(true);});
+            });
+
 
     // ---------- Sentence Practice Connects ----------
     connect(ui->sentenceSwitchButton
@@ -297,6 +335,16 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , &MorsePlainTextEdit::letterKeyPressedEnglish
             , this
             , &Learn::sentenceOnLetterKeyPressedEnglish);
+
+    connect(ui->sentenceSoundButton
+            , &QPushButton::clicked
+            , this
+            , [this]() {
+                this->model.playSoundFromMorseText(this->currentSentenceMorse);
+                ui->sentenceSoundButton->setEnabled(false);
+                QTimer timer;
+                timer.singleShot(6000, this, [this](){ui->sentenceSoundButton->setEnabled(true);});
+            });
 }
 
 Learn::~Learn()
