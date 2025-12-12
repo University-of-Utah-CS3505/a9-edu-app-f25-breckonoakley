@@ -10,7 +10,6 @@
 */
 #include "morsecodemodel.h"
 #include <vector>
-#include <QDebug>
 #include <QDir>
 #include <QTimer>
 
