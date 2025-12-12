@@ -232,6 +232,11 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , this
             , &Learn::characterOnLetterKeyPressedEnglish);
 
+    connect(ui->characterPracticeTextEdit
+            , &MorsePlainTextEdit::letterKeyPressedMorse
+            , this
+            , [this](const QString& text){this->model.playSoundFromMorseText(text);});
+
     connect(ui->characterSoundButton
             , &QPushButton::clicked
             , this
@@ -284,6 +289,11 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , this
             , &Learn::wordOnLetterKeyPressedEnglish);
 
+    connect(ui->wordPracticeTextEdit
+            , &MorsePlainTextEdit::letterKeyPressedMorse
+            , this
+            , [this](const QString& text){this->model.playSoundFromMorseText(text);});
+
     connect(ui->wordSoundButton
             , &QPushButton::clicked
             , this
@@ -335,6 +345,11 @@ Learn::Learn(MorseCodeModel& model, QWidget *parent)
             , &MorsePlainTextEdit::letterKeyPressedEnglish
             , this
             , &Learn::sentenceOnLetterKeyPressedEnglish);
+
+    connect(ui->sentencePracticeTextEdit
+            , &MorsePlainTextEdit::letterKeyPressedMorse
+            , this
+            , [this](const QString& text){this->model.playSoundFromMorseText(text);});
 
     connect(ui->sentenceSoundButton
             , &QPushButton::clicked
