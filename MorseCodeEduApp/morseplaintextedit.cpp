@@ -113,11 +113,14 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
 
         // Handle Char
         if (inEnglishMode){
-            // English: letters only, normalize to uppercase
-            if (c.isLetter()){
-                QString upper = QString(c).toUpper();
-                insertPlainText(upper);
-                emit letterKeyPressedEnglish(upper);
+            // English: letters AND numbers
+            if (c.isLetter() || c.isDigit()) {
+                QString out = c.isLetter()
+                ? QString(c).toUpper()
+                : QString(c);
+
+                insertPlainText(out);
+                emit letterKeyPressedEnglish(out);
             }
             return;
         }
