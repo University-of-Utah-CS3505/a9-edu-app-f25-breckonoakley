@@ -37,11 +37,11 @@
         <file>top.png</file>
         <file>ufo.png</file>
         <file>van.png</file>
-        <file>watchs.png</file>
         <file>xray.png</file>
         <file>yarn.png</file>
         <file>zebra.png</file>
         <file>fireworks.gif</file>
+        <file>watch.png</file>
     </qresource>
     <qresource prefix="/textFiles">
         <file>HardWords.txt</file>

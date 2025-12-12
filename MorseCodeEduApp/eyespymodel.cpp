@@ -18,7 +18,7 @@ EyeSpyModel::EyeSpyModel(QObject *parent)
     mistakes = 0;
     imageNames = {"apple", "bear", "dog", "cat", "egg", "frog", "grape", "hat", "igloo",
                     "jam", "koala", "lion", "mouse", "nail", "orca", "pie", "quill", "ring"
-                    "shoe", "top", "ufo", "van", "watchs", "xray", "yarn", "zebra"};
+                    "shoe", "top", "ufo", "van", "watch", "xray", "yarn", "zebra"};
 
     for (QString& name : imageNames) {
         QPixmap image = QPixmap(":/imageFiles/" + name + ".png");
