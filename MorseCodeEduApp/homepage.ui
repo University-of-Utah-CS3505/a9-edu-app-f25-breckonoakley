@@ -91,7 +91,7 @@
          <set>Qt::InputMethodHint::ImhNone</set>
         </property>
         <property name="text">
-         <string>Morse Code Educational Game</string>
+         <string>Morse Code Trainer</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft</set>
