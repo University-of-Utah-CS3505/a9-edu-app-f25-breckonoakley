@@ -3,7 +3,6 @@
 
 #include <QInputDialog>
 #include <QLineEdit>
-#include <QDebug>
 
 settingsWindow::settingsWindow(MorseCodeModel& model, QWidget *parent)
     : QDialog(parent)

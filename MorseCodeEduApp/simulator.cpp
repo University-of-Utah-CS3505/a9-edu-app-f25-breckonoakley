@@ -25,7 +25,6 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
     QString pastelRed = "QLabel { background: #ffb3b3; }";
-
     QString pastelGreen = "QLabel { background: #c8f7c5; }";
 
     QString pastelPurple = "QLabel { background: #e2c8ff; }";

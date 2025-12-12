@@ -90,6 +90,12 @@ public:
     ///
     void playSoundFromMorseText(const QString& textToPlay, int timeUnit);
 
+    ///
+    /// \brief setVolume Sets the volume of the beeps.
+    /// \param newVolume - New volume in the range of (0, 100).
+    ///
+    void setVolume(int newVolume);
+
 
 private:
     ///

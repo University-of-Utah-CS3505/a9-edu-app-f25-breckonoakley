@@ -43,8 +43,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
             // 2. Now get the UPDATED text
             QString updatedText = this->toPlainText();
 
-            qDebug() << "emit deletePressedEnglish" << inEnglishMode;
-
             // 3. Emit the updated text
             emit deletePressedEnglish(updatedText);
 
@@ -105,7 +103,6 @@ void MorsePlainTextEdit::keyPressEvent(QKeyEvent *event){
                 else{
                     insertPlainText(" ");
                     emit spacePressed();
-                    // emit letterKeyPressedMorse(this->toPlainText());
                     return;
                 }
             }

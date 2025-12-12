@@ -54,6 +54,7 @@ private slots:
     /// \brief Closes the dialog without saving changes.
     ///
     void onCancelButtonClicked();
+    void on_volumeSlider_valueChanged(int value);
 };
 
 #endif // SETTINGSWINDOW_H

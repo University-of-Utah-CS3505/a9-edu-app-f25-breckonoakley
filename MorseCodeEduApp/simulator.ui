@@ -30,7 +30,7 @@
       <item>
        <widget class="QLabel" name="title">
         <property name="text">
-         <string>Simulator</string>
+         <string>Simulator - Press Space to Start Typing!</string>
         </property>
        </widget>
       </item>
@@ -68,6 +68,11 @@
            <property name="enabled">
             <bool>false</bool>
            </property>
+           <property name="font">
+            <font>
+             <pointsize>15</pointsize>
+            </font>
+           </property>
            <property name="plainText">
             <string/>
            </property>
@@ -84,6 +89,11 @@
           <widget class="QPlainTextEdit" name="morseMessage">
            <property name="enabled">
             <bool>false</bool>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>15</pointsize>
+            </font>
            </property>
           </widget>
          </item>
@@ -131,6 +141,11 @@
            <property name="enabled">
             <bool>false</bool>
            </property>
+           <property name="font">
+            <font>
+             <pointsize>15</pointsize>
+            </font>
+           </property>
            <property name="plainText">
             <string/>
            </property>
@@ -153,6 +168,11 @@
           <widget class="QTextBrowser" name="entry">
            <property name="enabled">
             <bool>false</bool>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>15</pointsize>
+            </font>
            </property>
           </widget>
          </item>
