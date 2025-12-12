@@ -175,3 +175,57 @@ QLabel.TitleSub {
     border: 2px solid #8b7256;
     background: rgba(255, 255, 255, 0.75);
 }
+
+/* ==========================================================
+   QRadioButton - Text + Indicator
+   ========================================================== */
+
+QRadioButton {
+    spacing: 8px;               /* space between circle and text */
+    font-size: 18px;
+    color: #2b241c;
+}
+
+/* Hover effect on text */
+QRadioButton:hover {
+    color: #5a4a3a;
+}
+
+/* Disabled text */
+QRadioButton:disabled {
+    color: #a0a0a0;
+}
+
+/* ==========================================================
+   Indicator (the radio circle)
+   ========================================================== */
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #5a4a3a;
+    border-radius: 10px;        /* makes it a circle */
+    background: #f0e9df;
+}
+
+/* Hover highlight */
+QRadioButton::indicator:hover {
+    border-color: #7c6752;
+}
+
+/* When selected */
+QRadioButton::indicator:checked {
+    background-color: #5a4a3a;  /* fill color when selected */
+    border: 2px solid #5a4a3a;
+}
+
+/* Optional glow when checked */
+QRadioButton::indicator:checked:hover {
+    background-color: #7c6752;
+}
+
+/* Disabled circle */
+QRadioButton::indicator:disabled {
+    border: 2px solid #bfbfbf;
+    background: #e6e6e6;
+}
