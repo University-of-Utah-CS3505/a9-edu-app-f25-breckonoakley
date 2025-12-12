@@ -26,6 +26,7 @@ private:
 
     void displayQuestion();
     void checkAnswer();
+    void nextQuestion();
     QButtonGroup buttonGroup;
 signals:
     void homeButtonPressed();

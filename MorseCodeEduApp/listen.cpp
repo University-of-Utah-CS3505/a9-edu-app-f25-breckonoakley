@@ -18,6 +18,13 @@ Listen::Listen(MorseCodeModel& model, QWidget *parent)
 
     displayQuestion();
 
+    buttonGroup.addButton(ui->answer1, 0);
+    buttonGroup.addButton(ui->answer2, 1);
+    buttonGroup.addButton(ui->answer3, 2);
+    buttonGroup.addButton(ui->answer4, 3);
+
+    buttonGroup.setExclusive(false);
+
     connect(ui->homeButton
             , &QPushButton::clicked
             , this
@@ -36,7 +43,7 @@ Listen::Listen(MorseCodeModel& model, QWidget *parent)
     connect(ui->nextButton
             , &QPushButton::clicked
             , this
-            , &Listen::nextButtonPressed);
+            , &Listen::nextQuestion);
 
 }
 
@@ -51,17 +58,24 @@ void Listen::displayQuestion(){
 }
 
 void Listen::checkAnswer(){
-    buttonGroup.addButton(ui->answer1, 0);
-    buttonGroup.addButton(ui->answer2, 1);
-    buttonGroup.addButton(ui->answer3, 2);
-    buttonGroup.addButton(ui->answer4, 3);
-
     if (options[int(buttonGroup.checkedId())] == listenModel->getAnswer()){
         ui->CheckAnswerLabel->setText(QString("Correct"));
     }
     else{
         ui->CheckAnswerLabel->setText(QString("Incorrect"));
     }
+    ui->answer1->setEnabled(false);
+    ui->answer2->setEnabled(false);
+    ui->answer3->setEnabled(false);
+    ui->answer4->setEnabled(false);
+}
+
+void Listen::nextQuestion(){
+    ui->answer1->setEnabled(true);
+    ui->answer2->setEnabled(true);
+    ui->answer3->setEnabled(true);
+    ui->answer4->setEnabled(true);
+    displayQuestion();
 }
 
 Listen::~Listen()
