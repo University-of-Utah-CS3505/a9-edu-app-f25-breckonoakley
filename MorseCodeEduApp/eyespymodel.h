@@ -60,23 +60,56 @@ public:
     void handlePeriodEntered(QString);
 
     ///
-    /// \brief setIsRunning is a setter
+    /// \brief setIsRunning is a setter that updates the isRunning boolean to the value of the parameter.
     ///
     void setIsRunning(bool);
 private:
+
+    ///
+    /// \brief isRunning keeps track of if the game is currently running or not.
+    ///
     bool isRunning;
+
+    ///
+    /// \brief isMorseMode keeps track of if the game is in morse mode or not.
+    ///
     bool isMorseMode;
+
+    ///
+    /// \brief mistakes keeps track of the number of mistakes made for the current game.
+    ///
     int mistakes;
+
+    ///
+    /// \brief score keeps track of the number of successes in the current game.
+    ///
     int score;
+
+    ///
+    /// \brief imageNames is a list of names of images in the resource file that we can add to the game.
+    ///
     QVector<QString> imageNames;
+
+    ///
+    /// \brief englishToImage maps the name of the object in the image to the item in the scene that holds
+    /// the image.
+    ///
     QMap<QString, QQueue<QGraphicsPixmapItem*>> englishToImage;
+
+    ///
+    /// \brief timer controls the speed at which images are added to the scene.
+    ///
     QTimer* timer = nullptr;
+
+    ///
+    /// \brief stopGame resets all the variables and cleans up the scene when the game ends.
+    ///
     void stopGame();
 
 signals:
-    void addImage(const QPixmap& image);
-    void toggleGameStartButton(bool isRunning);
-    void spawnImage(QString& imageName);
+    void addImage(const QPixmap&);
+    void toggleGameStartButton(bool);
+    void spawnImage(QString&);
     void clearScene();
     void removeItem(QGraphicsPixmapItem*);
     void mistakesUpdated(int);
@@ -84,8 +117,20 @@ signals:
     void scoreUpdated(int);
 
 public slots:
+
+    ///
+    /// \brief startGame starts the countdown timer and starts adding images to the scene.
+    ///
     void startGame();
+
+    ///
+    /// \brief addImagesContinuously will add an image based on the timer while the game is running.
+    ///
     void addImagesContinuously();
+
+    ///
+    /// \brief setMorseMode sets the value of isMorseMode to the value of the parameter.
+    ///
     void setMorseMode(bool);
 
 };

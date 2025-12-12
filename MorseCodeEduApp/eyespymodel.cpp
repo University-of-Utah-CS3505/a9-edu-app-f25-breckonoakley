@@ -18,7 +18,7 @@ EyeSpyModel::EyeSpyModel(QObject *parent)
     mistakes = 0;
     imageNames = {"apple", "bear", "dog", "cat", "egg", "frog", "grape", "hat", "igloo",
                     "jam", "koala", "lion", "mouse", "nail", "orca", "pie", "quill", "ring"
-                    "shoe", "top", "ufo", "van", "watchs", "xray", "yarn", "zebra"};
+                    "shoe", "top", "ufo", "van", "watch", "xray", "yarn", "zebra"};
 
     for (QString& name : imageNames) {
         QPixmap image = QPixmap(":/imageFiles/" + name + ".png");
@@ -41,7 +41,7 @@ void EyeSpyModel::startGame(){
         timer = new QTimer(this);
         connect(timer, &QTimer::timeout,
                 this, &EyeSpyModel::addImagesContinuously);
-        timer->start(10000);
+        timer->start(5000);
     }
     else
     {
@@ -80,7 +80,7 @@ void EyeSpyModel::handlePeriodEntered(QString word)
             QStringList morseLetters = word.split(' ', Qt::SkipEmptyParts);
             translatedWord.clear();
 
-            for (const QString& morseLetter : morseLetters)
+            for (QString& morseLetter : morseLetters)
                 translatedWord += translateMorseCharToEnglishChar(morseLetter);
         }
     }
