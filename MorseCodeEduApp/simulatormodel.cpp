@@ -1,13 +1,21 @@
-#include "simulatormodel.h"
-#include <iostream>
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
 
-SimulatorModel::SimulatorModel(MorseCodeModel& model, QObject *parent)
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Michael Pierce
+*/
+
+#include "simulatormodel.h"
+
+SimulatorModel::SimulatorModel(QObject *parent)
     : MorseCodeModel{parent}
-    , model(model)
 {}
 
 void SimulatorModel::addDotToCurrentChar() {
-    std::cout << "Adding dot" << std::endl;
     currentCharMorse += ".";
 
     QString translatedMorse = translateMorseCharToEnglishChar(currentCharMorse);
@@ -20,7 +28,6 @@ void SimulatorModel::addDotToCurrentChar() {
 }
 
 void SimulatorModel::addDashToCurrentChar() {
-    std::cout << "Adding dash" << std::endl;
     currentCharMorse += "-";
 
     QString translatedMorse = translateMorseCharToEnglishChar(currentCharMorse);
@@ -33,13 +40,12 @@ void SimulatorModel::addDashToCurrentChar() {
 }
 
 void SimulatorModel::addCurrentCharToMessage() {
-    std::cout << "Adding currentChar to message." << std::endl;
-
     QString translatedMorse = translateMorseCharToEnglishChar(currentCharMorse);
     if (!(translatedMorse == "")) {
-    message += translateMorseCharToEnglishChar(currentCharMorse);
+    message += translatedMorse;
     messageMorse += currentCharMorse + " ";
     }
+
     emit setCurrentMessageText(message);
     emit setCurrentMessageMorseText(messageMorse);
 
@@ -52,10 +58,10 @@ void SimulatorModel::clearMessage() {
     message = "";
     messageMorse = "";
     currentCharMorse = "";
-    emit setCurrentMessageText(message);
-    emit setCurrentMessageMorseText(messageMorse);
-    emit setCurrentCharMorseText(currentCharMorse);
-    emit setCurrentCharText(currentCharMorse);
+    emit setCurrentMessageText("");
+    emit setCurrentMessageMorseText("");
+    emit setCurrentCharMorseText("");
+    emit setCurrentCharText("");
 }
 
 void SimulatorModel::addSpace() {
@@ -68,6 +74,5 @@ void SimulatorModel::addSpace() {
 }
 
 void SimulatorModel::soundButtonPressed() {
-    playSoundFromMorseText(messageMorse, 100);
-    std::cout << "Simulator trying to play sound" << std::endl;
+    playSoundFromMorseText(messageMorse);
 }

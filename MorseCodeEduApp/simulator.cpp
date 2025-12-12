@@ -1,19 +1,34 @@
+/*
+    Team Name: SwoleMates
+    Date: 12/5/2025
+
+    Assignment 9: Educational App: Morse Code
+    GitHub Link: https://github.com/University-of-Utah-CS3505/a9-edu-app-f25-breckonoakley.git
+    GitHub Names: Jaywix, BreckonOakley, u1470229, kennice-bby, jenna-dawson, u1514030
+
+    Who checked file for code style: Michael Pierce
+*/
+
 #include "simulator.h"
 #include "ui_simulator.h"
 #include "styleloader.h"
-#include <iostream> //TODO: DELETE
 
 Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::Simulator)
-    // , model(model)
-    , simulatorModel(model)
-{
+    , simulatorModel() {
+
     // Set up the UI
     ui->setupUi(this);
 
     // Loaded css for .qss in resource files
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
+
+    QString pastelRed = "QLabel { background: #ffb3b3; }";
+
+    QString pastelGreen = "QLabel { background: #c8f7c5; }";
+
+    QString pastelPurple = "QLabel { background: #e2c8ff; }";
 
     // Home Button
     ui->homeButton_2->setIcon(QIcon(":/imageFiles/homeIcon.png"));
@@ -25,12 +40,41 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     ui->soundButton->setProperty("class", "IconButton");
     ui->soundButton->setStyleSheet(sharedCss);
 
+    // Clear Button
+    ui->clearButton->setProperty("class", "SwitchButton");
+    ui->clearButton->setStyleSheet(pastelRed);
+
+    // Labels
+    ui->title->setProperty("class", "LabelInstruction");
+    ui->title->setStyleSheet(pastelGreen);
+    ui->messageLabel->setProperty("class", "LabelInstruction");
+    ui->messageLabel->setStyleSheet(pastelRed);
+    ui->morseMessageLabel->setProperty("class", "LabelInstruction");
+    ui->morseMessageLabel->setStyleSheet(pastelRed);
+    ui->morseEntryLabel->setProperty("class", "LabelInstruction");
+    ui->morseEntryLabel->setStyleSheet(pastelPurple);
+    ui->entryLabel->setProperty("class", "LabelInstruction");
+    ui->entryLabel->setStyleSheet(pastelPurple);
+
     // Connect calls
+
+    // Buttons
     connect(ui->homeButton_2
             , &QPushButton::clicked
             , this
             , [this](){emit homeButtonPressed();});
 
+    connect(ui->clearButton
+            ,&QPushButton::clicked
+            , &simulatorModel
+            , &SimulatorModel::clearMessage);
+
+    connect(ui->soundButton
+            , &QPushButton::clicked
+            , &simulatorModel
+            , &SimulatorModel::soundButtonPressed);
+
+    // Spacebar Press
     connect(this
             , &Simulator::shortSpacePress
             , &simulatorModel
@@ -41,6 +85,7 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
             , &simulatorModel
             , &SimulatorModel::addDashToCurrentChar);
 
+    // Message sending between boxes
     connect(&simulatorModel,
             &SimulatorModel::setCurrentCharText
             , this
@@ -61,11 +106,7 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
             , this
             , [this](QString textToSet) {ui->morseMessage->setPlainText(textToSet);});
 
-    connect(ui->clearButton
-            ,&QPushButton::clicked
-            , &simulatorModel
-            , &SimulatorModel::clearMessage);
-
+    // Timers
     connect(&pauseTimer
             , &QTimer::timeout
             , &simulatorModel
@@ -75,11 +116,6 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
             , &QTimer::timeout
             , &simulatorModel
             , &SimulatorModel::addSpace);
-
-    connect(ui->soundButton
-            , &QPushButton::clicked
-            , &simulatorModel
-            , &SimulatorModel::soundButtonPressed);
 
 
     // Set up the state of the window and variables
@@ -98,13 +134,11 @@ Simulator::~Simulator()
 
 void Simulator::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Space && !event->isAutoRepeat()) {
-        std::cout << "Space pressed" << std::endl; // TODO: DELETE
         spacePressDuration.start();
         pauseTimer.stop();
         doublePauseTimer.stop();
 
         simulatorModel.playSound();
-
     }
     QWidget::keyPressEvent(event);
 }
@@ -112,12 +146,12 @@ void Simulator::keyPressEvent(QKeyEvent *event) {
 void Simulator::keyReleaseEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Space && !event->isAutoRepeat()) {
         int elapsedMs = spacePressDuration.elapsed();
-        if (elapsedMs < 250) {
+
+        if (elapsedMs < 250)
             emit shortSpacePress();
-        }
-        else {
+        else
             emit longSpacePress();
-        }
+
         pauseTimer.start();
         doublePauseTimer.start();
 
