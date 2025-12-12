@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>400</width>
-    <height>393</height>
+    <height>518</height>
    </rect>
   </property>
   <property name="focusPolicy">
@@ -19,11 +19,18 @@
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QWidget" name="widget" native="true">
-     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,20">
+     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,0,20">
       <item>
        <widget class="QPushButton" name="homeButton_2">
         <property name="text">
          <string/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="title">
+        <property name="text">
+         <string>Simulator</string>
         </property>
        </widget>
       </item>
@@ -50,9 +57,9 @@
        <widget class="QWidget" name="widget_4" native="true">
         <layout class="QVBoxLayout" name="verticalLayout_2">
          <item>
-          <widget class="QLabel" name="label">
+          <widget class="QLabel" name="messageLabel">
            <property name="text">
-            <string>TextLabel</string>
+            <string>Message</string>
            </property>
           </widget>
          </item>
@@ -67,9 +74,9 @@
           </widget>
          </item>
          <item>
-          <widget class="QLabel" name="label_2">
+          <widget class="QLabel" name="morseMessageLabel">
            <property name="text">
-            <string>TextLabel</string>
+            <string>Message in Morse</string>
            </property>
           </widget>
          </item>
@@ -113,9 +120,9 @@
        <widget class="QWidget" name="widget_6" native="true">
         <layout class="QVBoxLayout" name="verticalLayout_4">
          <item>
-          <widget class="QLabel" name="label_3">
+          <widget class="QLabel" name="morseEntryLabel">
            <property name="text">
-            <string>TextLabel</string>
+            <string>Current Morse Text</string>
            </property>
           </widget>
          </item>
@@ -136,9 +143,9 @@
        <widget class="QWidget" name="widget_7" native="true">
         <layout class="QVBoxLayout" name="verticalLayout_5">
          <item>
-          <widget class="QLabel" name="label_4">
+          <widget class="QLabel" name="entryLabel">
            <property name="text">
-            <string>TextLabel</string>
+            <string>Current Character</string>
            </property>
           </widget>
          </item>

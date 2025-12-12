@@ -24,6 +24,39 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     // Loaded css for .qss in resource files
     QString sharedCss = loadStyle(":/styleFiles/styles.qss");
 
+    QString pastelRed =
+        "QLabel { background: #ffb3b3; }";
+
+    QString pastelBlue =
+        "QLabel { background: #b3d1ff; }"
+;
+
+    QString pastelGreen =
+        "QLabel { background: #c8f7c5; }";
+
+    QString pastelPurple =
+        "QLabel { background: #e2c8ff; }";
+
+    QString baseLabelStyle =
+        "QLabel {"
+        "   padding:6px 14px;"
+        "   border-radius:8px;"
+        "   color:#333;"
+        "   font-size:18px;"
+        "   font-weight:bold;"
+        "}";
+
+    QString baseGameButtonStyle = R"(
+    QPushButton {
+        border: 2px solid #5a4a3a;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b241c;
+    }
+    )";
+
     // Home Button
     ui->homeButton_2->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton_2->setIconSize(QSize(35,35));
@@ -33,6 +66,22 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     ui->soundButton->setIconSize(QSize(45,45));
     ui->soundButton->setProperty("class", "IconButton");
     ui->soundButton->setStyleSheet(sharedCss);
+
+    // Clear Button
+    ui->clearButton->setProperty("class", "SwitchButton");
+    ui->clearButton->setStyleSheet(pastelRed);
+
+    // Labels
+    ui->title->setProperty("class", "LabelInstruction");
+    ui->title->setStyleSheet(pastelGreen);
+    ui->messageLabel->setProperty("class", "LabelInstruction");
+    ui->messageLabel->setStyleSheet(pastelRed);
+    ui->morseMessageLabel->setProperty("class", "LabelInstruction");
+    ui->morseMessageLabel->setStyleSheet(pastelRed);
+    ui->morseEntryLabel->setProperty("class", "LabelInstruction");
+    ui->morseEntryLabel->setStyleSheet(pastelPurple);
+    ui->entryLabel->setProperty("class", "LabelInstruction");
+    ui->entryLabel->setStyleSheet(pastelPurple);
 
     // Connect calls
 
