@@ -17,7 +17,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 {
     inEnglishTypingMode = false;
     ui->setupUi(this);
-    eyeSpyModel = new EyeSpyModel();
+    eyeSpyModel = new EyeSpyModel(this);
     scene = new QGraphicsScene(this);
     ui->imageViewer->setScene(scene);
     scene->setSceneRect(0, 0, ui->imageViewer->viewport()->width(), ui->imageViewer->viewport()->height());
@@ -29,6 +29,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
 
     ui->translationTextEditor->setMode(inEnglishTypingMode);
 
+    // style for a label
     QString baseLabelStyle =
         "QLabel {"
         "   padding:6px 14px;"
@@ -38,6 +39,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
         "   font-weight:bold;"
         "}";
 
+    // style for a button
     QString baseGameButtonStyle = R"(
     QPushButton {
         border: 2px solid #5a4a3a;
@@ -49,17 +51,19 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     }
     )";
 
+    // builds off of baseGameButtonStyle for a green button
     QString pastelGreen =
         "QPushButton { background: #c8f7c5; }"
         "QPushButton:hover { background: #d8f9d6; }"
         "QPushButton:pressed { background: #b3e2b0; }";
 
-
+    // builds off of baseGameButtonStyle for a blue button
     QString pastelBlue =
         "QPushButton { background: #b3d1ff; }"
         "QPushButton:hover { background: #c6ddff; }"
         "QPushButton:pressed { background: #9bbbea; }";
 
+    // style for the comboBox
     QString comboStyle = R"(
     QComboBox {
         border: 2px solid #5a4a3a;
@@ -91,6 +95,7 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
     }
 
 )";
+    // sets the style for the text box.
     ui->translationTextEditor->setStyleSheet(
         "QPlainTextEdit {"
         "    background: rgba(255, 255, 255, 0.55);"
@@ -105,17 +110,18 @@ EyeSpy::EyeSpy(MorseCodeModel& model, QWidget *parent)
         "    background: rgba(255, 255, 255, 0.75);"
         "}"
         );
+    ui->translationTextEditor->setPlaceholderText("Type here...");
 
+    // setting the style for the timer, mistakes counter, and score counter.
     ui->timer->setStyleSheet(baseLabelStyle + "QLabel { background: #b3d1ff; }");
     ui->scoreCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #c8f7c5; }");
     ui->mistakesCounter->setStyleSheet(baseLabelStyle + "QLabel { background: #ffb3b3; }");
 
-
-    ui->translationTextEditor->setPlaceholderText("Type here...");
-
+    //setting the style for the start button and comboBox
     ui->startButton->setStyleSheet(baseGameButtonStyle + pastelGreen);
     ui->modeSelectionBox->setStyleSheet(comboStyle);
 
+    // to make the textEditor a MorsePlainTextEdit
     auto connectMorse = [&](MorsePlainTextEdit* editor)
     {
         connect(&model, &MorseCodeModel::morseDotChanged,

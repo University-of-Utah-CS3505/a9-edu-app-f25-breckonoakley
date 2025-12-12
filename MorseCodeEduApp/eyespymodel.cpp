@@ -41,7 +41,7 @@ void EyeSpyModel::startGame(){
         timer = new QTimer(this);
         connect(timer, &QTimer::timeout,
                 this, &EyeSpyModel::addImagesContinuously);
-        timer->start(10000);
+        timer->start(5000);
     }
     else
     {
@@ -80,7 +80,7 @@ void EyeSpyModel::handlePeriodEntered(QString word)
             QStringList morseLetters = word.split(' ', Qt::SkipEmptyParts);
             translatedWord.clear();
 
-            for (const QString& morseLetter : morseLetters)
+            for (QString& morseLetter : morseLetters)
                 translatedWord += translateMorseCharToEnglishChar(morseLetter);
         }
     }

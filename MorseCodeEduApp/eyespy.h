@@ -36,7 +36,7 @@ public:
     /// \param model Reference to MorseCodeModel
     /// \param parent Parent widget
     ///
-    explicit EyeSpy(MorseCodeModel& model, QWidget *parent = nullptr);
+    explicit EyeSpy(MorseCodeModel&, QWidget *parent = nullptr);
     ~EyeSpy();
 
 private:
