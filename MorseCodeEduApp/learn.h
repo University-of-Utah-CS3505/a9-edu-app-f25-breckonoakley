@@ -219,7 +219,7 @@ public slots:
     ///
     /// \brief onInputsMatchCorrectTranslation Handles correct/incorrect inputs for characters, words and sentences.
     ///        Decides which to handle by looking at the current learn mode
-    /// \param correctTranslation Determines whether the translation was correct
+    /// \param correctTranslation Determines whether the translation was correct.
     ///
     void onInputsMatchCorrectTranslation(bool correctTranslation);
 
