@@ -44,7 +44,8 @@ void SimulatorModel::addCurrentCharToMessage() {
     emit setCurrentMessageMorseText(messageMorse);
 
     currentCharMorse = "";
-    emit setCurrentCharMorseText(currentCharMorse);
+    emit setCurrentCharText("");
+    emit setCurrentCharMorseText("");
 }
 
 void SimulatorModel::clearMessage() {

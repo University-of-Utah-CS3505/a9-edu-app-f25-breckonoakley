@@ -11,7 +11,6 @@
 #include "translator.h"
 #include "ui_translator.h"
 #include "styleloader.h"
-#include <iostream>
 
 Translator::Translator(MorseCodeModel& model, QWidget *parent)
     : QWidget(parent)

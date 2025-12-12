@@ -73,7 +73,7 @@
       <item row="1" column="1">
        <widget class="QPushButton" name="soundButton">
         <property name="text">
-         <string>Play Sound</string>
+         <string/>
         </property>
        </widget>
       </item>

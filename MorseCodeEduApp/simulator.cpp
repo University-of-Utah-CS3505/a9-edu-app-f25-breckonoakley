@@ -1,5 +1,6 @@
 #include "simulator.h"
 #include "ui_simulator.h"
+#include "styleloader.h"
 #include <iostream> //TODO: DELETE
 
 Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
@@ -11,8 +12,18 @@ Simulator::Simulator(MorseCodeModel& model, QWidget *parent)
     // Set up the UI
     ui->setupUi(this);
 
+    // Loaded css for .qss in resource files
+    QString sharedCss = loadStyle(":/styleFiles/styles.qss");
+
+    // Home Button
     ui->homeButton_2->setIcon(QIcon(":/imageFiles/homeIcon.png"));
     ui->homeButton_2->setIconSize(QSize(35,35));
+
+    // Sound Button
+    ui->soundButton->setIcon(QIcon(":/imageFiles/SoundIcon.png"));
+    ui->soundButton->setIconSize(QSize(45,45));
+    ui->soundButton->setProperty("class", "IconButton");
+    ui->soundButton->setStyleSheet(sharedCss);
 
     // Connect calls
     connect(ui->homeButton_2
@@ -101,7 +112,7 @@ void Simulator::keyPressEvent(QKeyEvent *event) {
 void Simulator::keyReleaseEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Space && !event->isAutoRepeat()) {
         int elapsedMs = spacePressDuration.elapsed();
-        if (elapsedMs < 300) {
+        if (elapsedMs < 250) {
             emit shortSpacePress();
         }
         else {
